@@ -4,21 +4,29 @@ import { buildKanjiSession, getLearnedKanjiArray, isKanjiLearned } from '../kanj
 import { convertRomajiToHiragana } from '../romajiToKana';
 
 describe('Kanji curriculum integrity', () => {
-  it('contains all unique Kanji including classic N5 set, real words, and no generic mnemonics', () => {
+  it('contains 719 unique Kanji with complete metadata, zero missing own-word Kanji, and real words', () => {
     const n5 = KANJI_LIST.filter((k) => k.level === 'N5');
     const n4 = KANJI_LIST.filter((k) => k.level === 'N4');
     expect(n5.length).toBeGreaterThanOrEqual(130);
-    expect(n4.length).toBeGreaterThanOrEqual(400);
+    expect(n4.length).toBeGreaterThanOrEqual(580);
     const unique = new Set(KANJI_LIST.map((k) => k.char));
     expect(unique.size).toBe(KANJI_LIST.length);
+    expect(unique.size).toBe(719);
     for (const ch of '林草虫力夕村玉王石竹糸貝数内') {
       expect(unique.has(ch), `Missing classic N5 Kanji ${ch}`).toBe(true);
     }
     for (const k of KANJI_LIST) {
       expect(k.meaningDe.length).toBeGreaterThan(0);
+      expect(k.onyomi.length + k.kunyomi.length).toBeGreaterThan(0);
       expect(k.strokes).toBeGreaterThan(0);
       expect(k.words.length).toBeGreaterThan(0);
       expect(k.mnemonicDe.startsWith('Grundbedeutung:')).toBe(false);
+      for (const w of k.words) {
+        const chars = w.jp.match(/[\u4e00-\u9faf\u3400-\u4dbf]/g) || [];
+        for (const ch of chars) {
+          expect(unique.has(ch), `Missing Kanji ${ch} in ${k.char} word ${w.jp}`).toBe(true);
+        }
+      }
     }
   });
 });
