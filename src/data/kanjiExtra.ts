@@ -1,353 +1,13752 @@
 import { KanjiEntry } from '../types/kanji';
 
-type RawKanji = [
-  string, // char
-  'N5' | 'N4',
-  KanjiEntry['category'],
-  string, // meanings pipe-separated
-  string, // onyomi pipe-separated
-  string, // kunyomi pipe-separated
-  number, // strokes
-  string, // mnemonicDe
-  string, // wordJp:reading:de;...
+export const KANJI_EXTRA: KanjiEntry[] = [
+  {
+    "char": "丁",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Stadtteil",
+      "Zähler"
+    ],
+    "onyomi": [
+      "チョウ",
+      "テイ"
+    ],
+    "kunyomi": [],
+    "strokes": 2,
+    "mnemonicDe": "Merke dir „Stadtteil“ über 丁寧 (ていねい, höflich / sorgfältig) und 包丁 (ほうちょう).",
+    "words": [
+      {
+        "jp": "丁寧",
+        "reading": "ていねい",
+        "de": "höflich / sorgfältig"
+      },
+      {
+        "jp": "包丁",
+        "reading": "ほうちょう",
+        "de": "Küchenmesser"
+      }
+    ]
+  },
+  {
+    "char": "丈",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Robust",
+      "Länge"
+    ],
+    "onyomi": [
+      "ジョウ"
+    ],
+    "kunyomi": [
+      "たけ"
+    ],
+    "strokes": 3,
+    "mnemonicDe": "Merke dir „Robust“ im Alltagswort 丈夫 (じょうぶ, stabil / robust).",
+    "words": [
+      {
+        "jp": "丈夫",
+        "reading": "じょうぶ",
+        "de": "stabil / robust"
+      }
+    ]
+  },
+  {
+    "char": "不",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Unruhe / Angst"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふあん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Unruhe / Angst“ über 不安 (ふあん, Unruhe / Angst) und 不思議 (ふしぎ).",
+    "words": [
+      {
+        "jp": "不安",
+        "reading": "ふあん",
+        "de": "Unruhe / Angst"
+      },
+      {
+        "jp": "不思議",
+        "reading": "ふしぎ",
+        "de": "seltsam / geheimnisvoll"
+      }
+    ]
+  },
+  {
+    "char": "世",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Welt",
+      "Generation"
+    ],
+    "onyomi": [
+      "セイ",
+      "セ"
+    ],
+    "kunyomi": [
+      "よ"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Welt“ im Alltagswort 世界 (せかい, Welt).",
+    "words": [
+      {
+        "jp": "世界",
+        "reading": "せかい",
+        "de": "Welt"
+      }
+    ]
+  },
+  {
+    "char": "両",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Beide"
+    ],
+    "onyomi": [
+      "リョウ"
+    ],
+    "kunyomi": [],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Beide“ im Alltagswort 両親 (りょうしん, Eltern).",
+    "words": [
+      {
+        "jp": "両親",
+        "reading": "りょうしん",
+        "de": "Eltern"
+      }
+    ]
+  },
+  {
+    "char": "並",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Reihe",
+      "Ordnen"
+    ],
+    "onyomi": [
+      "ヘイ"
+    ],
+    "kunyomi": [
+      "なら(べる)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Reihe“ über 並ぶ (ならぶ, sich anstellen) und 並べる (ならべる).",
+    "words": [
+      {
+        "jp": "並ぶ",
+        "reading": "ならぶ",
+        "de": "sich anstellen"
+      },
+      {
+        "jp": "並べる",
+        "reading": "ならべる",
+        "de": "ordnen / aufstellen"
+      }
+    ]
+  },
+  {
+    "char": "丸",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "rund"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "まるい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „rund“ im Alltagswort 丸い (まるい, rund).",
+    "words": [
+      {
+        "jp": "丸い",
+        "reading": "まるい",
+        "de": "rund"
+      }
+    ]
+  },
+  {
+    "char": "乳",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Milch"
+    ],
+    "onyomi": [
+      "ニュウ"
+    ],
+    "kunyomi": [
+      "ちち"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Milch“ im Alltagswort 牛乳 (ぎゅうにゅう, Milch).",
+    "words": [
+      {
+        "jp": "牛乳",
+        "reading": "ぎゅうにゅう",
+        "de": "Milch"
+      }
+    ]
+  },
+  {
+    "char": "乾",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "trocknen (intr.)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かわく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „trocknen (intr.)“ über 乾く (かわく, trocknen (intr.)) und 乾かす (かわかす).",
+    "words": [
+      {
+        "jp": "乾く",
+        "reading": "かわく",
+        "de": "trocknen (intr.)"
+      },
+      {
+        "jp": "乾かす",
+        "reading": "かわかす",
+        "de": "trocknen (tr.)"
+      }
+    ]
+  },
+  {
+    "char": "予",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Voraus",
+      "Plan"
+    ],
+    "onyomi": [
+      "ヨ"
+    ],
+    "kunyomi": [],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Voraus“ über 予定 (よてい, Plan / Termin) und 予習 (よしゅう).",
+    "words": [
+      {
+        "jp": "予定",
+        "reading": "よてい",
+        "de": "Plan / Termin"
+      },
+      {
+        "jp": "予習",
+        "reading": "よしゅう",
+        "de": "Vorbereitung (Lernen)"
+      },
+      {
+        "jp": "天気予報",
+        "reading": "てんきよほう",
+        "de": "Wetterbericht"
+      }
+    ]
+  },
+  {
+    "char": "井",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zimmerdecke"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "てんじょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Zimmerdecke“ im Alltagswort 天井 (てんじょう, Zimmerdecke).",
+    "words": [
+      {
+        "jp": "天井",
+        "reading": "てんじょう",
+        "de": "Zimmerdecke"
+      }
+    ]
+  },
+  {
+    "char": "交",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kreuzen",
+      "Tauschen"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "まじ(わる)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Kreuzen“ über 交番 (こうばん, Polizeiposten) und 交通 (こうつう).",
+    "words": [
+      {
+        "jp": "交番",
+        "reading": "こうばん",
+        "de": "Polizeiposten"
+      },
+      {
+        "jp": "交通",
+        "reading": "こうつう",
+        "de": "Verkehr"
+      },
+      {
+        "jp": "交換",
+        "reading": "こうかん",
+        "de": "Umtausch / Austausch"
+      }
+    ]
+  },
+  {
+    "char": "付",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Empfang / Rezeption"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "うけつけ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Empfang / Rezeption“ über 受付 (うけつけ, Empfang / Rezeption) und 片付ける (かたづける).",
+    "words": [
+      {
+        "jp": "受付",
+        "reading": "うけつけ",
+        "de": "Empfang / Rezeption"
+      },
+      {
+        "jp": "片付ける",
+        "reading": "かたづける",
+        "de": "aufräumen"
+      }
+    ]
+  },
+  {
+    "char": "代",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Stromrechnung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "でんきだい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Stromrechnung“ über 電気代 (でんきだい, Stromrechnung) und 水道代 (すいどうだい).",
+    "words": [
+      {
+        "jp": "電気代",
+        "reading": "でんきだい",
+        "de": "Stromrechnung"
+      },
+      {
+        "jp": "水道代",
+        "reading": "すいどうだい",
+        "de": "Wasserrechnung"
+      },
+      {
+        "jp": "お代わり",
+        "reading": "おかわり",
+        "de": "Nachschlag"
+      }
+    ]
+  },
+  {
+    "char": "以",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "innerhalb von"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "いない"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „innerhalb von“ im Alltagswort 以内 (いない, innerhalb von).",
+    "words": [
+      {
+        "jp": "以内",
+        "reading": "いない",
+        "de": "innerhalb von"
+      }
+    ]
+  },
+  {
+    "char": "伝",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Übermitteln"
+    ],
+    "onyomi": [
+      "デン"
+    ],
+    "kunyomi": [
+      "つた(える)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Übermitteln“ über 手伝う (てつだう, helfen) und 伝える (つたえる).",
+    "words": [
+      {
+        "jp": "手伝う",
+        "reading": "てつだう",
+        "de": "helfen"
+      },
+      {
+        "jp": "伝える",
+        "reading": "つたえる",
+        "de": "übermitteln / ausrichten"
+      }
+    ]
+  },
+  {
+    "char": "似",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ähneln"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "にる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ähneln“ im Alltagswort 似る (にる, ähneln).",
+    "words": [
+      {
+        "jp": "似る",
+        "reading": "にる",
+        "de": "ähneln"
+      }
+    ]
+  },
+  {
+    "char": "体",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Körper"
+    ],
+    "onyomi": [
+      "タイ"
+    ],
+    "kunyomi": [
+      "からだ"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Körper“ über 体力 (たいりょく, Ausdauer / Körperkraft) und 体重 (たいじゅう).",
+    "words": [
+      {
+        "jp": "体力",
+        "reading": "たいりょく",
+        "de": "Ausdauer / Körperkraft"
+      },
+      {
+        "jp": "体重",
+        "reading": "たいじゅう",
+        "de": "Körpergewicht"
+      },
+      {
+        "jp": "体",
+        "reading": "からだ",
+        "de": "Körper"
+      }
+    ]
+  },
+  {
+    "char": "何",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Was"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "なに",
+      "なん"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Was“ im Alltagswort 何 (なに, Was).",
+    "words": [
+      {
+        "jp": "何",
+        "reading": "なに",
+        "de": "Was"
+      }
+    ]
+  },
+  {
+    "char": "作",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Machen",
+      "Herstellen"
+    ],
+    "onyomi": [
+      "サク",
+      "サ"
+    ],
+    "kunyomi": [
+      "つく(る)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Machen“ über 作る (つくる, machen / kochen) und 作文 (さくぶん).",
+    "words": [
+      {
+        "jp": "作る",
+        "reading": "つくる",
+        "de": "machen / kochen"
+      },
+      {
+        "jp": "作文",
+        "reading": "さくぶん",
+        "de": "Aufsatz"
+      }
+    ]
+  },
+  {
+    "char": "使",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Benutzen"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "つか(う)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Benutzen“ über 使う (つかう, benutzen) und 大使館 (たいしかん).",
+    "words": [
+      {
+        "jp": "使う",
+        "reading": "つかう",
+        "de": "benutzen"
+      },
+      {
+        "jp": "大使館",
+        "reading": "たいしかん",
+        "de": "Botschaft"
+      }
+    ]
+  },
+  {
+    "char": "例",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Beispiel"
+    ],
+    "onyomi": [
+      "レイ"
+    ],
+    "kunyomi": [
+      "たと(える)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Beispiel“ im Alltagswort 例 (たとえる, Beispiel).",
+    "words": [
+      {
+        "jp": "例",
+        "reading": "たとえる",
+        "de": "Beispiel"
+      }
+    ]
+  },
+  {
+    "char": "供",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Begleiten",
+      "Kind"
+    ],
+    "onyomi": [
+      "キョウ",
+      "ク"
+    ],
+    "kunyomi": [
+      "とも"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Begleiten“ im Alltagswort 子供 (こども, Kind).",
+    "words": [
+      {
+        "jp": "子供",
+        "reading": "こども",
+        "de": "Kind"
+      }
+    ]
+  },
+  {
+    "char": "便",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bequem",
+      "Post"
+    ],
+    "onyomi": [
+      "ベン",
+      "ビン"
+    ],
+    "kunyomi": [
+      "たよ(り)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Bequem“ über 便利 (べんり, praktisch / bequem) und 郵便局 (ゆうびんきょく).",
+    "words": [
+      {
+        "jp": "便利",
+        "reading": "べんり",
+        "de": "praktisch / bequem"
+      },
+      {
+        "jp": "郵便局",
+        "reading": "ゆうびんきょく",
+        "de": "Postamt"
+      }
+    ]
+  },
+  {
+    "char": "信",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ampel / Signal"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しんごう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ampel / Signal“ über 信号 (しんごう, Ampel / Signal) und 信号機 (しんごうき).",
+    "words": [
+      {
+        "jp": "信号",
+        "reading": "しんごう",
+        "de": "Ampel / Signal"
+      },
+      {
+        "jp": "信号機",
+        "reading": "しんごうき",
+        "de": "Ampelanlage"
+      },
+      {
+        "jp": "信じる",
+        "reading": "しんじる",
+        "de": "glauben / vertrauen"
+      }
+    ]
+  },
+  {
+    "char": "個",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Stück (Zähler)"
+    ],
+    "onyomi": [
+      "コ"
+    ],
+    "kunyomi": [],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Stück (Zähler)“ im Alltagswort 十個 (じゅっこ, zehn Stück).",
+    "words": [
+      {
+        "jp": "十個",
+        "reading": "じゅっこ",
+        "de": "zehn Stück"
+      }
+    ]
+  },
+  {
+    "char": "倒",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "umfallen / zusammenbrechen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "たおれる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „umfallen / zusammenbrechen“ im Alltagswort 倒れる (たおれる, umfallen / zusammenbrechen).",
+    "words": [
+      {
+        "jp": "倒れる",
+        "reading": "たおれる",
+        "de": "umfallen / zusammenbrechen"
+      }
+    ]
+  },
+  {
+    "char": "借",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Ausleihen"
+    ],
+    "onyomi": [
+      "シャク"
+    ],
+    "kunyomi": [
+      "か(りる)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Ausleihen“ im Alltagswort 借りる (かりる, ausleihen).",
+    "words": [
+      {
+        "jp": "借りる",
+        "reading": "かりる",
+        "de": "ausleihen"
+      }
+    ]
+  },
+  {
+    "char": "値",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Preis"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ねだん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Preis“ im Alltagswort 値段 (ねだん, Preis).",
+    "words": [
+      {
+        "jp": "値段",
+        "reading": "ねだん",
+        "de": "Preis"
+      }
+    ]
+  },
+  {
+    "char": "停",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bummelzug (jeder Halt)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かくえきていしゃ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bummelzug (jeder Halt)“ im Alltagswort 各駅停車 (かくえきていしゃ, Bummelzug (jeder Halt)).",
+    "words": [
+      {
+        "jp": "各駅停車",
+        "reading": "かくえきていしゃ",
+        "de": "Bummelzug (jeder Halt)"
+      }
+    ]
+  },
+  {
+    "char": "健",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Gesund",
+      "Kräftig"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [
+      "すこ(やか)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Gesund“ über 健康 (けんこう, Gesundheit) und 健康診断 (けんこうしんだん).",
+    "words": [
+      {
+        "jp": "健康",
+        "reading": "けんこう",
+        "de": "Gesundheit"
+      },
+      {
+        "jp": "健康診断",
+        "reading": "けんこうしんだん",
+        "de": "Gesundheitscheck"
+      }
+    ]
+  },
+  {
+    "char": "傘",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Regenschirm"
+    ],
+    "onyomi": [
+      "サン"
+    ],
+    "kunyomi": [
+      "かさ"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Regenschirm“ im Alltagswort 傘 (かさ, Regenschirm).",
+    "words": [
+      {
+        "jp": "傘",
+        "reading": "かさ",
+        "de": "Regenschirm"
+      }
+    ]
+  },
+  {
+    "char": "備",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Vorbereiten"
+    ],
+    "onyomi": [
+      "ビ"
+    ],
+    "kunyomi": [
+      "そな(える)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Vorbereiten“ über 準備 (じゅんび, Vorbereitung) und 準備する (じゅんびする).",
+    "words": [
+      {
+        "jp": "準備",
+        "reading": "じゅんび",
+        "de": "Vorbereitung"
+      },
+      {
+        "jp": "準備する",
+        "reading": "じゅんびする",
+        "de": "vorbereiten"
+      }
+    ]
+  },
+  {
+    "char": "僚",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kollege"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "どうりょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kollege“ im Alltagswort 同僚 (どうりょう, Kollege).",
+    "words": [
+      {
+        "jp": "同僚",
+        "reading": "どうりょう",
+        "de": "Kollege"
+      }
+    ]
+  },
+  {
+    "char": "元",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Ursprung",
+      "Gesund"
+    ],
+    "onyomi": [
+      "ゲン",
+      "ガン"
+    ],
+    "kunyomi": [
+      "もと"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Ursprung“ im Alltagswort 元気 (げんき, gesund / munter).",
+    "words": [
+      {
+        "jp": "元気",
+        "reading": "げんき",
+        "de": "gesund / munter"
+      }
+    ]
+  },
+  {
+    "char": "光",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Licht",
+      "Scheinen"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "ひか(る)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Licht“ über 観光 (かんこう, Sightseeing) und 光る (ひかる).",
+    "words": [
+      {
+        "jp": "観光",
+        "reading": "かんこう",
+        "de": "Sightseeing"
+      },
+      {
+        "jp": "光る",
+        "reading": "ひかる",
+        "de": "leuchten / glänzen"
+      }
+    ]
+  },
+  {
+    "char": "全",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Ganz",
+      "Alle"
+    ],
+    "onyomi": [
+      "ゼン"
+    ],
+    "kunyomi": [
+      "すべ(て)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Ganz“ über 安全 (あんぜん, sicher) und 全然 (ぜんぜん).",
+    "words": [
+      {
+        "jp": "安全",
+        "reading": "あんぜん",
+        "de": "sicher"
+      },
+      {
+        "jp": "全然",
+        "reading": "ぜんぜん",
+        "de": "überhaupt nicht"
+      },
+      {
+        "jp": "全部",
+        "reading": "ぜんぶ",
+        "de": "alles / vollständig"
+      }
+    ]
+  },
+  {
+    "char": "公",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Öffentlich"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "おおやけ"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Öffentlich“ im Alltagswort 公園 (こうえん, Park).",
+    "words": [
+      {
+        "jp": "公園",
+        "reading": "こうえん",
+        "de": "Park"
+      }
+    ]
+  },
+  {
+    "char": "具",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Möbel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かぐ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Möbel“ im Alltagswort 家具 (かぐ, Möbel).",
+    "words": [
+      {
+        "jp": "家具",
+        "reading": "かぐ",
+        "de": "Möbel"
+      }
+    ]
+  },
+  {
+    "char": "内",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "innerhalb von"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "いない"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „innerhalb von“ über 以内 (いない, innerhalb von) und 案内 (あんない).",
+    "words": [
+      {
+        "jp": "以内",
+        "reading": "いない",
+        "de": "innerhalb von"
+      },
+      {
+        "jp": "案内",
+        "reading": "あんない",
+        "de": "Führung / Wegbeschreibung"
+      },
+      {
+        "jp": "国内",
+        "reading": "こくない",
+        "de": "Inland"
+      }
+    ]
+  },
+  {
+    "char": "冊",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Buch (Zähler)"
+    ],
+    "onyomi": [
+      "サツ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Buch (Zähler)“ im Alltagswort 一冊 (いっさつ, ein Buch (Zähler)).",
+    "words": [
+      {
+        "jp": "一冊",
+        "reading": "いっさつ",
+        "de": "ein Buch (Zähler)"
+      }
+    ]
+  },
+  {
+    "char": "冷",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Kalt",
+      "Kühlen"
+    ],
+    "onyomi": [
+      "レイ"
+    ],
+    "kunyomi": [
+      "つめ(たい)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Kalt“ über 冷たい (つめたい, kalt (Getränk)) und 冷蔵庫 (れいぞうこ).",
+    "words": [
+      {
+        "jp": "冷たい",
+        "reading": "つめたい",
+        "de": "kalt (Getränk)"
+      },
+      {
+        "jp": "冷蔵庫",
+        "reading": "れいぞうこ",
+        "de": "Kühlschrank"
+      },
+      {
+        "jp": "冷やす",
+        "reading": "ひやす",
+        "de": "kühlen"
+      }
+    ]
+  },
+  {
+    "char": "分",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Teil",
+      "Minute",
+      "Verstehen"
+    ],
+    "onyomi": [
+      "ブン",
+      "フン"
+    ],
+    "kunyomi": [
+      "わ(かる)"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Teil“ über 半分 (はんぶん, Hälfte) und 五分 (ごふん).",
+    "words": [
+      {
+        "jp": "半分",
+        "reading": "はんぶん",
+        "de": "Hälfte"
+      },
+      {
+        "jp": "五分",
+        "reading": "ごふん",
+        "de": "fünf Minuten"
+      },
+      {
+        "jp": "十分",
+        "reading": "じゅっぷん",
+        "de": "zehn Minuten"
+      }
+    ]
+  },
+  {
+    "char": "別",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Getrennt",
+      "Anders"
+    ],
+    "onyomi": [
+      "ベツ"
+    ],
+    "kunyomi": [
+      "わか(れる)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Getrennt“ über 特別 (とくべつ, besonders) und 別々 (べつべつ).",
+    "words": [
+      {
+        "jp": "特別",
+        "reading": "とくべつ",
+        "de": "besonders"
+      },
+      {
+        "jp": "別々",
+        "reading": "べつべつ",
+        "de": "getrennt"
+      },
+      {
+        "jp": "別れる",
+        "reading": "わかれる",
+        "de": "sich trennen"
+      }
+    ]
+  },
+  {
+    "char": "利",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Nutzen",
+      "Vorteil"
+    ],
+    "onyomi": [
+      "リ"
+    ],
+    "kunyomi": [
+      "き(く)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Nutzen“ im Alltagswort 便利 (べんり, praktisch / bequem).",
+    "words": [
+      {
+        "jp": "便利",
+        "reading": "べんり",
+        "de": "praktisch / bequem"
+      }
+    ]
+  },
+  {
+    "char": "到",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ankunft"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "とうちゃく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ankunft“ im Alltagswort 到着 (とうちゃく, Ankunft).",
+    "words": [
+      {
+        "jp": "到着",
+        "reading": "とうちゃく",
+        "de": "Ankunft"
+      }
+    ]
+  },
+  {
+    "char": "刺",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Visitenkarte"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "めいし"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Visitenkarte“ im Alltagswort 名刺 (めいし, Visitenkarte).",
+    "words": [
+      {
+        "jp": "名刺",
+        "reading": "めいし",
+        "de": "Visitenkarte"
+      }
+    ]
+  },
+  {
+    "char": "刻",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Fahrplan"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "じこくひょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Fahrplan“ im Alltagswort 時刻表 (じこくひょう, Fahrplan).",
+    "words": [
+      {
+        "jp": "時刻表",
+        "reading": "じこくひょう",
+        "de": "Fahrplan"
+      }
+    ]
+  },
+  {
+    "char": "則",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Regel / Vorschrift"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きそく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Regel / Vorschrift“ im Alltagswort 規則 (きそく, Regel / Vorschrift).",
+    "words": [
+      {
+        "jp": "規則",
+        "reading": "きそく",
+        "de": "Regel / Vorschrift"
+      }
+    ]
+  },
+  {
+    "char": "割",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Rabatt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "わりびき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Rabatt“ über 割引 (わりびき, Rabatt) und 割る (わる).",
+    "words": [
+      {
+        "jp": "割引",
+        "reading": "わりびき",
+        "de": "Rabatt"
+      },
+      {
+        "jp": "割る",
+        "reading": "わる",
+        "de": "zerbrechen / teilen (tr.)"
+      },
+      {
+        "jp": "割れる",
+        "reading": "われる",
+        "de": "zerbrechen (Glas, intr.)"
+      }
+    ]
+  },
+  {
+    "char": "力",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Ausdauer / Körperkraft"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "たいりょく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ausdauer / Körperkraft“ über 体力 (たいりょく, Ausdauer / Körperkraft) und 力 (ちから).",
+    "words": [
+      {
+        "jp": "体力",
+        "reading": "たいりょく",
+        "de": "Ausdauer / Körperkraft"
+      },
+      {
+        "jp": "力",
+        "reading": "ちから",
+        "de": "Kraft / Stärke"
+      }
+    ]
+  },
+  {
+    "char": "功",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Erfolg"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せいこう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Erfolg“ über 成功 (せいこう, Erfolg) und 成功する (せいこうする).",
+    "words": [
+      {
+        "jp": "成功",
+        "reading": "せいこう",
+        "de": "Erfolg"
+      },
+      {
+        "jp": "成功する",
+        "reading": "せいこうする",
+        "de": "gelingen / Erfolg haben"
+      }
+    ]
+  },
+  {
+    "char": "助",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Helfen"
+    ],
+    "onyomi": [
+      "ジョ"
+    ],
+    "kunyomi": [
+      "たす(ける)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Helfen“ im Alltagswort 助ける (たすける, retten / helfen).",
+    "words": [
+      {
+        "jp": "助ける",
+        "reading": "たすける",
+        "de": "retten / helfen"
+      }
+    ]
+  },
+  {
+    "char": "務",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Aufgabe",
+      "Pflicht"
+    ],
+    "onyomi": [
+      "ム"
+    ],
+    "kunyomi": [
+      "つと(める)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Aufgabe“ im Alltagswort 事務所 (じむしょ, Büro).",
+    "words": [
+      {
+        "jp": "事務所",
+        "reading": "じむしょ",
+        "de": "Büro"
+      }
+    ]
+  },
+  {
+    "char": "包",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Küchenmesser"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ほうちょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Küchenmesser“ über 包丁 (ほうちょう, Küchenmesser) und 包む (つつむ).",
+    "words": [
+      {
+        "jp": "包丁",
+        "reading": "ほうちょう",
+        "de": "Küchenmesser"
+      },
+      {
+        "jp": "包む",
+        "reading": "つつむ",
+        "de": "einpacken / wickeln"
+      }
+    ]
+  },
+  {
+    "char": "化",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Wandeln"
+    ],
+    "onyomi": [
+      "カ",
+      "ケ"
+    ],
+    "kunyomi": [
+      "ば(ける)"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Wandeln“ im Alltagswort 文化 (ぶんか, Kultur).",
+    "words": [
+      {
+        "jp": "文化",
+        "reading": "ぶんか",
+        "de": "Kultur"
+      }
+    ]
+  },
+  {
+    "char": "北",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Norden"
+    ],
+    "onyomi": [
+      "ホク"
+    ],
+    "kunyomi": [
+      "きた"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Norden“ im Alltagswort 北 (きた, Norden).",
+    "words": [
+      {
+        "jp": "北",
+        "reading": "きた",
+        "de": "Norden"
+      }
+    ]
+  },
+  {
+    "char": "午",
+    "level": "N5",
+    "category": "time",
+    "meaningDe": [
+      "Mittag"
+    ],
+    "onyomi": [
+      "ゴ"
+    ],
+    "kunyomi": [],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Mittag“ über 午前 (ごぜん, Vormittag) und 午後 (ごご).",
+    "words": [
+      {
+        "jp": "午前",
+        "reading": "ごぜん",
+        "de": "Vormittag"
+      },
+      {
+        "jp": "午後",
+        "reading": "ごご",
+        "de": "Nachmittag"
+      }
+    ]
+  },
+  {
+    "char": "半",
+    "level": "N5",
+    "category": "time",
+    "meaningDe": [
+      "Halb"
+    ],
+    "onyomi": [
+      "ハン"
+    ],
+    "kunyomi": [
+      "なか(ば)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Halb“ über 半分 (はんぶん, Hälfte) und 半 (はん).",
+    "words": [
+      {
+        "jp": "半分",
+        "reading": "はんぶん",
+        "de": "Hälfte"
+      },
+      {
+        "jp": "半",
+        "reading": "はん",
+        "de": "halb"
+      }
+    ]
+  },
+  {
+    "char": "卒",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Abschluss"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "そつぎょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Abschluss“ über 卒業 (そつぎょう, Abschluss) und 卒業する (そつぎょうする).",
+    "words": [
+      {
+        "jp": "卒業",
+        "reading": "そつぎょう",
+        "de": "Abschluss"
+      },
+      {
+        "jp": "卒業する",
+        "reading": "そつぎょうする",
+        "de": "abschließen (Schule/Uni)"
+      }
+    ]
+  },
+  {
+    "char": "南",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Süden"
+    ],
+    "onyomi": [
+      "ナン"
+    ],
+    "kunyomi": [
+      "みなみ"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Süden“ im Alltagswort 南 (みなみ, Süden).",
+    "words": [
+      {
+        "jp": "南",
+        "reading": "みなみ",
+        "de": "Süden"
+      }
+    ]
+  },
+  {
+    "char": "単",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Einfach",
+      "Einzeln"
+    ],
+    "onyomi": [
+      "タン"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Einfach“ im Alltagswort 簡単 (かんたん, einfach).",
+    "words": [
+      {
+        "jp": "簡単",
+        "reading": "かんたん",
+        "de": "einfach"
+      }
+    ]
+  },
+  {
+    "char": "危",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Gefährlich"
+    ],
+    "onyomi": [
+      "キ"
+    ],
+    "kunyomi": [
+      "あぶ(ない)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Gefährlich“ im Alltagswort 危険 (きけん, gefährlich).",
+    "words": [
+      {
+        "jp": "危険",
+        "reading": "きけん",
+        "de": "gefährlich"
+      }
+    ]
+  },
+  {
+    "char": "卵",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Ei"
+    ],
+    "onyomi": [
+      "ラン"
+    ],
+    "kunyomi": [
+      "たまご"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Ei“ im Alltagswort 卵 (たまご, Ei).",
+    "words": [
+      {
+        "jp": "卵",
+        "reading": "たまご",
+        "de": "Ei"
+      }
+    ]
+  },
+  {
+    "char": "厚",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "dick (Fläche/Buch)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あつい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „dick (Fläche/Buch)“ im Alltagswort 厚い (あつい, dick (Fläche/Buch)).",
+    "words": [
+      {
+        "jp": "厚い",
+        "reading": "あつい",
+        "de": "dick (Fläche/Buch)"
+      }
+    ]
+  },
+  {
+    "char": "厳",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "streng / hart"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きびしい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „streng / hart“ im Alltagswort 厳しい (きびしい, streng / hart).",
+    "words": [
+      {
+        "jp": "厳しい",
+        "reading": "きびしい",
+        "de": "streng / hart"
+      }
+    ]
+  },
+  {
+    "char": "去",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Vergehen",
+      "Weggehen"
+    ],
+    "onyomi": [
+      "キョ",
+      "コ"
+    ],
+    "kunyomi": [
+      "さ(る)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Vergehen“ im Alltagswort 去年 (きょねん, letztes Jahr).",
+    "words": [
+      {
+        "jp": "去年",
+        "reading": "きょねん",
+        "de": "letztes Jahr"
+      }
+    ]
+  },
+  {
+    "char": "参",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Besuchen (bescheiden)"
+    ],
+    "onyomi": [
+      "サン"
+    ],
+    "kunyomi": [
+      "まい(る)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Besuchen (bescheiden)“ im Alltagswort 参 (まいる, Besuchen (bescheiden)).",
+    "words": [
+      {
+        "jp": "参",
+        "reading": "まいる",
+        "de": "Besuchen (bescheiden)"
+      }
+    ]
+  },
+  {
+    "char": "反",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gegenteil / dagegen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "はんたい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gegenteil / dagegen“ im Alltagswort 反対 (はんたい, Gegenteil / dagegen).",
+    "words": [
+      {
+        "jp": "反対",
+        "reading": "はんたい",
+        "de": "Gegenteil / dagegen"
+      }
+    ]
+  },
+  {
+    "char": "取",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Nehmen"
+    ],
+    "onyomi": [
+      "シュ"
+    ],
+    "kunyomi": [
+      "と(る)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Nehmen“ im Alltagswort 取る (とる, nehmen).",
+    "words": [
+      {
+        "jp": "取る",
+        "reading": "とる",
+        "de": "nehmen"
+      }
+    ]
+  },
+  {
+    "char": "受",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Erhalten",
+      "Ablegen"
+    ],
+    "onyomi": [
+      "ジュ"
+    ],
+    "kunyomi": [
+      "う(ける)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Erhalten“ über 受付 (うけつけ, Empfang / Rezeption) und 受ける (うける).",
+    "words": [
+      {
+        "jp": "受付",
+        "reading": "うけつけ",
+        "de": "Empfang / Rezeption"
+      },
+      {
+        "jp": "受ける",
+        "reading": "うける",
+        "de": "ablegen / erhalten"
+      },
+      {
+        "jp": "受かる",
+        "reading": "うかる",
+        "de": "bestehen (Prüfung)"
+      }
+    ]
+  },
+  {
+    "char": "口",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Mund",
+      "Öffnung"
+    ],
+    "onyomi": [
+      "コウ",
+      "ク"
+    ],
+    "kunyomi": [
+      "くち"
+    ],
+    "strokes": 3,
+    "mnemonicDe": "Merke dir „Mund“ über 人口 (じんこう, Bevölkerung) und 出口 (でぐち).",
+    "words": [
+      {
+        "jp": "人口",
+        "reading": "じんこう",
+        "de": "Bevölkerung"
+      },
+      {
+        "jp": "出口",
+        "reading": "でぐち",
+        "de": "Ausgang"
+      },
+      {
+        "jp": "入口",
+        "reading": "いりぐち",
+        "de": "Eingang"
+      }
+    ]
+  },
+  {
+    "char": "召",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Rufen",
+      "Essen (höflich)"
+    ],
+    "onyomi": [
+      "ショウ"
+    ],
+    "kunyomi": [
+      "め(す)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Rufen“ im Alltagswort 召 (めす, Rufen).",
+    "words": [
+      {
+        "jp": "召",
+        "reading": "めす",
+        "de": "Rufen"
+      }
+    ]
+  },
+  {
+    "char": "台",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gestell",
+      "Plattform"
+    ],
+    "onyomi": [
+      "ダイ",
+      "タイ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Gestell“ über 台所 (だいどころ, Küche) und 台風 (たいふう).",
+    "words": [
+      {
+        "jp": "台所",
+        "reading": "だいどころ",
+        "de": "Küche"
+      },
+      {
+        "jp": "台風",
+        "reading": "たいふう",
+        "de": "Taifun"
+      },
+      {
+        "jp": "台所用品",
+        "reading": "だいどころようひん",
+        "de": "Küchenutensilien"
+      }
+    ]
+  },
+  {
+    "char": "叱",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Schimpfen"
+    ],
+    "onyomi": [
+      "シツ"
+    ],
+    "kunyomi": [
+      "しか(る)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Schimpfen“ im Alltagswort 叱る (しかる, schimpfen).",
+    "words": [
+      {
+        "jp": "叱る",
+        "reading": "しかる",
+        "de": "schimpfen"
+      }
+    ]
+  },
+  {
+    "char": "史",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Geschichte"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Geschichte“ im Alltagswort 歴史 (れきし, Geschichte).",
+    "words": [
+      {
+        "jp": "歴史",
+        "reading": "れきし",
+        "de": "Geschichte"
+      }
+    ]
+  },
+  {
+    "char": "右",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Rechts"
+    ],
+    "onyomi": [
+      "ウ",
+      "ユウ"
+    ],
+    "kunyomi": [
+      "みぎ"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Rechts“ im Alltagswort 右 (みぎ, rechts).",
+    "words": [
+      {
+        "jp": "右",
+        "reading": "みぎ",
+        "de": "rechts"
+      }
+    ]
+  },
+  {
+    "char": "号",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Nummer",
+      "Ausgabe"
+    ],
+    "onyomi": [
+      "ゴウ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Nummer“ über 信号 (しんごう, Ampel / Signal) und 信号機 (しんごうき).",
+    "words": [
+      {
+        "jp": "信号",
+        "reading": "しんごう",
+        "de": "Ampel / Signal"
+      },
+      {
+        "jp": "信号機",
+        "reading": "しんごうき",
+        "de": "Ampelanlage"
+      },
+      {
+        "jp": "電話番号",
+        "reading": "でんわばんごう",
+        "de": "Telefonnummer"
+      }
+    ]
+  },
+  {
+    "char": "司",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Verwalten"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Verwalten“ über 寿司 (すし, Sushi) und 上司 (じょうし).",
+    "words": [
+      {
+        "jp": "寿司",
+        "reading": "すし",
+        "de": "Sushi"
+      },
+      {
+        "jp": "上司",
+        "reading": "じょうし",
+        "de": "Vorgesetzter"
+      }
+    ]
+  },
+  {
+    "char": "各",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bummelzug (jeder Halt)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かくえきていしゃ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bummelzug (jeder Halt)“ im Alltagswort 各駅停車 (かくえきていしゃ, Bummelzug (jeder Halt)).",
+    "words": [
+      {
+        "jp": "各駅停車",
+        "reading": "かくえきていしゃ",
+        "de": "Bummelzug (jeder Halt)"
+      }
+    ]
+  },
+  {
+    "char": "合",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Passen",
+      "Zusammen"
+    ],
+    "onyomi": [
+      "ゴウ"
+    ],
+    "kunyomi": [
+      "あ(う)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Passen“ über 合格 (ごうかく, Bestehen (Prüfung)) und 都合 (つごう).",
+    "words": [
+      {
+        "jp": "合格",
+        "reading": "ごうかく",
+        "de": "Bestehen (Prüfung)"
+      },
+      {
+        "jp": "都合",
+        "reading": "つごう",
+        "de": "Umstand"
+      },
+      {
+        "jp": "間に合う",
+        "reading": "まにあう",
+        "de": "rechtzeitig ankommen"
+      }
+    ]
+  },
+  {
+    "char": "同",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kollege"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "どうりょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kollege“ im Alltagswort 同僚 (どうりょう, Kollege).",
+    "words": [
+      {
+        "jp": "同僚",
+        "reading": "どうりょう",
+        "de": "Kollege"
+      }
+    ]
+  },
+  {
+    "char": "名",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Name"
+    ],
+    "onyomi": [
+      "メイ",
+      "ミョウ"
+    ],
+    "kunyomi": [
+      "な"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Name“ über 名前 (なまえ, Name) und 有名 (ゆうめい).",
+    "words": [
+      {
+        "jp": "名前",
+        "reading": "なまえ",
+        "de": "Name"
+      },
+      {
+        "jp": "有名",
+        "reading": "ゆうめい",
+        "de": "berühmt"
+      },
+      {
+        "jp": "名刺",
+        "reading": "めいし",
+        "de": "Visitenkarte"
+      }
+    ]
+  },
+  {
+    "char": "吸",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Atmen",
+      "Saugen"
+    ],
+    "onyomi": [
+      "キュウ"
+    ],
+    "kunyomi": [
+      "す(う)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Atmen“ im Alltagswort 吸 (すう, Atmen).",
+    "words": [
+      {
+        "jp": "吸",
+        "reading": "すう",
+        "de": "Atmen"
+      }
+    ]
+  },
+  {
+    "char": "吹",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "wehen (Wind)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „wehen (Wind)“ im Alltagswort 吹く (ふく, wehen (Wind)).",
+    "words": [
+      {
+        "jp": "吹く",
+        "reading": "ふく",
+        "de": "wehen (Wind)"
+      }
+    ]
+  },
+  {
+    "char": "呂",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bad (in お風呂)"
+    ],
+    "onyomi": [
+      "ロ"
+    ],
+    "kunyomi": [],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Bad (in お風呂)“ im Alltagswort お風呂 (おふろ, Bad / Badewanne).",
+    "words": [
+      {
+        "jp": "お風呂",
+        "reading": "おふろ",
+        "de": "Bad / Badewanne"
+      }
+    ]
+  },
+  {
+    "char": "告",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bericht / Meldung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ほうこく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bericht / Meldung“ über 報告 (ほうこく, Bericht / Meldung) und 広告 (こうこく).",
+    "words": [
+      {
+        "jp": "報告",
+        "reading": "ほうこく",
+        "de": "Bericht / Meldung"
+      },
+      {
+        "jp": "広告",
+        "reading": "こうこく",
+        "de": "Werbung"
+      },
+      {
+        "jp": "報告する",
+        "reading": "ほうこくする",
+        "de": "berichten"
+      }
+    ]
+  },
+  {
+    "char": "味",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Geschmack"
+    ],
+    "onyomi": [
+      "ミ"
+    ],
+    "kunyomi": [
+      "あじ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Geschmack“ über 意味 (いみ, Bedeutung) und 趣味 (しゅみ).",
+    "words": [
+      {
+        "jp": "意味",
+        "reading": "いみ",
+        "de": "Bedeutung"
+      },
+      {
+        "jp": "趣味",
+        "reading": "しゅみ",
+        "de": "Hobby"
+      },
+      {
+        "jp": "味噌",
+        "reading": "みそ",
+        "de": "Miso"
+      }
+    ]
+  },
+  {
+    "char": "呼",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Rufen"
+    ],
+    "onyomi": [
+      "コ"
+    ],
+    "kunyomi": [
+      "よ(ぶ)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Rufen“ im Alltagswort 呼ぶ (よぶ, rufen / einladen).",
+    "words": [
+      {
+        "jp": "呼ぶ",
+        "reading": "よぶ",
+        "de": "rufen / einladen"
+      }
+    ]
+  },
+  {
+    "char": "和",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Frieden"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "へいわ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Frieden“ im Alltagswort 平和 (へいわ, Frieden).",
+    "words": [
+      {
+        "jp": "平和",
+        "reading": "へいわ",
+        "de": "Frieden"
+      }
+    ]
+  },
+  {
+    "char": "咲",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "blühen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "さく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „blühen“ im Alltagswort 咲く (さく, blühen).",
+    "words": [
+      {
+        "jp": "咲く",
+        "reading": "さく",
+        "de": "blühen"
+      }
+    ]
+  },
+  {
+    "char": "咳",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Husten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Husten“ im Alltagswort 咳 (せき, Husten).",
+    "words": [
+      {
+        "jp": "咳",
+        "reading": "せき",
+        "de": "Husten"
+      }
+    ]
+  },
+  {
+    "char": "品",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Rückgabe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "へんぴん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Rückgabe“ über 返品 (へんぴん, Rückgabe) und 品質 (ひんしつ).",
+    "words": [
+      {
+        "jp": "返品",
+        "reading": "へんぴん",
+        "de": "Rückgabe"
+      },
+      {
+        "jp": "品質",
+        "reading": "ひんしつ",
+        "de": "Qualität"
+      },
+      {
+        "jp": "台所用品",
+        "reading": "だいどころようひん",
+        "de": "Küchenutensilien"
+      }
+    ]
+  },
+  {
+    "char": "員",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Mitglied",
+      "Angestellter"
+    ],
+    "onyomi": [
+      "イン"
+    ],
+    "kunyomi": [],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Mitglied“ über 社員 (しゃいん, Angestellter) und 店員 (てんいん).",
+    "words": [
+      {
+        "jp": "社員",
+        "reading": "しゃいん",
+        "de": "Angestellter"
+      },
+      {
+        "jp": "店員",
+        "reading": "てんいん",
+        "de": "Verkäufer"
+      },
+      {
+        "jp": "会社員",
+        "reading": "かいしゃいん",
+        "de": "Firmenangestellter"
+      }
+    ]
+  },
+  {
+    "char": "問",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Frage"
+    ],
+    "onyomi": [
+      "モン"
+    ],
+    "kunyomi": [
+      "と(う)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Frage“ über 質問 (しつもん, Frage) und 問題 (もんだい).",
+    "words": [
+      {
+        "jp": "質問",
+        "reading": "しつもん",
+        "de": "Frage"
+      },
+      {
+        "jp": "問題",
+        "reading": "もんだい",
+        "de": "Problem / Aufgabe"
+      },
+      {
+        "jp": "問題点",
+        "reading": "もんだいてん",
+        "de": "Problemstelle"
+      }
+    ]
+  },
+  {
+    "char": "喜",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "sich freuen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "よろこぶ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „sich freuen“ im Alltagswort 喜ぶ (よろこぶ, sich freuen).",
+    "words": [
+      {
+        "jp": "喜ぶ",
+        "reading": "よろこぶ",
+        "de": "sich freuen"
+      }
+    ]
+  },
+  {
+    "char": "喫",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Trinken",
+      "Rauchen"
+    ],
+    "onyomi": [
+      "キツ"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Trinken“ im Alltagswort 喫茶店 (きっさてん, Kaffeehaus).",
+    "words": [
+      {
+        "jp": "喫茶店",
+        "reading": "きっさてん",
+        "de": "Kaffeehaus"
+      }
+    ]
+  },
+  {
+    "char": "噌",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Miso"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "みそ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Miso“ über 味噌 (みそ, Miso) und 味噌汁 (みそしる).",
+    "words": [
+      {
+        "jp": "味噌",
+        "reading": "みそ",
+        "de": "Miso"
+      },
+      {
+        "jp": "味噌汁",
+        "reading": "みそしる",
+        "de": "Misosuppe"
+      }
+    ]
+  },
+  {
+    "char": "団",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Futon / Bettdecke"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふとん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Futon / Bettdecke“ über 布団 (ふとん, Futon / Bettdecke) und 布団を敷く (ふとんをしく).",
+    "words": [
+      {
+        "jp": "布団",
+        "reading": "ふとん",
+        "de": "Futon / Bettdecke"
+      },
+      {
+        "jp": "布団を敷く",
+        "reading": "ふとんをしく",
+        "de": "Futon ausbreiten"
+      }
+    ]
+  },
+  {
+    "char": "困",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "in Schwierigkeiten sein"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こまる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „in Schwierigkeiten sein“ im Alltagswort 困る (こまる, in Schwierigkeiten sein).",
+    "words": [
+      {
+        "jp": "困る",
+        "reading": "こまる",
+        "de": "in Schwierigkeiten sein"
+      }
+    ]
+  },
+  {
+    "char": "図",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Karte",
+      "Zeichnung"
+    ],
+    "onyomi": [
+      "ズ",
+      "ト"
+    ],
+    "kunyomi": [
+      "はか(る)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Karte“ über 地図 (ちず, Landkarte) und 図書館 (としょかん).",
+    "words": [
+      {
+        "jp": "地図",
+        "reading": "ちず",
+        "de": "Landkarte"
+      },
+      {
+        "jp": "図書館",
+        "reading": "としょかん",
+        "de": "Bibliothek"
+      },
+      {
+        "jp": "地図アプリ",
+        "reading": "ちずあぷり",
+        "de": "Karten-App"
+      }
+    ]
+  },
+  {
+    "char": "園",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Park",
+      "Garten"
+    ],
+    "onyomi": [
+      "エン"
+    ],
+    "kunyomi": [
+      "その"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Park“ im Alltagswort 公園 (こうえん, Park).",
+    "words": [
+      {
+        "jp": "公園",
+        "reading": "こうえん",
+        "de": "Park"
+      }
+    ]
+  },
+  {
+    "char": "地",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Erde",
+      "Boden"
+    ],
+    "onyomi": [
+      "チ",
+      "ジ"
+    ],
+    "kunyomi": [],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Erde“ über 地図 (ちず, Landkarte) und 地球 (ちきゅう).",
+    "words": [
+      {
+        "jp": "地図",
+        "reading": "ちず",
+        "de": "Landkarte"
+      },
+      {
+        "jp": "地球",
+        "reading": "ちきゅう",
+        "de": "Erde (Planet)"
+      },
+      {
+        "jp": "地震",
+        "reading": "じしん",
+        "de": "Erdbeben"
+      }
+    ]
+  },
+  {
+    "char": "城",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Burg / Schloss"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しろ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Burg / Schloss“ im Alltagswort 城 (しろ, Burg / Schloss).",
+    "words": [
+      {
+        "jp": "城",
+        "reading": "しろ",
+        "de": "Burg / Schloss"
+      }
+    ]
+  },
+  {
+    "char": "報",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bericht",
+      "Meldung"
+    ],
+    "onyomi": [
+      "ホウ"
+    ],
+    "kunyomi": [
+      "むく(いる)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Bericht“ über 報告 (ほうこく, Bericht / Meldung) und 情報 (じょうほう).",
+    "words": [
+      {
+        "jp": "報告",
+        "reading": "ほうこく",
+        "de": "Bericht / Meldung"
+      },
+      {
+        "jp": "情報",
+        "reading": "じょうほう",
+        "de": "Information"
+      },
+      {
+        "jp": "天気予報",
+        "reading": "てんきよほう",
+        "de": "Wetterbericht"
+      }
+    ]
+  },
+  {
+    "char": "場",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ort",
+      "Platz"
+    ],
+    "onyomi": [
+      "ジョウ"
+    ],
+    "kunyomi": [
+      "ば"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Ort“ über 工場 (こうじょう, Fabrik) und 場所 (ばしょ).",
+    "words": [
+      {
+        "jp": "工場",
+        "reading": "こうじょう",
+        "de": "Fabrik"
+      },
+      {
+        "jp": "場所",
+        "reading": "ばしょ",
+        "de": "Ort / Platz"
+      },
+      {
+        "jp": "駐車場",
+        "reading": "ちゅうしゃじょう",
+        "de": "Parkplatz"
+      }
+    ]
+  },
+  {
+    "char": "塩",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Salz"
+    ],
+    "onyomi": [
+      "エン"
+    ],
+    "kunyomi": [
+      "しお"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Salz“ im Alltagswort 塩 (しお, Salz).",
+    "words": [
+      {
+        "jp": "塩",
+        "reading": "しお",
+        "de": "Salz"
+      }
+    ]
+  },
+  {
+    "char": "境",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Umwelt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かんきょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Umwelt“ im Alltagswort 環境 (かんきょう, Umwelt).",
+    "words": [
+      {
+        "jp": "環境",
+        "reading": "かんきょう",
+        "de": "Umwelt"
+      }
+    ]
+  },
+  {
+    "char": "増",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Zunehmen"
+    ],
+    "onyomi": [
+      "ゾウ"
+    ],
+    "kunyomi": [
+      "ふ(える)"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Zunehmen“ über 増える (ふえる, zunehmen) und 増やす (ふやす).",
+    "words": [
+      {
+        "jp": "増える",
+        "reading": "ふえる",
+        "de": "zunehmen"
+      },
+      {
+        "jp": "増やす",
+        "reading": "ふやす",
+        "de": "erhöhen / vermehren"
+      }
+    ]
+  },
+  {
+    "char": "壁",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Wand"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かべ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Wand“ im Alltagswort 壁 (かべ, Wand).",
+    "words": [
+      {
+        "jp": "壁",
+        "reading": "かべ",
+        "de": "Wand"
+      }
+    ]
+  },
+  {
+    "char": "壊",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Zerbrechen"
+    ],
+    "onyomi": [
+      "カイ"
+    ],
+    "kunyomi": [
+      "こわ(れる)"
+    ],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Zerbrechen“ über 壊す (こわす, kaputtmachen) und 壊れる (こわれる).",
+    "words": [
+      {
+        "jp": "壊す",
+        "reading": "こわす",
+        "de": "kaputtmachen"
+      },
+      {
+        "jp": "壊れる",
+        "reading": "こわれる",
+        "de": "kaputtgehen"
+      }
+    ]
+  },
+  {
+    "char": "士",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Fachmann",
+      "Samurai"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [],
+    "strokes": 3,
+    "mnemonicDe": "Merke dir „Fachmann“ im Alltagswort 富士山 (ふじさん, Mount Fuji).",
+    "words": [
+      {
+        "jp": "富士山",
+        "reading": "ふじさん",
+        "de": "Mount Fuji"
+      }
+    ]
+  },
+  {
+    "char": "声",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Stimme"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こえ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Stimme“ im Alltagswort 声 (こえ, Stimme).",
+    "words": [
+      {
+        "jp": "声",
+        "reading": "こえ",
+        "de": "Stimme"
+      }
+    ]
+  },
+  {
+    "char": "売",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Verkaufen"
+    ],
+    "onyomi": [
+      "バイ"
+    ],
+    "kunyomi": [
+      "う(る)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Verkaufen“ im Alltagswort 売る (うる, verkaufen).",
+    "words": [
+      {
+        "jp": "売る",
+        "reading": "うる",
+        "de": "verkaufen"
+      }
+    ]
+  },
+  {
+    "char": "変",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Ändern",
+      "Seltsam"
+    ],
+    "onyomi": [
+      "ヘン"
+    ],
+    "kunyomi": [
+      "か(わる)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Ändern“ über 大変 (たいへん, schwer / anstrengend) und 変える (かえる).",
+    "words": [
+      {
+        "jp": "大変",
+        "reading": "たいへん",
+        "de": "schwer / anstrengend"
+      },
+      {
+        "jp": "変える",
+        "reading": "かえる",
+        "de": "ändern"
+      },
+      {
+        "jp": "変わる",
+        "reading": "かわる",
+        "de": "sich ändern"
+      }
+    ]
+  },
+  {
+    "char": "夕",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "früher Abend"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ゆうがた"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „früher Abend“ über 夕方 (ゆうがた, früher Abend) und 夕食 (ゆうしょく).",
+    "words": [
+      {
+        "jp": "夕方",
+        "reading": "ゆうがた",
+        "de": "früher Abend"
+      },
+      {
+        "jp": "夕食",
+        "reading": "ゆうしょく",
+        "de": "Abendessen (formell)"
+      }
+    ]
+  },
+  {
+    "char": "多",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Viele"
+    ],
+    "onyomi": [
+      "タ"
+    ],
+    "kunyomi": [
+      "おお(い)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Viele“ im Alltagswort 多い (おおい, viel / zahlreich).",
+    "words": [
+      {
+        "jp": "多い",
+        "reading": "おおい",
+        "de": "viel / zahlreich"
+      }
+    ]
+  },
+  {
+    "char": "夜",
+    "level": "N5",
+    "category": "time",
+    "meaningDe": [
+      "Nacht"
+    ],
+    "onyomi": [
+      "ヤ"
+    ],
+    "kunyomi": [
+      "よる",
+      "よ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Nacht“ im Alltagswort 夜 (よる, Nacht).",
+    "words": [
+      {
+        "jp": "夜",
+        "reading": "よる",
+        "de": "Nacht"
+      }
+    ]
+  },
+  {
+    "char": "太",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "dick"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふとい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „dick“ im Alltagswort 太い (ふとい, dick).",
+    "words": [
+      {
+        "jp": "太い",
+        "reading": "ふとい",
+        "de": "dick"
+      }
+    ]
+  },
+  {
+    "char": "夫",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Ehemann"
+    ],
+    "onyomi": [
+      "フ"
+    ],
+    "kunyomi": [
+      "おっと"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Ehemann“ über 夫婦 (ふうふ, Ehepaar) und 丈夫 (じょうぶ).",
+    "words": [
+      {
+        "jp": "夫婦",
+        "reading": "ふうふ",
+        "de": "Ehepaar"
+      },
+      {
+        "jp": "丈夫",
+        "reading": "じょうぶ",
+        "de": "stabil / robust"
+      }
+    ]
+  },
+  {
+    "char": "失",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Verlieren",
+      "Fehler"
+    ],
+    "onyomi": [
+      "シツ"
+    ],
+    "kunyomi": [
+      "うしな(う)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Verlieren“ über 失礼 (しつれい, Unhöflichkeit / Entschuldigung) und 失敗 (しっぱい).",
+    "words": [
+      {
+        "jp": "失礼",
+        "reading": "しつれい",
+        "de": "Unhöflichkeit / Entschuldigung"
+      },
+      {
+        "jp": "失敗",
+        "reading": "しっぱい",
+        "de": "Misserfolg / Fehler"
+      },
+      {
+        "jp": "失敗する",
+        "reading": "しっぱいする",
+        "de": "scheitern"
+      }
+    ]
+  },
+  {
+    "char": "好",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Mögen",
+      "Gut"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "す(き)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Mögen“ im Alltagswort 好き (すき, mögen).",
+    "words": [
+      {
+        "jp": "好き",
+        "reading": "すき",
+        "de": "mögen"
+      }
+    ]
+  },
+  {
+    "char": "妻",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ehefrau"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "つま"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ehefrau“ im Alltagswort 妻 (つま, Ehefrau).",
+    "words": [
+      {
+        "jp": "妻",
+        "reading": "つま",
+        "de": "Ehefrau"
+      }
+    ]
+  },
+  {
+    "char": "始",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Beginnen"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "はじ(める)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Beginnen“ über 始める (はじめる, beginnen) und 始まる (はじまる).",
+    "words": [
+      {
+        "jp": "始める",
+        "reading": "はじめる",
+        "de": "beginnen"
+      },
+      {
+        "jp": "始まる",
+        "reading": "はじまる",
+        "de": "anfangen (intr.)"
+      }
+    ]
+  },
+  {
+    "char": "娘",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Tochter"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むすめ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Tochter“ im Alltagswort 娘 (むすめ, Tochter).",
+    "words": [
+      {
+        "jp": "娘",
+        "reading": "むすめ",
+        "de": "Tochter"
+      }
+    ]
+  },
+  {
+    "char": "婚",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Heirat / Ehe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けっこん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Heirat / Ehe“ über 結婚 (けっこん, Heirat / Ehe) und 離婚 (りこん).",
+    "words": [
+      {
+        "jp": "結婚",
+        "reading": "けっこん",
+        "de": "Heirat / Ehe"
+      },
+      {
+        "jp": "離婚",
+        "reading": "りこん",
+        "de": "Scheidung"
+      },
+      {
+        "jp": "結婚する",
+        "reading": "けっこんする",
+        "de": "heiraten"
+      }
+    ]
+  },
+  {
+    "char": "婦",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ehepaar"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふうふ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ehepaar“ im Alltagswort 夫婦 (ふうふ, Ehepaar).",
+    "words": [
+      {
+        "jp": "夫婦",
+        "reading": "ふうふ",
+        "de": "Ehepaar"
+      }
+    ]
+  },
+  {
+    "char": "嫌",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Nicht mögen"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [
+      "きら(い)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Nicht mögen“ im Alltagswort 嫌い (きらい, nicht mögen).",
+    "words": [
+      {
+        "jp": "嫌い",
+        "reading": "きらい",
+        "de": "nicht mögen"
+      }
+    ]
+  },
+  {
+    "char": "嬉",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Froh",
+      "Glücklich"
+    ],
+    "onyomi": [
+      "キ"
+    ],
+    "kunyomi": [
+      "うれ(しい)"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Froh“ im Alltagswort 嬉しい (うれしい, froh / glücklich).",
+    "words": [
+      {
+        "jp": "嬉しい",
+        "reading": "うれしい",
+        "de": "froh / glücklich"
+      }
+    ]
+  },
+  {
+    "char": "季",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Jahreszeit"
+    ],
+    "onyomi": [
+      "キ"
+    ],
+    "kunyomi": [],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Jahreszeit“ im Alltagswort 季節 (きせつ, Jahreszeit).",
+    "words": [
+      {
+        "jp": "季節",
+        "reading": "きせつ",
+        "de": "Jahreszeit"
+      }
+    ]
+  },
+  {
+    "char": "守",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "beschützen / einhalten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "まもる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „beschützen / einhalten“ im Alltagswort 守る (まもる, beschützen / einhalten).",
+    "words": [
+      {
+        "jp": "守る",
+        "reading": "まもる",
+        "de": "beschützen / einhalten"
+      }
+    ]
+  },
+  {
+    "char": "定",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Festlegen"
+    ],
+    "onyomi": [
+      "テイ",
+      "ジョウ"
+    ],
+    "kunyomi": [
+      "さだ(める)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Festlegen“ über 予定 (よてい, Plan / Termin) und 指定席 (していせき).",
+    "words": [
+      {
+        "jp": "予定",
+        "reading": "よてい",
+        "de": "Plan / Termin"
+      },
+      {
+        "jp": "指定席",
+        "reading": "していせき",
+        "de": "reservierter Sitzplatz"
+      }
+    ]
+  },
+  {
+    "char": "客",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Gast",
+      "Kunde"
+    ],
+    "onyomi": [
+      "キャク"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Gast“ im Alltagswort 客 (きゃく, Gast / Kunde).",
+    "words": [
+      {
+        "jp": "客",
+        "reading": "きゃく",
+        "de": "Gast / Kunde"
+      }
+    ]
+  },
+  {
+    "char": "室",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zimmer",
+      "Raum"
+    ],
+    "onyomi": [
+      "シツ"
+    ],
+    "kunyomi": [
+      "むろ"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Zimmer“ über 教室 (きょうしつ, Klassenzimmer) und 会議室 (かいぎしつ).",
+    "words": [
+      {
+        "jp": "教室",
+        "reading": "きょうしつ",
+        "de": "Klassenzimmer"
+      },
+      {
+        "jp": "会議室",
+        "reading": "かいぎしつ",
+        "de": "Konferenzraum"
+      }
+    ]
+  },
+  {
+    "char": "宿",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Unterkunft"
+    ],
+    "onyomi": [
+      "シュク"
+    ],
+    "kunyomi": [
+      "やど"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Unterkunft“ im Alltagswort 宿題 (しゅくだい, Hausaufgabe).",
+    "words": [
+      {
+        "jp": "宿題",
+        "reading": "しゅくだい",
+        "de": "Hausaufgabe"
+      }
+    ]
+  },
+  {
+    "char": "寂",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "einsam"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "さびしい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „einsam“ im Alltagswort 寂しい (さびしい, einsam).",
+    "words": [
+      {
+        "jp": "寂しい",
+        "reading": "さびしい",
+        "de": "einsam"
+      }
+    ]
+  },
+  {
+    "char": "富",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Reichtum"
+    ],
+    "onyomi": [
+      "フ",
+      "フウ"
+    ],
+    "kunyomi": [
+      "と(む)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Reichtum“ im Alltagswort 富士山 (ふじさん, Mount Fuji).",
+    "words": [
+      {
+        "jp": "富士山",
+        "reading": "ふじさん",
+        "de": "Mount Fuji"
+      }
+    ]
+  },
+  {
+    "char": "察",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Vermuten",
+      "Polizei"
+    ],
+    "onyomi": [
+      "サツ"
+    ],
+    "kunyomi": [],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Vermuten“ im Alltagswort 警察 (けいさつ, Polizei).",
+    "words": [
+      {
+        "jp": "警察",
+        "reading": "けいさつ",
+        "de": "Polizei"
+      }
+    ]
+  },
+  {
+    "char": "寧",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Höflich",
+      "Sorgfältig"
+    ],
+    "onyomi": [
+      "ネイ"
+    ],
+    "kunyomi": [],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Höflich“ im Alltagswort 丁寧 (ていねい, höflich / sorgfältig).",
+    "words": [
+      {
+        "jp": "丁寧",
+        "reading": "ていねい",
+        "de": "höflich / sorgfältig"
+      }
+    ]
+  },
+  {
+    "char": "寺",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "buddhistischer Tempel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "てら"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „buddhistischer Tempel“ im Alltagswort 寺 (てら, buddhistischer Tempel).",
+    "words": [
+      {
+        "jp": "寺",
+        "reading": "てら",
+        "de": "buddhistischer Tempel"
+      }
+    ]
+  },
+  {
+    "char": "対",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gegenteil / dagegen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "はんたい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gegenteil / dagegen“ im Alltagswort 反対 (はんたい, Gegenteil / dagegen).",
+    "words": [
+      {
+        "jp": "反対",
+        "reading": "はんたい",
+        "de": "Gegenteil / dagegen"
+      }
+    ]
+  },
+  {
+    "char": "寿",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Langes Leben",
+      "Sushi"
+    ],
+    "onyomi": [
+      "ジュ"
+    ],
+    "kunyomi": [
+      "ことぶき"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Langes Leben“ im Alltagswort 寿司 (すし, Sushi).",
+    "words": [
+      {
+        "jp": "寿司",
+        "reading": "すし",
+        "de": "Sushi"
+      }
+    ]
+  },
+  {
+    "char": "射",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Spritze / Impfung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ちゅうしゃ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Spritze / Impfung“ im Alltagswort 注射 (ちゅうしゃ, Spritze / Impfung).",
+    "words": [
+      {
+        "jp": "注射",
+        "reading": "ちゅうしゃ",
+        "de": "Spritze / Impfung"
+      }
+    ]
+  },
+  {
+    "char": "将",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Zukunft",
+      "General"
+    ],
+    "onyomi": [
+      "ショウ"
+    ],
+    "kunyomi": [],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Zukunft“ im Alltagswort 将来 (しょうらい, Zukunft (persönlich)).",
+    "words": [
+      {
+        "jp": "将来",
+        "reading": "しょうらい",
+        "de": "Zukunft (persönlich)"
+      }
+    ]
+  },
+  {
+    "char": "少",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Wenig"
+    ],
+    "onyomi": [
+      "ショウ"
+    ],
+    "kunyomi": [
+      "すく(ない)",
+      "すこ(し)"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Wenig“ über 少し (すこし, ein wenig) und 少ない (すくない).",
+    "words": [
+      {
+        "jp": "少し",
+        "reading": "すこし",
+        "de": "ein wenig"
+      },
+      {
+        "jp": "少ない",
+        "reading": "すくない",
+        "de": "wenig"
+      }
+    ]
+  },
+  {
+    "char": "局",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Amt",
+      "Büro"
+    ],
+    "onyomi": [
+      "キョク"
+    ],
+    "kunyomi": [],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Amt“ über 薬局 (やっきょく, Apotheke) und 郵便局 (ゆうびんきょく).",
+    "words": [
+      {
+        "jp": "薬局",
+        "reading": "やっきょく",
+        "de": "Apotheke"
+      },
+      {
+        "jp": "郵便局",
+        "reading": "ゆうびんきょく",
+        "de": "Postamt"
+      }
+    ]
+  },
+  {
+    "char": "届",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ankommen / erreichen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "とどく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ankommen / erreichen“ über 届く (とどく, ankommen / erreichen) und 届ける (とどける).",
+    "words": [
+      {
+        "jp": "届く",
+        "reading": "とどく",
+        "de": "ankommen / erreichen"
+      },
+      {
+        "jp": "届ける",
+        "reading": "とどける",
+        "de": "liefern / überbringen"
+      }
+    ]
+  },
+  {
+    "char": "屋",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Laden",
+      "Dach",
+      "Zimmer"
+    ],
+    "onyomi": [
+      "オク"
+    ],
+    "kunyomi": [
+      "や"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Laden“ über 部屋 (へや, Zimmer) und 本屋 (ほんや).",
+    "words": [
+      {
+        "jp": "部屋",
+        "reading": "へや",
+        "de": "Zimmer"
+      },
+      {
+        "jp": "本屋",
+        "reading": "ほんや",
+        "de": "Buchladen"
+      },
+      {
+        "jp": "屋根",
+        "reading": "やね",
+        "de": "Dach"
+      }
+    ]
+  },
+  {
+    "char": "履",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Lebenslauf"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "りれきしょ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Lebenslauf“ im Alltagswort 履歴書 (りれきしょ, Lebenslauf).",
+    "words": [
+      {
+        "jp": "履歴書",
+        "reading": "りれきしょ",
+        "de": "Lebenslauf"
+      }
+    ]
+  },
+  {
+    "char": "岸",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Küste / Strand"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かいがん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Küste / Strand“ im Alltagswort 海岸 (かいがん, Küste / Strand).",
+    "words": [
+      {
+        "jp": "海岸",
+        "reading": "かいがん",
+        "de": "Küste / Strand"
+      }
+    ]
+  },
+  {
+    "char": "島",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Insel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しま"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Insel“ im Alltagswort 島 (しま, Insel).",
+    "words": [
+      {
+        "jp": "島",
+        "reading": "しま",
+        "de": "Insel"
+      }
+    ]
+  },
+  {
+    "char": "工",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Handwerk",
+      "Fabrik"
+    ],
+    "onyomi": [
+      "コウ",
+      "ク"
+    ],
+    "kunyomi": [],
+    "strokes": 3,
+    "mnemonicDe": "Merke dir „Handwerk“ im Alltagswort 工場 (こうじょう, Fabrik).",
+    "words": [
+      {
+        "jp": "工場",
+        "reading": "こうじょう",
+        "de": "Fabrik"
+      }
+    ]
+  },
+  {
+    "char": "左",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Links"
+    ],
+    "onyomi": [
+      "サ"
+    ],
+    "kunyomi": [
+      "ひだり"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Links“ im Alltagswort 左 (ひだり, links).",
+    "words": [
+      {
+        "jp": "左",
+        "reading": "ひだり",
+        "de": "links"
+      }
+    ]
+  },
+  {
+    "char": "差",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Unterschied"
+    ],
+    "onyomi": [
+      "サ"
+    ],
+    "kunyomi": [
+      "さ(す)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Unterschied“ im Alltagswort 交差点 (こうさてん, Kreuzung).",
+    "words": [
+      {
+        "jp": "交差点",
+        "reading": "こうさてん",
+        "de": "Kreuzung"
+      }
+    ]
+  },
+  {
+    "char": "市",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Stadt",
+      "Markt"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "いち"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Stadt“ über 市役所 (しやくしょ, Rathaus) und 市 (し).",
+    "words": [
+      {
+        "jp": "市役所",
+        "reading": "しやくしょ",
+        "de": "Rathaus"
+      },
+      {
+        "jp": "市",
+        "reading": "し",
+        "de": "Stadt"
+      }
+    ]
+  },
+  {
+    "char": "布",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Stoff",
+      "Tuch"
+    ],
+    "onyomi": [
+      "フ"
+    ],
+    "kunyomi": [
+      "ぬの"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Stoff“ über 財布 (さいふ, Geldbeutel) und 布団 (ふとん).",
+    "words": [
+      {
+        "jp": "財布",
+        "reading": "さいふ",
+        "de": "Geldbeutel"
+      },
+      {
+        "jp": "布団",
+        "reading": "ふとん",
+        "de": "Futon / Bettdecke"
+      },
+      {
+        "jp": "財布の中",
+        "reading": "さいふのなか",
+        "de": "im Geldbeutel"
+      }
+    ]
+  },
+  {
+    "char": "席",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Sitzplatz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ざせき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Sitzplatz“ über 座席 (ざせき, Sitzplatz) und 自由席 (じゆうせき).",
+    "words": [
+      {
+        "jp": "座席",
+        "reading": "ざせき",
+        "de": "Sitzplatz"
+      },
+      {
+        "jp": "自由席",
+        "reading": "じゆうせき",
+        "de": "nicht reservierter Sitzplatz"
+      },
+      {
+        "jp": "指定席",
+        "reading": "していせき",
+        "de": "reservierter Sitzplatz"
+      }
+    ]
+  },
+  {
+    "char": "帯",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gürtel",
+      "Mobil"
+    ],
+    "onyomi": [
+      "タイ"
+    ],
+    "kunyomi": [
+      "おび"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Gürtel“ im Alltagswort 携帯 (けいたい, Handy).",
+    "words": [
+      {
+        "jp": "携帯",
+        "reading": "けいたい",
+        "de": "Handy"
+      }
+    ]
+  },
+  {
+    "char": "帽",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Hut",
+      "Mütze"
+    ],
+    "onyomi": [
+      "ボウ"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Hut“ im Alltagswort 帽子 (ぼうし, Hut / Mütze).",
+    "words": [
+      {
+        "jp": "帽子",
+        "reading": "ぼうし",
+        "de": "Hut / Mütze"
+      }
+    ]
+  },
+  {
+    "char": "平",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Frieden"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "へいわ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Frieden“ im Alltagswort 平和 (へいわ, Frieden).",
+    "words": [
+      {
+        "jp": "平和",
+        "reading": "へいわ",
+        "de": "Frieden"
+      }
+    ]
+  },
+  {
+    "char": "幹",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Shinkansen (Hochgeschwindigkeitszug)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しんかんせん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Shinkansen (Hochgeschwindigkeitszug)“ im Alltagswort 新幹線 (しんかんせん, Shinkansen (Hochgeschwindigkeitszug)).",
+    "words": [
+      {
+        "jp": "新幹線",
+        "reading": "しんかんせん",
+        "de": "Shinkansen (Hochgeschwindigkeitszug)"
+      }
+    ]
+  },
+  {
+    "char": "広",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Breit",
+      "Geräumig"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "ひろ(い)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Breit“ über 広い (ひろい, breit / geräumig) und 広告 (こうこく).",
+    "words": [
+      {
+        "jp": "広い",
+        "reading": "ひろい",
+        "de": "breit / geräumig"
+      },
+      {
+        "jp": "広告",
+        "reading": "こうこく",
+        "de": "Werbung"
+      }
+    ]
+  },
+  {
+    "char": "床",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Fußboden"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ゆか"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Fußboden“ im Alltagswort 床 (ゆか, Fußboden).",
+    "words": [
+      {
+        "jp": "床",
+        "reading": "ゆか",
+        "de": "Fußboden"
+      }
+    ]
+  },
+  {
+    "char": "度",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Mal",
+      "Grad"
+    ],
+    "onyomi": [
+      "ド"
+    ],
+    "kunyomi": [
+      "たび"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Mal“ im Alltagswort 一度 (いちど, einmal).",
+    "words": [
+      {
+        "jp": "一度",
+        "reading": "いちど",
+        "de": "einmal"
+      }
+    ]
+  },
+  {
+    "char": "座",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Sitzen"
+    ],
+    "onyomi": [
+      "ザ"
+    ],
+    "kunyomi": [
+      "すわ(る)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Sitzen“ über 座る (すわる, sitzen) und 座席 (ざせき).",
+    "words": [
+      {
+        "jp": "座る",
+        "reading": "すわる",
+        "de": "sitzen"
+      },
+      {
+        "jp": "座席",
+        "reading": "ざせき",
+        "de": "Sitzplatz"
+      },
+      {
+        "jp": "銀行口座",
+        "reading": "ぎんこうこうざ",
+        "de": "Bankkonto"
+      }
+    ]
+  },
+  {
+    "char": "庫",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kühlschrank"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "れいぞうこ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kühlschrank“ im Alltagswort 冷蔵庫 (れいぞうこ, Kühlschrank).",
+    "words": [
+      {
+        "jp": "冷蔵庫",
+        "reading": "れいぞうこ",
+        "de": "Kühlschrank"
+      }
+    ]
+  },
+  {
+    "char": "庭",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Garten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "にわ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Garten“ im Alltagswort 庭 (にわ, Garten).",
+    "words": [
+      {
+        "jp": "庭",
+        "reading": "にわ",
+        "de": "Garten"
+      }
+    ]
+  },
+  {
+    "char": "康",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Gesundheit"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Gesundheit“ über 健康 (けんこう, Gesundheit) und 健康診断 (けんこうしんだん).",
+    "words": [
+      {
+        "jp": "健康",
+        "reading": "けんこう",
+        "de": "Gesundheit"
+      },
+      {
+        "jp": "健康診断",
+        "reading": "けんこうしんだん",
+        "de": "Gesundheitscheck"
+      }
+    ]
+  },
+  {
+    "char": "廊",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Flur / Korridor"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ろうか"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Flur / Korridor“ im Alltagswort 廊下 (ろうか, Flur / Korridor).",
+    "words": [
+      {
+        "jp": "廊下",
+        "reading": "ろうか",
+        "de": "Flur / Korridor"
+      }
+    ]
+  },
+  {
+    "char": "建",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Bauen"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [
+      "た(てる)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Bauen“ im Alltagswort 建てる (たてる, bauen).",
+    "words": [
+      {
+        "jp": "建てる",
+        "reading": "たてる",
+        "de": "bauen"
+      }
+    ]
+  },
+  {
+    "char": "弁",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bento",
+      "Rede"
+    ],
+    "onyomi": [
+      "ベン"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Bento“ im Alltagswort お弁当 (おべんとう, Bento-Lunchbox).",
+    "words": [
+      {
+        "jp": "お弁当",
+        "reading": "おべんとう",
+        "de": "Bento-Lunchbox"
+      }
+    ]
+  },
+  {
+    "char": "引",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Ziehen"
+    ],
+    "onyomi": [
+      "イン"
+    ],
+    "kunyomi": [
+      "ひ(く)"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Ziehen“ über 引く (ひく, ziehen) und 割引 (わりびき).",
+    "words": [
+      {
+        "jp": "引く",
+        "reading": "ひく",
+        "de": "ziehen"
+      },
+      {
+        "jp": "割引",
+        "reading": "わりびき",
+        "de": "Rabatt"
+      },
+      {
+        "jp": "引越し",
+        "reading": "ひっこし",
+        "de": "Umzug"
+      }
+    ]
+  },
+  {
+    "char": "弱",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Schwach"
+    ],
+    "onyomi": [
+      "ジャク"
+    ],
+    "kunyomi": [
+      "よわ(い)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Schwach“ im Alltagswort 弱い (よわい, schwach).",
+    "words": [
+      {
+        "jp": "弱い",
+        "reading": "よわい",
+        "de": "schwach"
+      }
+    ]
+  },
+  {
+    "char": "張",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Dienstreise"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しゅっちょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Dienstreise“ über 出張 (しゅっちょう, Dienstreise) und 緊張 (きんちょう).",
+    "words": [
+      {
+        "jp": "出張",
+        "reading": "しゅっちょう",
+        "de": "Dienstreise"
+      },
+      {
+        "jp": "緊張",
+        "reading": "きんちょう",
+        "de": "Nervosität"
+      },
+      {
+        "jp": "頑張る",
+        "reading": "がんばる",
+        "de": "sein Bestes geben"
+      }
+    ]
+  },
+  {
+    "char": "弾",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Spielen (Instrument)"
+    ],
+    "onyomi": [
+      "ダン"
+    ],
+    "kunyomi": [
+      "ひ(く)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Spielen (Instrument)“ im Alltagswort 弾 (ひく, Spielen (Instrument)).",
+    "words": [
+      {
+        "jp": "弾",
+        "reading": "ひく",
+        "de": "Spielen (Instrument)"
+      }
+    ]
+  },
+  {
+    "char": "当",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Treffen",
+      "Bento"
+    ],
+    "onyomi": [
+      "トウ"
+    ],
+    "kunyomi": [
+      "あ(たる)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Treffen“ über 適当 (てきとう, passend / angemessen) und 本当 (ほんとう).",
+    "words": [
+      {
+        "jp": "適当",
+        "reading": "てきとう",
+        "de": "passend / angemessen"
+      },
+      {
+        "jp": "本当",
+        "reading": "ほんとう",
+        "de": "wirklich"
+      },
+      {
+        "jp": "お弁当",
+        "reading": "おべんとう",
+        "de": "Bento-Lunchbox"
+      }
+    ]
+  },
+  {
+    "char": "形",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Form / Gestalt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かたち"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Form / Gestalt“ im Alltagswort 形 (かたち, Form / Gestalt).",
+    "words": [
+      {
+        "jp": "形",
+        "reading": "かたち",
+        "de": "Form / Gestalt"
+      }
+    ]
+  },
+  {
+    "char": "役",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Rathaus"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しやくしょ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Rathaus“ im Alltagswort 市役所 (しやくしょ, Rathaus).",
+    "words": [
+      {
+        "jp": "市役所",
+        "reading": "しやくしょ",
+        "de": "Rathaus"
+      }
+    ]
+  },
+  {
+    "char": "彼",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Er"
+    ],
+    "onyomi": [
+      "ヒ"
+    ],
+    "kunyomi": [
+      "かれ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Er“ über 彼女 (かのじょ, sie / Freundin) und 彼 (かれ).",
+    "words": [
+      {
+        "jp": "彼女",
+        "reading": "かのじょ",
+        "de": "sie / Freundin"
+      },
+      {
+        "jp": "彼",
+        "reading": "かれ",
+        "de": "er / Freund"
+      }
+    ]
+  },
+  {
+    "char": "往",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Hin- und Rückfahrt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おうふく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Hin- und Rückfahrt“ im Alltagswort 往復 (おうふく, Hin- und Rückfahrt).",
+    "words": [
+      {
+        "jp": "往復",
+        "reading": "おうふく",
+        "de": "Hin- und Rückfahrt"
+      }
+    ]
+  },
+  {
+    "char": "律",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gesetz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ほうりつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gesetz“ im Alltagswort 法律 (ほうりつ, Gesetz).",
+    "words": [
+      {
+        "jp": "法律",
+        "reading": "ほうりつ",
+        "de": "Gesetz"
+      }
+    ]
+  },
+  {
+    "char": "得",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Erhalten"
+    ],
+    "onyomi": [
+      "トク"
+    ],
+    "kunyomi": [
+      "え(る)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Erhalten“ im Alltagswort 得 (える, Erhalten).",
+    "words": [
+      {
+        "jp": "得",
+        "reading": "える",
+        "de": "Erhalten"
+      }
+    ]
+  },
+  {
+    "char": "復",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Wiederholen"
+    ],
+    "onyomi": [
+      "フク"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Wiederholen“ über 復習 (ふくしゅう, Wiederholung) und 往復 (おうふく).",
+    "words": [
+      {
+        "jp": "復習",
+        "reading": "ふくしゅう",
+        "de": "Wiederholung"
+      },
+      {
+        "jp": "往復",
+        "reading": "おうふく",
+        "de": "Hin- und Rückfahrt"
+      },
+      {
+        "jp": "復習する",
+        "reading": "ふくしゅうする",
+        "de": "wiederholen (Lernstoff)"
+      }
+    ]
+  },
+  {
+    "char": "心",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Herz",
+      "Geist"
+    ],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "こころ"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Herz“ über 安心 (あんしん, Erleichterung) und 心配 (しんぱい).",
+    "words": [
+      {
+        "jp": "安心",
+        "reading": "あんしん",
+        "de": "Erleichterung"
+      },
+      {
+        "jp": "心配",
+        "reading": "しんぱい",
+        "de": "Sorge"
+      },
+      {
+        "jp": "熱心",
+        "reading": "ねっしん",
+        "de": "eifrig / engagiert"
+      }
+    ]
+  },
+  {
+    "char": "必",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Sicher",
+      "Unbedingt"
+    ],
+    "onyomi": [
+      "ヒツ"
+    ],
+    "kunyomi": [
+      "かなら(ず)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Sicher“ über 必要 (ひつよう, notwendig) und 必ず (かならず).",
+    "words": [
+      {
+        "jp": "必要",
+        "reading": "ひつよう",
+        "de": "notwendig"
+      },
+      {
+        "jp": "必ず",
+        "reading": "かならず",
+        "de": "auf jeden Fall / unbedingt"
+      }
+    ]
+  },
+  {
+    "char": "怒",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "wütend werden"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おこる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „wütend werden“ im Alltagswort 怒る (おこる, wütend werden).",
+    "words": [
+      {
+        "jp": "怒る",
+        "reading": "おこる",
+        "de": "wütend werden"
+      }
+    ]
+  },
+  {
+    "char": "怖",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Gruselig",
+      "Angst"
+    ],
+    "onyomi": [
+      "フ"
+    ],
+    "kunyomi": [
+      "こわ(い)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gruselig“ im Alltagswort 怖い (こわい, gruselig / beängstigend).",
+    "words": [
+      {
+        "jp": "怖い",
+        "reading": "こわい",
+        "de": "gruselig / beängstigend"
+      }
+    ]
+  },
+  {
+    "char": "急",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Eilen",
+      "Plötzlich"
+    ],
+    "onyomi": [
+      "キュウ"
+    ],
+    "kunyomi": [
+      "いそ(ぐ)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Eilen“ über 急ぐ (いそぐ, sich beeilen) und 急行 (きゅうこう).",
+    "words": [
+      {
+        "jp": "急ぐ",
+        "reading": "いそぐ",
+        "de": "sich beeilen"
+      },
+      {
+        "jp": "急行",
+        "reading": "きゅうこう",
+        "de": "Eilzug"
+      },
+      {
+        "jp": "特急",
+        "reading": "とっきゅう",
+        "de": "Schnellzug"
+      }
+    ]
+  },
+  {
+    "char": "怪",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Verletzung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けが"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Verletzung“ im Alltagswort 怪我 (けが, Verletzung).",
+    "words": [
+      {
+        "jp": "怪我",
+        "reading": "けが",
+        "de": "Verletzung"
+      }
+    ]
+  },
+  {
+    "char": "恋",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Partner/in / Liebe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こいびと"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Partner/in / Liebe“ im Alltagswort 恋人 (こいびと, Partner/in / Liebe).",
+    "words": [
+      {
+        "jp": "恋人",
+        "reading": "こいびと",
+        "de": "Partner/in / Liebe"
+      }
+    ]
+  },
+  {
+    "char": "恥",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "peinlich / schüchtern"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "はずかしい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „peinlich / schüchtern“ im Alltagswort 恥ずかしい (はずかしい, peinlich / schüchtern).",
+    "words": [
+      {
+        "jp": "恥ずかしい",
+        "reading": "はずかしい",
+        "de": "peinlich / schüchtern"
+      }
+    ]
+  },
+  {
+    "char": "息",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Sohn"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むすこ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Sohn“ im Alltagswort 息子 (むすこ, Sohn).",
+    "words": [
+      {
+        "jp": "息子",
+        "reading": "むすこ",
+        "de": "Sohn"
+      }
+    ]
+  },
+  {
+    "char": "悪",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Schlecht",
+      "Böse"
+    ],
+    "onyomi": [
+      "アク"
+    ],
+    "kunyomi": [
+      "わる(い)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Schlecht“ im Alltagswort 悪い (わるい, schlecht).",
+    "words": [
+      {
+        "jp": "悪い",
+        "reading": "わるい",
+        "de": "schlecht"
+      }
+    ]
+  },
+  {
+    "char": "悲",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Traurig"
+    ],
+    "onyomi": [
+      "ヒ"
+    ],
+    "kunyomi": [
+      "かな(しい)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Traurig“ im Alltagswort 悲しい (かなしい, traurig).",
+    "words": [
+      {
+        "jp": "悲しい",
+        "reading": "かなしい",
+        "de": "traurig"
+      }
+    ]
+  },
+  {
+    "char": "情",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Information"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "じょうほう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Information“ im Alltagswort 情報 (じょうほう, Information).",
+    "words": [
+      {
+        "jp": "情報",
+        "reading": "じょうほう",
+        "de": "Information"
+      }
+    ]
+  },
+  {
+    "char": "意",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Sinn",
+      "Absicht"
+    ],
+    "onyomi": [
+      "イ"
+    ],
+    "kunyomi": [],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Sinn“ über 意味 (いみ, Bedeutung) und 意見 (いけん).",
+    "words": [
+      {
+        "jp": "意味",
+        "reading": "いみ",
+        "de": "Bedeutung"
+      },
+      {
+        "jp": "意見",
+        "reading": "いけん",
+        "de": "Meinung"
+      },
+      {
+        "jp": "注意",
+        "reading": "ちゅうい",
+        "de": "Vorsicht / Hinweis"
+      }
+    ]
+  },
+  {
+    "char": "慣",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gewohnheit / Brauch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しゅうかん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gewohnheit / Brauch“ über 習慣 (しゅうかん, Gewohnheit / Brauch) und 慣れる (なれる).",
+    "words": [
+      {
+        "jp": "習慣",
+        "reading": "しゅうかん",
+        "de": "Gewohnheit / Brauch"
+      },
+      {
+        "jp": "慣れる",
+        "reading": "なれる",
+        "de": "sich gewöhnen an"
+      }
+    ]
+  },
+  {
+    "char": "憩",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Pause / Rast"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きゅうけい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Pause / Rast“ über 休憩 (きゅうけい, Pause / Rast) und 休憩する (きゅうけいする).",
+    "words": [
+      {
+        "jp": "休憩",
+        "reading": "きゅうけい",
+        "de": "Pause / Rast"
+      },
+      {
+        "jp": "休憩する",
+        "reading": "きゅうけいする",
+        "de": "Pause machen"
+      }
+    ]
+  },
+  {
+    "char": "成",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Erfolg"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せいこう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Erfolg“ über 成功 (せいこう, Erfolg) und 成績 (せいせき).",
+    "words": [
+      {
+        "jp": "成功",
+        "reading": "せいこう",
+        "de": "Erfolg"
+      },
+      {
+        "jp": "成績",
+        "reading": "せいせき",
+        "de": "Noten / Leistung"
+      },
+      {
+        "jp": "賛成",
+        "reading": "さんせい",
+        "de": "Zustimmung / dafür"
+      }
+    ]
+  },
+  {
+    "char": "我",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Verletzung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けが"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Verletzung“ im Alltagswort 怪我 (けが, Verletzung).",
+    "words": [
+      {
+        "jp": "怪我",
+        "reading": "けが",
+        "de": "Verletzung"
+      }
+    ]
+  },
+  {
+    "char": "戻",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "zurückkehren"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "もどる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „zurückkehren“ über 戻る (もどる, zurückkehren) und 戻す (もどす).",
+    "words": [
+      {
+        "jp": "戻る",
+        "reading": "もどる",
+        "de": "zurückkehren"
+      },
+      {
+        "jp": "戻す",
+        "reading": "もどす",
+        "de": "zurückstellen / zurückgeben"
+      }
+    ]
+  },
+  {
+    "char": "所",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ort",
+      "Stelle"
+    ],
+    "onyomi": [
+      "ショ"
+    ],
+    "kunyomi": [
+      "ところ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ort“ über 台所 (だいどころ, Küche) und 場所 (ばしょ).",
+    "words": [
+      {
+        "jp": "台所",
+        "reading": "だいどころ",
+        "de": "Küche"
+      },
+      {
+        "jp": "場所",
+        "reading": "ばしょ",
+        "de": "Ort / Platz"
+      },
+      {
+        "jp": "住所",
+        "reading": "じゅうしょ",
+        "de": "Adresse"
+      }
+    ]
+  },
+  {
+    "char": "手",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Hand"
+    ],
+    "onyomi": [
+      "シュ"
+    ],
+    "kunyomi": [
+      "て"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Hand“ über 手紙 (てがみ, Brief) und 上手 (じょうず).",
+    "words": [
+      {
+        "jp": "手紙",
+        "reading": "てがみ",
+        "de": "Brief"
+      },
+      {
+        "jp": "上手",
+        "reading": "じょうず",
+        "de": "gut in / geschickt"
+      },
+      {
+        "jp": "下手",
+        "reading": "へた",
+        "de": "schlecht in / ungeschickt"
+      }
+    ]
+  },
+  {
+    "char": "払",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Bezahlen"
+    ],
+    "onyomi": [
+      "フツ"
+    ],
+    "kunyomi": [
+      "はら(う)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Bezahlen“ im Alltagswort 払う (はらう, bezahlen).",
+    "words": [
+      {
+        "jp": "払う",
+        "reading": "はらう",
+        "de": "bezahlen"
+      }
+    ]
+  },
+  {
+    "char": "技",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Technik / Technologie"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ぎじゅつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Technik / Technologie“ im Alltagswort 技術 (ぎじゅつ, Technik / Technologie).",
+    "words": [
+      {
+        "jp": "技術",
+        "reading": "ぎじゅつ",
+        "de": "Technik / Technologie"
+      }
+    ]
+  },
+  {
+    "char": "折",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "falten / brechen (tr.)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „falten / brechen (tr.)“ über 折る (おる, falten / brechen (tr.)) und 折れる (おれる).",
+    "words": [
+      {
+        "jp": "折る",
+        "reading": "おる",
+        "de": "falten / brechen (tr.)"
+      },
+      {
+        "jp": "折れる",
+        "reading": "おれる",
+        "de": "brechen / knicken (intr.)"
+      }
+    ]
+  },
+  {
+    "char": "押",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Drücken"
+    ],
+    "onyomi": [
+      "オウ"
+    ],
+    "kunyomi": [
+      "お(す)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Drücken“ im Alltagswort 押す (おす, drücken).",
+    "words": [
+      {
+        "jp": "押す",
+        "reading": "おす",
+        "de": "drücken"
+      }
+    ]
+  },
+  {
+    "char": "拶",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Begrüßung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あいさつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Begrüßung“ im Alltagswort 挨拶 (あいさつ, Begrüßung).",
+    "words": [
+      {
+        "jp": "挨拶",
+        "reading": "あいさつ",
+        "de": "Begrüßung"
+      }
+    ]
+  },
+  {
+    "char": "拾",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "aufheben"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ひろう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „aufheben“ im Alltagswort 拾う (ひろう, aufheben).",
+    "words": [
+      {
+        "jp": "拾う",
+        "reading": "ひろう",
+        "de": "aufheben"
+      }
+    ]
+  },
+  {
+    "char": "持",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Halten",
+      "Tragen"
+    ],
+    "onyomi": [
+      "ジ"
+    ],
+    "kunyomi": [
+      "も(つ)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Halten“ über 持つ (もつ, halten / tragen) und 気持ち (きもち).",
+    "words": [
+      {
+        "jp": "持つ",
+        "reading": "もつ",
+        "de": "halten / tragen"
+      },
+      {
+        "jp": "気持ち",
+        "reading": "きもち",
+        "de": "Gefühl / Empfindung"
+      }
+    ]
+  },
+  {
+    "char": "指",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "reservierter Sitzplatz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "していせき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „reservierter Sitzplatz“ über 指定席 (していせき, reservierter Sitzplatz) und 指 (ゆび).",
+    "words": [
+      {
+        "jp": "指定席",
+        "reading": "していせき",
+        "de": "reservierter Sitzplatz"
+      },
+      {
+        "jp": "指",
+        "reading": "ゆび",
+        "de": "Finger"
+      }
+    ]
+  },
+  {
+    "char": "挨",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Begrüßung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あいさつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Begrüßung“ im Alltagswort 挨拶 (あいさつ, Begrüßung).",
+    "words": [
+      {
+        "jp": "挨拶",
+        "reading": "あいさつ",
+        "de": "Begrüßung"
+      }
+    ]
+  },
+  {
+    "char": "捨",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "wegwerfen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "すてる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „wegwerfen“ im Alltagswort 捨てる (すてる, wegwerfen).",
+    "words": [
+      {
+        "jp": "捨てる",
+        "reading": "すてる",
+        "de": "wegwerfen"
+      }
+    ]
+  },
+  {
+    "char": "掃",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Fegen",
+      "Putzen"
+    ],
+    "onyomi": [
+      "ソウ"
+    ],
+    "kunyomi": [
+      "は(く)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Fegen“ über 掃除 (そうじ, Putzen) und 掃除機 (そうじき).",
+    "words": [
+      {
+        "jp": "掃除",
+        "reading": "そうじ",
+        "de": "Putzen"
+      },
+      {
+        "jp": "掃除機",
+        "reading": "そうじき",
+        "de": "Staubsauger"
+      },
+      {
+        "jp": "掃除する",
+        "reading": "そうじする",
+        "de": "putzen"
+      }
+    ]
+  },
+  {
+    "char": "授",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Unterricht geben"
+    ],
+    "onyomi": [
+      "ジュ"
+    ],
+    "kunyomi": [
+      "さず(ける)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Unterricht geben“ im Alltagswort 授業 (じゅぎょう, Unterricht).",
+    "words": [
+      {
+        "jp": "授業",
+        "reading": "じゅぎょう",
+        "de": "Unterricht"
+      }
+    ]
+  },
+  {
+    "char": "掛",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "dauern / kosten / hängen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かかる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „dauern / kosten / hängen“ über 掛かる (かかる, dauern / kosten / hängen) und 掛ける (かける).",
+    "words": [
+      {
+        "jp": "掛かる",
+        "reading": "かかる",
+        "de": "dauern / kosten / hängen"
+      },
+      {
+        "jp": "掛ける",
+        "reading": "かける",
+        "de": "aufhängen / anrufen"
+      }
+    ]
+  },
+  {
+    "char": "探",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Suchen"
+    ],
+    "onyomi": [
+      "タン"
+    ],
+    "kunyomi": [
+      "さが(す)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Suchen“ im Alltagswort 探す (さがす, suchen).",
+    "words": [
+      {
+        "jp": "探す",
+        "reading": "さがす",
+        "de": "suchen"
+      }
+    ]
+  },
+  {
+    "char": "接",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Vorstellungsgespräch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "めんせつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Vorstellungsgespräch“ im Alltagswort 面接 (めんせつ, Vorstellungsgespräch).",
+    "words": [
+      {
+        "jp": "面接",
+        "reading": "めんせつ",
+        "de": "Vorstellungsgespräch"
+      }
+    ]
+  },
+  {
+    "char": "提",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Einreichen"
+    ],
+    "onyomi": [
+      "テイ"
+    ],
+    "kunyomi": [
+      "さ(げる)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Einreichen“ über 提出 (ていしゅつ, Einreichung) und 提出する (ていしゅつする).",
+    "words": [
+      {
+        "jp": "提出",
+        "reading": "ていしゅつ",
+        "de": "Einreichung"
+      },
+      {
+        "jp": "提出する",
+        "reading": "ていしゅつする",
+        "de": "einreichen"
+      }
+    ]
+  },
+  {
+    "char": "換",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Umtausch / Austausch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こうかん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Umtausch / Austausch“ über 交換 (こうかん, Umtausch / Austausch) und 乗り換え (のりかえ).",
+    "words": [
+      {
+        "jp": "交換",
+        "reading": "こうかん",
+        "de": "Umtausch / Austausch"
+      },
+      {
+        "jp": "乗り換え",
+        "reading": "のりかえ",
+        "de": "Umstieg"
+      },
+      {
+        "jp": "乗り換える",
+        "reading": "のりかえる",
+        "de": "umsteigen"
+      }
+    ]
+  },
+  {
+    "char": "携",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Mitführen",
+      "Handy"
+    ],
+    "onyomi": [
+      "ケイ"
+    ],
+    "kunyomi": [
+      "たずさ(える)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Mitführen“ im Alltagswort 携帯 (けいたい, Handy).",
+    "words": [
+      {
+        "jp": "携帯",
+        "reading": "けいたい",
+        "de": "Handy"
+      }
+    ]
+  },
+  {
+    "char": "撮",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Fotografieren"
+    ],
+    "onyomi": [
+      "サツ"
+    ],
+    "kunyomi": [
+      "と(る)"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Fotografieren“ im Alltagswort 撮る (とる, fotografieren).",
+    "words": [
+      {
+        "jp": "撮る",
+        "reading": "とる",
+        "de": "fotografieren"
+      }
+    ]
+  },
+  {
+    "char": "改",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Fahrkartensperre"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かいさつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Fahrkartensperre“ im Alltagswort 改札 (かいさつ, Fahrkartensperre).",
+    "words": [
+      {
+        "jp": "改札",
+        "reading": "かいさつ",
+        "de": "Fahrkartensperre"
+      }
+    ]
+  },
+  {
+    "char": "政",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Politik"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せいじ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Politik“ im Alltagswort 政治 (せいじ, Politik).",
+    "words": [
+      {
+        "jp": "政治",
+        "reading": "せいじ",
+        "de": "Politik"
+      }
+    ]
+  },
+  {
+    "char": "故",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Grund",
+      "Unfall"
+    ],
+    "onyomi": [
+      "コ"
+    ],
+    "kunyomi": [
+      "ゆえ"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Grund“ im Alltagswort 事故 (じこ, Unfall).",
+    "words": [
+      {
+        "jp": "事故",
+        "reading": "じこ",
+        "de": "Unfall"
+      }
+    ]
+  },
+  {
+    "char": "敗",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Misserfolg / Fehler"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しっぱい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Misserfolg / Fehler“ über 失敗 (しっぱい, Misserfolg / Fehler) und 失敗する (しっぱいする).",
+    "words": [
+      {
+        "jp": "失敗",
+        "reading": "しっぱい",
+        "de": "Misserfolg / Fehler"
+      },
+      {
+        "jp": "失敗する",
+        "reading": "しっぱいする",
+        "de": "scheitern"
+      }
+    ]
+  },
+  {
+    "char": "散",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Verstreuen",
+      "Spazieren"
+    ],
+    "onyomi": [
+      "サン"
+    ],
+    "kunyomi": [
+      "ち(る)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Verstreuen“ über 散歩 (さんぽ, Spaziergang) und 散歩する (さんぽする).",
+    "words": [
+      {
+        "jp": "散歩",
+        "reading": "さんぽ",
+        "de": "Spaziergang"
+      },
+      {
+        "jp": "散歩する",
+        "reading": "さんぽする",
+        "de": "spazieren gehen"
+      }
+    ]
+  },
+  {
+    "char": "数",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Mathematik"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "すうがく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Mathematik“ über 数学 (すうがく, Mathematik) und 数字 (すうじ).",
+    "words": [
+      {
+        "jp": "数学",
+        "reading": "すうがく",
+        "de": "Mathematik"
+      },
+      {
+        "jp": "数字",
+        "reading": "すうじ",
+        "de": "Ziffer / Zahl"
+      },
+      {
+        "jp": "数",
+        "reading": "かず",
+        "de": "Zahl / Anzahl"
+      }
+    ]
+  },
+  {
+    "char": "敷",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Futon ausbreiten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふとんをしく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Futon ausbreiten“ im Alltagswort 布団を敷く (ふとんをしく, Futon ausbreiten).",
+    "words": [
+      {
+        "jp": "布団を敷く",
+        "reading": "ふとんをしく",
+        "de": "Futon ausbreiten"
+      }
+    ]
+  },
+  {
+    "char": "文",
+    "level": "N5",
+    "category": "society",
+    "meaningDe": [
+      "Satz",
+      "Text",
+      "Kultur"
+    ],
+    "onyomi": [
+      "ブン",
+      "モン"
+    ],
+    "kunyomi": [
+      "ふみ"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Satz“ über 文化 (ぶんか, Kultur) und 注文 (ちゅうもん).",
+    "words": [
+      {
+        "jp": "文化",
+        "reading": "ぶんか",
+        "de": "Kultur"
+      },
+      {
+        "jp": "注文",
+        "reading": "ちゅうもん",
+        "de": "Bestellung"
+      },
+      {
+        "jp": "文法",
+        "reading": "ぶんぽう",
+        "de": "Grammatik"
+      }
+    ]
+  },
+  {
+    "char": "断",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ablehnen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ことわる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ablehnen“ über 断る (ことわる, ablehnen) und 横断歩道 (おうだんほどう).",
+    "words": [
+      {
+        "jp": "断る",
+        "reading": "ことわる",
+        "de": "ablehnen"
+      },
+      {
+        "jp": "横断歩道",
+        "reading": "おうだんほどう",
+        "de": "Zebrastreifen"
+      },
+      {
+        "jp": "健康診断",
+        "reading": "けんこうしんだん",
+        "de": "Gesundheitscheck"
+      }
+    ]
+  },
+  {
+    "char": "方",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Richtung",
+      "Art"
+    ],
+    "onyomi": [
+      "ホウ"
+    ],
+    "kunyomi": [
+      "かた"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Richtung“ über 夕方 (ゆうがた, früher Abend) und 仕方 (しかた).",
+    "words": [
+      {
+        "jp": "夕方",
+        "reading": "ゆうがた",
+        "de": "früher Abend"
+      },
+      {
+        "jp": "仕方",
+        "reading": "しかた",
+        "de": "Art und Weise"
+      }
+    ]
+  },
+  {
+    "char": "明",
+    "level": "N5",
+    "category": "time",
+    "meaningDe": [
+      "Hell",
+      "Klar",
+      "Morgen"
+    ],
+    "onyomi": [
+      "メイ",
+      "ミョウ"
+    ],
+    "kunyomi": [
+      "あか(るい)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Hell“ über 明日 (あした, morgen) und 明るい (あかるい).",
+    "words": [
+      {
+        "jp": "明日",
+        "reading": "あした",
+        "de": "morgen"
+      },
+      {
+        "jp": "明るい",
+        "reading": "あかるい",
+        "de": "hell / fröhlich"
+      },
+      {
+        "jp": "説明会",
+        "reading": "せつめいかい",
+        "de": "Infoveranstaltung"
+      }
+    ]
+  },
+  {
+    "char": "昨",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Gestern",
+      "Vorherig"
+    ],
+    "onyomi": [
+      "サク"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Gestern“ im Alltagswort 昨日 (きのう, gestern).",
+    "words": [
+      {
+        "jp": "昨日",
+        "reading": "きのう",
+        "de": "gestern"
+      }
+    ]
+  },
+  {
+    "char": "景",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Landschaft / Aussicht"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けしき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Landschaft / Aussicht“ im Alltagswort 景色 (けしき, Landschaft / Aussicht).",
+    "words": [
+      {
+        "jp": "景色",
+        "reading": "けしき",
+        "de": "Landschaft / Aussicht"
+      }
+    ]
+  },
+  {
+    "char": "晴",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Sonnig",
+      "Klar"
+    ],
+    "onyomi": [
+      "セイ"
+    ],
+    "kunyomi": [
+      "は(れる)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Sonnig“ über 晴れる (はれる, aufklaren / sonnig werden) und 素晴らしい (すばらしい).",
+    "words": [
+      {
+        "jp": "晴れる",
+        "reading": "はれる",
+        "de": "aufklaren / sonnig werden"
+      },
+      {
+        "jp": "素晴らしい",
+        "reading": "すばらしい",
+        "de": "wunderbar / großartig"
+      }
+    ]
+  },
+  {
+    "char": "暇",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Freie Zeit"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "ひま"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Freie Zeit“ im Alltagswort 暇 (ひま, frei / unbeschäftigt).",
+    "words": [
+      {
+        "jp": "暇",
+        "reading": "ひま",
+        "de": "frei / unbeschäftigt"
+      }
+    ]
+  },
+  {
+    "char": "曜",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Wochentag"
+    ],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [],
+    "strokes": 18,
+    "mnemonicDe": "Merke dir „Wochentag“ über 月曜日 (げつようび, Montag) und 火曜日 (かようび).",
+    "words": [
+      {
+        "jp": "月曜日",
+        "reading": "げつようび",
+        "de": "Montag"
+      },
+      {
+        "jp": "火曜日",
+        "reading": "かようび",
+        "de": "Dienstag"
+      },
+      {
+        "jp": "水曜日",
+        "reading": "すいようび",
+        "de": "Mittwoch"
+      }
+    ]
+  },
+  {
+    "char": "曲",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Abbiegen",
+      "Melodie"
+    ],
+    "onyomi": [
+      "キョク"
+    ],
+    "kunyomi": [
+      "ま(がる)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Abbiegen“ im Alltagswort 曲がる (まがる, abbiegen).",
+    "words": [
+      {
+        "jp": "曲がる",
+        "reading": "まがる",
+        "de": "abbiegen"
+      }
+    ]
+  },
+  {
+    "char": "更",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Adressänderung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "じゅうしょへんこう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Adressänderung“ im Alltagswort 住所変更 (じゅうしょへんこう, Adressänderung).",
+    "words": [
+      {
+        "jp": "住所変更",
+        "reading": "じゅうしょへんこう",
+        "de": "Adressänderung"
+      }
+    ]
+  },
+  {
+    "char": "最",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Am meisten"
+    ],
+    "onyomi": [
+      "サイ"
+    ],
+    "kunyomi": [
+      "もっと(も)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Am meisten“ im Alltagswort 最近 (さいきん, in letzter Zeit).",
+    "words": [
+      {
+        "jp": "最近",
+        "reading": "さいきん",
+        "de": "in letzter Zeit"
+      }
+    ]
+  },
+  {
+    "char": "有",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Haben",
+      "Existieren"
+    ],
+    "onyomi": [
+      "ユウ",
+      "ウ"
+    ],
+    "kunyomi": [
+      "あ(る)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Haben“ über 有名 (ゆうめい, berühmt) und 有料 (ゆうりょう).",
+    "words": [
+      {
+        "jp": "有名",
+        "reading": "ゆうめい",
+        "de": "berühmt"
+      },
+      {
+        "jp": "有料",
+        "reading": "ゆうりょう",
+        "de": "kostenpflichtig"
+      }
+    ]
+  },
+  {
+    "char": "服",
+    "level": "N5",
+    "category": "society",
+    "meaningDe": [
+      "Kleidung"
+    ],
+    "onyomi": [
+      "フク"
+    ],
+    "kunyomi": [],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kleidung“ im Alltagswort 服 (ふく, Kleidung).",
+    "words": [
+      {
+        "jp": "服",
+        "reading": "ふく",
+        "de": "Kleidung"
+      }
+    ]
+  },
+  {
+    "char": "未",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Noch nicht"
+    ],
+    "onyomi": [
+      "ミ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Noch nicht“ im Alltagswort 未来 (みらい, Zukunft).",
+    "words": [
+      {
+        "jp": "未来",
+        "reading": "みらい",
+        "de": "Zukunft"
+      }
+    ]
+  },
+  {
+    "char": "末",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Ende"
+    ],
+    "onyomi": [
+      "マツ"
+    ],
+    "kunyomi": [
+      "すえ"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Ende“ im Alltagswort 週末 (しゅうまつ, Wochenende).",
+    "words": [
+      {
+        "jp": "週末",
+        "reading": "しゅうまつ",
+        "de": "Wochenende"
+      }
+    ]
+  },
+  {
+    "char": "札",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Fahrkartensperre"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かいさつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Fahrkartensperre“ im Alltagswort 改札 (かいさつ, Fahrkartensperre).",
+    "words": [
+      {
+        "jp": "改札",
+        "reading": "かいさつ",
+        "de": "Fahrkartensperre"
+      }
+    ]
+  },
+  {
+    "char": "机",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schreibtisch"
+    ],
+    "onyomi": [
+      "キ"
+    ],
+    "kunyomi": [
+      "つくえ"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Schreibtisch“ im Alltagswort 机 (つくえ, Schreibtisch).",
+    "words": [
+      {
+        "jp": "机",
+        "reading": "つくえ",
+        "de": "Schreibtisch"
+      }
+    ]
+  },
+  {
+    "char": "村",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Dorf"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むら"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Dorf“ im Alltagswort 村 (むら, Dorf).",
+    "words": [
+      {
+        "jp": "村",
+        "reading": "むら",
+        "de": "Dorf"
+      }
+    ]
+  },
+  {
+    "char": "束",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bündel",
+      "Versprechen"
+    ],
+    "onyomi": [
+      "ソク"
+    ],
+    "kunyomi": [
+      "たば"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Bündel“ im Alltagswort 約束 (やくそく, Versprechen / Termin).",
+    "words": [
+      {
+        "jp": "約束",
+        "reading": "やくそく",
+        "de": "Versprechen / Termin"
+      }
+    ]
+  },
+  {
+    "char": "枕",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kopfkissen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "まくら"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kopfkissen“ im Alltagswort 枕 (まくら, Kopfkissen).",
+    "words": [
+      {
+        "jp": "枕",
+        "reading": "まくら",
+        "de": "Kopfkissen"
+      }
+    ]
+  },
+  {
+    "char": "林",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Wäldchen / Hain"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "はやし"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Wäldchen / Hain“ im Alltagswort 林 (はやし, Wäldchen / Hain).",
+    "words": [
+      {
+        "jp": "林",
+        "reading": "はやし",
+        "de": "Wäldchen / Hain"
+      }
+    ]
+  },
+  {
+    "char": "果",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Frucht",
+      "Ergebnis"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "は(たす)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Frucht“ im Alltagswort 果物 (くだもの, Obst).",
+    "words": [
+      {
+        "jp": "果物",
+        "reading": "くだもの",
+        "de": "Obst"
+      }
+    ]
+  },
+  {
+    "char": "柔",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "weich / zart"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "やわらかい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „weich / zart“ im Alltagswort 柔らかい (やわらかい, weich / zart).",
+    "words": [
+      {
+        "jp": "柔らかい",
+        "reading": "やわらかい",
+        "de": "weich / zart"
+      }
+    ]
+  },
+  {
+    "char": "根",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Dach"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "やね"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Dach“ im Alltagswort 屋根 (やね, Dach).",
+    "words": [
+      {
+        "jp": "屋根",
+        "reading": "やね",
+        "de": "Dach"
+      }
+    ]
+  },
+  {
+    "char": "格",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bestehen (Prüfung)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ごうかく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bestehen (Prüfung)“ im Alltagswort 合格 (ごうかく, Bestehen (Prüfung)).",
+    "words": [
+      {
+        "jp": "合格",
+        "reading": "ごうかく",
+        "de": "Bestehen (Prüfung)"
+      }
+    ]
+  },
+  {
+    "char": "案",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Führung / Wegbeschreibung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あんない"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Führung / Wegbeschreibung“ über 案内 (あんない, Führung / Wegbeschreibung) und 案内する (あんないする).",
+    "words": [
+      {
+        "jp": "案内",
+        "reading": "あんない",
+        "de": "Führung / Wegbeschreibung"
+      },
+      {
+        "jp": "案内する",
+        "reading": "あんないする",
+        "de": "führen / zeigen"
+      }
+    ]
+  },
+  {
+    "char": "桜",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kirschblüte"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "さくら"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kirschblüte“ im Alltagswort 桜 (さくら, Kirschblüte).",
+    "words": [
+      {
+        "jp": "桜",
+        "reading": "さくら",
+        "de": "Kirschblüte"
+      }
+    ]
+  },
+  {
+    "char": "森",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Wald"
+    ],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "もり"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Wald“ im Alltagswort 森 (もり, Wald).",
+    "words": [
+      {
+        "jp": "森",
+        "reading": "もり",
+        "de": "Wald"
+      }
+    ]
+  },
+  {
+    "char": "椅",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Stuhl"
+    ],
+    "onyomi": [
+      "イ"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Stuhl“ im Alltagswort 椅子 (いす, Stuhl).",
+    "words": [
+      {
+        "jp": "椅子",
+        "reading": "いす",
+        "de": "Stuhl"
+      }
+    ]
+  },
+  {
+    "char": "椒",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Pfeffer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こしょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Pfeffer“ im Alltagswort 胡椒 (こしょう, Pfeffer).",
+    "words": [
+      {
+        "jp": "胡椒",
+        "reading": "こしょう",
+        "de": "Pfeffer"
+      }
+    ]
+  },
+  {
+    "char": "業",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Geschäft",
+      "Unterricht"
+    ],
+    "onyomi": [
+      "ギョウ"
+    ],
+    "kunyomi": [
+      "わざ"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Geschäft“ über 授業 (じゅぎょう, Unterricht) und 残業 (ざんぎょう).",
+    "words": [
+      {
+        "jp": "授業",
+        "reading": "じゅぎょう",
+        "de": "Unterricht"
+      },
+      {
+        "jp": "残業",
+        "reading": "ざんぎょう",
+        "de": "Überstunden"
+      },
+      {
+        "jp": "卒業",
+        "reading": "そつぎょう",
+        "de": "Abschluss"
+      }
+    ]
+  },
+  {
+    "char": "横",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zebrastreifen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おうだんほどう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Zebrastreifen“ im Alltagswort 横断歩道 (おうだんほどう, Zebrastreifen).",
+    "words": [
+      {
+        "jp": "横断歩道",
+        "reading": "おうだんほどう",
+        "de": "Zebrastreifen"
+      }
+    ]
+  },
+  {
+    "char": "橋",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Brücke"
+    ],
+    "onyomi": [
+      "キョウ"
+    ],
+    "kunyomi": [
+      "はし"
+    ],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Brücke“ im Alltagswort 橋 (はし, Brücke).",
+    "words": [
+      {
+        "jp": "橋",
+        "reading": "はし",
+        "de": "Brücke"
+      }
+    ]
+  },
+  {
+    "char": "機",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Maschine",
+      "Chance"
+    ],
+    "onyomi": [
+      "キ"
+    ],
+    "kunyomi": [
+      "はた"
+    ],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Maschine“ über 飛行機 (ひこうき, Flugzeug) und 洗濯機 (せんたくき).",
+    "words": [
+      {
+        "jp": "飛行機",
+        "reading": "ひこうき",
+        "de": "Flugzeug"
+      },
+      {
+        "jp": "洗濯機",
+        "reading": "せんたくき",
+        "de": "Waschmaschine"
+      },
+      {
+        "jp": "掃除機",
+        "reading": "そうじき",
+        "de": "Staubsauger"
+      }
+    ]
+  },
+  {
+    "char": "欲",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Wunsch",
+      "Wollen"
+    ],
+    "onyomi": [
+      "ヨク"
+    ],
+    "kunyomi": [
+      "ほ(しい)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Wunsch“ im Alltagswort 欲 (ほしい, Wunsch).",
+    "words": [
+      {
+        "jp": "欲",
+        "reading": "ほしい",
+        "de": "Wunsch"
+      }
+    ]
+  },
+  {
+    "char": "止",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Anhalten",
+      "Stoppen"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "と(まる)"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Anhalten“ über 止む (やむ, aufhören (Regen)) und 止まる (とまる).",
+    "words": [
+      {
+        "jp": "止む",
+        "reading": "やむ",
+        "de": "aufhören (Regen)"
+      },
+      {
+        "jp": "止まる",
+        "reading": "とまる",
+        "de": "anhalten"
+      },
+      {
+        "jp": "止める",
+        "reading": "とめる",
+        "de": "stoppen"
+      }
+    ]
+  },
+  {
+    "char": "正",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Richtig",
+      "Korrekt"
+    ],
+    "onyomi": [
+      "セイ",
+      "ショウ"
+    ],
+    "kunyomi": [
+      "ただ(しい)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Richtig“ im Alltagswort 正しい (ただしい, richtig / korrekt).",
+    "words": [
+      {
+        "jp": "正しい",
+        "reading": "ただしい",
+        "de": "richtig / korrekt"
+      }
+    ]
+  },
+  {
+    "char": "歯",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zahnarzt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しかい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Zahnarzt“ über 歯科医 (しかい, Zahnarzt) und 歯 (は).",
+    "words": [
+      {
+        "jp": "歯科医",
+        "reading": "しかい",
+        "de": "Zahnarzt"
+      },
+      {
+        "jp": "歯",
+        "reading": "は",
+        "de": "Zahn"
+      }
+    ]
+  },
+  {
+    "char": "歴",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Geschichte"
+    ],
+    "onyomi": [
+      "レキ"
+    ],
+    "kunyomi": [],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Geschichte“ über 歴史 (れきし, Geschichte) und 履歴書 (りれきしょ).",
+    "words": [
+      {
+        "jp": "歴史",
+        "reading": "れきし",
+        "de": "Geschichte"
+      },
+      {
+        "jp": "履歴書",
+        "reading": "りれきしょ",
+        "de": "Lebenslauf"
+      }
+    ]
+  },
+  {
+    "char": "残",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Überstunden"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ざんぎょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Überstunden“ über 残業 (ざんぎょう, Überstunden) und 残る (のこる).",
+    "words": [
+      {
+        "jp": "残業",
+        "reading": "ざんぎょう",
+        "de": "Überstunden"
+      },
+      {
+        "jp": "残る",
+        "reading": "のこる",
+        "de": "übrig bleiben"
+      },
+      {
+        "jp": "残す",
+        "reading": "のこす",
+        "de": "übrig lassen"
+      }
+    ]
+  },
+  {
+    "char": "段",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Treppe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かいだん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Treppe“ über 階段 (かいだん, Treppe) und 値段 (ねだん).",
+    "words": [
+      {
+        "jp": "階段",
+        "reading": "かいだん",
+        "de": "Treppe"
+      },
+      {
+        "jp": "値段",
+        "reading": "ねだん",
+        "de": "Preis"
+      }
+    ]
+  },
+  {
+    "char": "比",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "vergleichen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "くらべる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „vergleichen“ im Alltagswort 比べる (くらべる, vergleichen).",
+    "words": [
+      {
+        "jp": "比べる",
+        "reading": "くらべる",
+        "de": "vergleichen"
+      }
+    ]
+  },
+  {
+    "char": "氷",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Eis"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こおり"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Eis“ im Alltagswort 氷 (こおり, Eis).",
+    "words": [
+      {
+        "jp": "氷",
+        "reading": "こおり",
+        "de": "Eis"
+      }
+    ]
+  },
+  {
+    "char": "汁",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Misosuppe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "みそしる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Misosuppe“ im Alltagswort 味噌汁 (みそしる, Misosuppe).",
+    "words": [
+      {
+        "jp": "味噌汁",
+        "reading": "みそしる",
+        "de": "Misosuppe"
+      }
+    ]
+  },
+  {
+    "char": "汚",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "schmutzig machen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "よごす"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „schmutzig machen“ über 汚す (よごす, schmutzig machen) und 汚い (きたない).",
+    "words": [
+      {
+        "jp": "汚す",
+        "reading": "よごす",
+        "de": "schmutzig machen"
+      },
+      {
+        "jp": "汚い",
+        "reading": "きたない",
+        "de": "schmutzig"
+      },
+      {
+        "jp": "汚れる",
+        "reading": "よごれる",
+        "de": "schmutzig werden"
+      }
+    ]
+  },
+  {
+    "char": "池",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Teich"
+    ],
+    "onyomi": [
+      "チ"
+    ],
+    "kunyomi": [
+      "いけ"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Teich“ über 電池 (でんち, Batterie) und 池 (いけ).",
+    "words": [
+      {
+        "jp": "電池",
+        "reading": "でんち",
+        "de": "Batterie"
+      },
+      {
+        "jp": "池",
+        "reading": "いけ",
+        "de": "Teich"
+      }
+    ]
+  },
+  {
+    "char": "決",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Entscheiden"
+    ],
+    "onyomi": [
+      "ケツ"
+    ],
+    "kunyomi": [
+      "き(める)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Entscheiden“ über 決める (きめる, entscheiden) und 決まる (きまる).",
+    "words": [
+      {
+        "jp": "決める",
+        "reading": "きめる",
+        "de": "entscheiden"
+      },
+      {
+        "jp": "決まる",
+        "reading": "きまる",
+        "de": "entschieden werden"
+      }
+    ]
+  },
+  {
+    "char": "沸",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Wasser aufkochen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "わかす"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Wasser aufkochen“ im Alltagswort 沸かす (わかす, Wasser aufkochen).",
+    "words": [
+      {
+        "jp": "沸かす",
+        "reading": "わかす",
+        "de": "Wasser aufkochen"
+      }
+    ]
+  },
+  {
+    "char": "油",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Sojasauce"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しょうゆ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Sojasauce“ über 醤油 (しょうゆ, Sojasauce) und 油 (あぶら).",
+    "words": [
+      {
+        "jp": "醤油",
+        "reading": "しょうゆ",
+        "de": "Sojasauce"
+      },
+      {
+        "jp": "油",
+        "reading": "あぶら",
+        "de": "Öl / Fett"
+      }
+    ]
+  },
+  {
+    "char": "治",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Heilen",
+      "Regieren"
+    ],
+    "onyomi": [
+      "チ",
+      "ジ"
+    ],
+    "kunyomi": [
+      "なお(る)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Heilen“ über 治る (なおる, heilen / gesund werden) und 政治 (せいじ).",
+    "words": [
+      {
+        "jp": "治る",
+        "reading": "なおる",
+        "de": "heilen / gesund werden"
+      },
+      {
+        "jp": "政治",
+        "reading": "せいじ",
+        "de": "Politik"
+      }
+    ]
+  },
+  {
+    "char": "泉",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "heiße Quelle"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おんせん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „heiße Quelle“ im Alltagswort 温泉 (おんせん, heiße Quelle).",
+    "words": [
+      {
+        "jp": "温泉",
+        "reading": "おんせん",
+        "de": "heiße Quelle"
+      }
+    ]
+  },
+  {
+    "char": "法",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Grammatik"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ぶんぽう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Grammatik“ über 文法 (ぶんぽう, Grammatik) und 法律 (ほうりつ).",
+    "words": [
+      {
+        "jp": "文法",
+        "reading": "ぶんぽう",
+        "de": "Grammatik"
+      },
+      {
+        "jp": "法律",
+        "reading": "ほうりつ",
+        "de": "Gesetz"
+      }
+    ]
+  },
+  {
+    "char": "泣",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Weinen"
+    ],
+    "onyomi": [
+      "キュウ"
+    ],
+    "kunyomi": [
+      "な(く)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Weinen“ im Alltagswort 泣く (なく, weinen).",
+    "words": [
+      {
+        "jp": "泣く",
+        "reading": "なく",
+        "de": "weinen"
+      }
+    ]
+  },
+  {
+    "char": "注",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bestellung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ちゅうもん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bestellung“ über 注文 (ちゅうもん, Bestellung) und 注意 (ちゅうい).",
+    "words": [
+      {
+        "jp": "注文",
+        "reading": "ちゅうもん",
+        "de": "Bestellung"
+      },
+      {
+        "jp": "注意",
+        "reading": "ちゅうい",
+        "de": "Vorsicht / Hinweis"
+      },
+      {
+        "jp": "注射",
+        "reading": "ちゅうしゃ",
+        "de": "Spritze / Impfung"
+      }
+    ]
+  },
+  {
+    "char": "泳",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Schwimmen"
+    ],
+    "onyomi": [
+      "エイ"
+    ],
+    "kunyomi": [
+      "およ(ぐ)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Schwimmen“ im Alltagswort 泳ぐ (およぐ, schwimmen).",
+    "words": [
+      {
+        "jp": "泳ぐ",
+        "reading": "およぐ",
+        "de": "schwimmen"
+      }
+    ]
+  },
+  {
+    "char": "洗",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Waschen"
+    ],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [
+      "あら(う)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Waschen“ über 洗濯 (せんたく, Wäsche waschen) und 洗う (あらう).",
+    "words": [
+      {
+        "jp": "洗濯",
+        "reading": "せんたく",
+        "de": "Wäsche waschen"
+      },
+      {
+        "jp": "洗う",
+        "reading": "あらう",
+        "de": "waschen"
+      },
+      {
+        "jp": "洗濯機",
+        "reading": "せんたくき",
+        "de": "Waschmaschine"
+      }
+    ]
+  },
+  {
+    "char": "活",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Aktiv",
+      "Leben"
+    ],
+    "onyomi": [
+      "カツ"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Aktiv“ über 生活 (せいかつ, Alltag / Leben) und 趣味活動 (しゅみかつどう).",
+    "words": [
+      {
+        "jp": "生活",
+        "reading": "せいかつ",
+        "de": "Alltag / Leben"
+      },
+      {
+        "jp": "趣味活動",
+        "reading": "しゅみかつどう",
+        "de": "Freizeitaktivität"
+      }
+    ]
+  },
+  {
+    "char": "浅",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "flach / seicht"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あさい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „flach / seicht“ im Alltagswort 浅い (あさい, flach / seicht).",
+    "words": [
+      {
+        "jp": "浅い",
+        "reading": "あさい",
+        "de": "flach / seicht"
+      }
+    ]
+  },
+  {
+    "char": "浴",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Baden"
+    ],
+    "onyomi": [
+      "ヨク"
+    ],
+    "kunyomi": [
+      "あ(びる)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Baden“ im Alltagswort 浴 (あびる, Baden).",
+    "words": [
+      {
+        "jp": "浴",
+        "reading": "あびる",
+        "de": "Baden"
+      }
+    ]
+  },
+  {
+    "char": "消",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ausschalten / löschen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けす"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ausschalten / löschen“ über 消す (けす, ausschalten / löschen) und 消費税 (しょうひぜい).",
+    "words": [
+      {
+        "jp": "消す",
+        "reading": "けす",
+        "de": "ausschalten / löschen"
+      },
+      {
+        "jp": "消費税",
+        "reading": "しょうひぜい",
+        "de": "Mehrwertsteuer"
+      },
+      {
+        "jp": "消える",
+        "reading": "きえる",
+        "de": "erlöschen / verschwinden"
+      }
+    ]
+  },
+  {
+    "char": "涙",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Träne"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "なみだ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Träne“ im Alltagswort 涙 (なみだ, Träne).",
+    "words": [
+      {
+        "jp": "涙",
+        "reading": "なみだ",
+        "de": "Träne"
+      }
+    ]
+  },
+  {
+    "char": "涼",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Kühl",
+      "Angenehm"
+    ],
+    "onyomi": [
+      "リョウ"
+    ],
+    "kunyomi": [
+      "すず(しい)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Kühl“ im Alltagswort 涼しい (すずしい, kühl / angenehm).",
+    "words": [
+      {
+        "jp": "涼しい",
+        "reading": "すずしい",
+        "de": "kühl / angenehm"
+      }
+    ]
+  },
+  {
+    "char": "深",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "tief"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふかい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „tief“ im Alltagswort 深い (ふかい, tief).",
+    "words": [
+      {
+        "jp": "深い",
+        "reading": "ふかい",
+        "de": "tief"
+      }
+    ]
+  },
+  {
+    "char": "混",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "mischen / umrühren"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "まぜる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „mischen / umrühren“ im Alltagswort 混ぜる (まぜる, mischen / umrühren).",
+    "words": [
+      {
+        "jp": "混ぜる",
+        "reading": "まぜる",
+        "de": "mischen / umrühren"
+      }
+    ]
+  },
+  {
+    "char": "済",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Wirtschaft"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けいざい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Wirtschaft“ im Alltagswort 経済 (けいざい, Wirtschaft).",
+    "words": [
+      {
+        "jp": "経済",
+        "reading": "けいざい",
+        "de": "Wirtschaft"
+      }
+    ]
+  },
+  {
+    "char": "減",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Abnehmen"
+    ],
+    "onyomi": [
+      "ゲン"
+    ],
+    "kunyomi": [
+      "へ(る)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Abnehmen“ über 減る (へる, abnehmen) und 減らす (へらす).",
+    "words": [
+      {
+        "jp": "減る",
+        "reading": "へる",
+        "de": "abnehmen"
+      },
+      {
+        "jp": "減らす",
+        "reading": "へらす",
+        "de": "verringern / reduzieren"
+      }
+    ]
+  },
+  {
+    "char": "渡",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "überqueren"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "わたる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „überqueren“ über 渡る (わたる, überqueren) und 渡す (わたす).",
+    "words": [
+      {
+        "jp": "渡る",
+        "reading": "わたる",
+        "de": "überqueren"
+      },
+      {
+        "jp": "渡す",
+        "reading": "わたす",
+        "de": "übergeben / reichen"
+      }
+    ]
+  },
+  {
+    "char": "温",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "heiße Quelle"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おんせん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „heiße Quelle“ über 温泉 (おんせん, heiße Quelle) und 温める (あたためる).",
+    "words": [
+      {
+        "jp": "温泉",
+        "reading": "おんせん",
+        "de": "heiße Quelle"
+      },
+      {
+        "jp": "温める",
+        "reading": "あたためる",
+        "de": "aufwärmen"
+      }
+    ]
+  },
+  {
+    "char": "港",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Hafen"
+    ],
+    "onyomi": [
+      "コウ"
+    ],
+    "kunyomi": [
+      "みなと"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Hafen“ über 空港 (くうこう, Flughafen) und 港 (みなと).",
+    "words": [
+      {
+        "jp": "空港",
+        "reading": "くうこう",
+        "de": "Flughafen"
+      },
+      {
+        "jp": "港",
+        "reading": "みなと",
+        "de": "Hafen"
+      }
+    ]
+  },
+  {
+    "char": "湖",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "See"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "みずうみ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „See“ im Alltagswort 湖 (みずうみ, See).",
+    "words": [
+      {
+        "jp": "湖",
+        "reading": "みずうみ",
+        "de": "See"
+      }
+    ]
+  },
+  {
+    "char": "湯",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "heißes Wasser"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おゆ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „heißes Wasser“ im Alltagswort お湯 (おゆ, heißes Wasser).",
+    "words": [
+      {
+        "jp": "お湯",
+        "reading": "おゆ",
+        "de": "heißes Wasser"
+      }
+    ]
+  },
+  {
+    "char": "準",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Vorbereitung",
+      "Standard"
+    ],
+    "onyomi": [
+      "ジュン"
+    ],
+    "kunyomi": [],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Vorbereitung“ über 準備 (じゅんび, Vorbereitung) und 準備する (じゅんびする).",
+    "words": [
+      {
+        "jp": "準備",
+        "reading": "じゅんび",
+        "de": "Vorbereitung"
+      },
+      {
+        "jp": "準備する",
+        "reading": "じゅんびする",
+        "de": "vorbereiten"
+      }
+    ]
+  },
+  {
+    "char": "滑",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ausrutschen / gleiten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "すべる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ausrutschen / gleiten“ im Alltagswort 滑る (すべる, ausrutschen / gleiten).",
+    "words": [
+      {
+        "jp": "滑る",
+        "reading": "すべる",
+        "de": "ausrutschen / gleiten"
+      }
+    ]
+  },
+  {
+    "char": "漫",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Manga / Comic"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "まんが"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Manga / Comic“ im Alltagswort 漫画 (まんが, Manga / Comic).",
+    "words": [
+      {
+        "jp": "漫画",
+        "reading": "まんが",
+        "de": "Manga / Comic"
+      }
+    ]
+  },
+  {
+    "char": "濃",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "kräftig / dunkel / salzig"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „kräftig / dunkel / salzig“ im Alltagswort 濃い (こい, kräftig / dunkel / salzig).",
+    "words": [
+      {
+        "jp": "濃い",
+        "reading": "こい",
+        "de": "kräftig / dunkel / salzig"
+      }
+    ]
+  },
+  {
+    "char": "濡",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "nass werden"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ぬれる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „nass werden“ im Alltagswort 濡れる (ぬれる, nass werden).",
+    "words": [
+      {
+        "jp": "濡れる",
+        "reading": "ぬれる",
+        "de": "nass werden"
+      }
+    ]
+  },
+  {
+    "char": "濯",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Wäsche waschen"
+    ],
+    "onyomi": [
+      "タク"
+    ],
+    "kunyomi": [],
+    "strokes": 17,
+    "mnemonicDe": "Merke dir „Wäsche waschen“ über 洗濯 (せんたく, Wäsche waschen) und 洗濯機 (せんたくき).",
+    "words": [
+      {
+        "jp": "洗濯",
+        "reading": "せんたく",
+        "de": "Wäsche waschen"
+      },
+      {
+        "jp": "洗濯機",
+        "reading": "せんたくき",
+        "de": "Waschmaschine"
+      },
+      {
+        "jp": "洗濯する",
+        "reading": "せんたくする",
+        "de": "Wäsche waschen"
+      }
+    ]
+  },
+  {
+    "char": "災",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Brand / Feuer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かさい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Brand / Feuer“ im Alltagswort 火災 (かさい, Brand / Feuer).",
+    "words": [
+      {
+        "jp": "火災",
+        "reading": "かさい",
+        "de": "Brand / Feuer"
+      }
+    ]
+  },
+  {
+    "char": "点",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Punkt",
+      "Note"
+    ],
+    "onyomi": [
+      "テン"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Punkt“ über 交差点 (こうさてん, Kreuzung) und 問題点 (もんだいてん).",
+    "words": [
+      {
+        "jp": "交差点",
+        "reading": "こうさてん",
+        "de": "Kreuzung"
+      },
+      {
+        "jp": "問題点",
+        "reading": "もんだいてん",
+        "de": "Problemstelle"
+      }
+    ]
+  },
+  {
+    "char": "無",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Nichts",
+      "Ohne"
+    ],
+    "onyomi": [
+      "ム",
+      "ブ"
+    ],
+    "kunyomi": [
+      "な(い)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Nichts“ über 無料 (むりょう, kostenlos) und 無理 (むり).",
+    "words": [
+      {
+        "jp": "無料",
+        "reading": "むりょう",
+        "de": "kostenlos"
+      },
+      {
+        "jp": "無理",
+        "reading": "むり",
+        "de": "unmöglich / unzumutbar"
+      }
+    ]
+  },
+  {
+    "char": "然",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Natürlich",
+      "So"
+    ],
+    "onyomi": [
+      "ゼン",
+      "ネン"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Natürlich“ über 全然 (ぜんぜん, überhaupt nicht) und 自然 (しぜん).",
+    "words": [
+      {
+        "jp": "全然",
+        "reading": "ぜんぜん",
+        "de": "überhaupt nicht"
+      },
+      {
+        "jp": "自然",
+        "reading": "しぜん",
+        "de": "Natur"
+      }
+    ]
+  },
+  {
+    "char": "焼",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Yakiniku (Grillfleisch)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "やきにく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Yakiniku (Grillfleisch)“ über 焼肉 (やきにく, Yakiniku (Grillfleisch)) und 焼く (やく).",
+    "words": [
+      {
+        "jp": "焼肉",
+        "reading": "やきにく",
+        "de": "Yakiniku (Grillfleisch)"
+      },
+      {
+        "jp": "焼く",
+        "reading": "やく",
+        "de": "backen / braten / grillen"
+      },
+      {
+        "jp": "焼ける",
+        "reading": "やける",
+        "de": "gebraten werden / brennen"
+      }
+    ]
+  },
+  {
+    "char": "煮",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "kochen / schmoren"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "にる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „kochen / schmoren“ im Alltagswort 煮る (にる, kochen / schmoren).",
+    "words": [
+      {
+        "jp": "煮る",
+        "reading": "にる",
+        "de": "kochen / schmoren"
+      }
+    ]
+  },
+  {
+    "char": "熱",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Heiß",
+      "Fieber"
+    ],
+    "onyomi": [
+      "ネツ"
+    ],
+    "kunyomi": [
+      "あつ(い)"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Heiß“ über 熱い (あつい, heiß (Objekt)) und 熱心 (ねっしん).",
+    "words": [
+      {
+        "jp": "熱い",
+        "reading": "あつい",
+        "de": "heiß (Objekt)"
+      },
+      {
+        "jp": "熱心",
+        "reading": "ねっしん",
+        "de": "eifrig / engagiert"
+      },
+      {
+        "jp": "熱",
+        "reading": "ねつ",
+        "de": "Fieber"
+      }
+    ]
+  },
+  {
+    "char": "燃",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "brennen (intr.)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "もえる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „brennen (intr.)“ im Alltagswort 燃える (もえる, brennen (intr.)).",
+    "words": [
+      {
+        "jp": "燃える",
+        "reading": "もえる",
+        "de": "brennen (intr.)"
+      }
+    ]
+  },
+  {
+    "char": "片",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "einfache Fahrt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かたみち"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „einfache Fahrt“ über 片道 (かたみち, einfache Fahrt) und 片付ける (かたづける).",
+    "words": [
+      {
+        "jp": "片道",
+        "reading": "かたみち",
+        "de": "einfache Fahrt"
+      },
+      {
+        "jp": "片付ける",
+        "reading": "かたづける",
+        "de": "aufräumen"
+      }
+    ]
+  },
+  {
+    "char": "牛",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Kuh",
+      "Rind"
+    ],
+    "onyomi": [
+      "ギュウ"
+    ],
+    "kunyomi": [
+      "うし"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Kuh“ über 牛乳 (ぎゅうにゅう, Milch) und 牛肉 (ぎゅうにく).",
+    "words": [
+      {
+        "jp": "牛乳",
+        "reading": "ぎゅうにゅう",
+        "de": "Milch"
+      },
+      {
+        "jp": "牛肉",
+        "reading": "ぎゅうにく",
+        "de": "Rindfleisch"
+      }
+    ]
+  },
+  {
+    "char": "物",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Ding",
+      "Sache"
+    ],
+    "onyomi": [
+      "ブツ",
+      "モツ"
+    ],
+    "kunyomi": [
+      "もの"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Ding“ über 果物 (くだもの, Obst) und 荷物 (にもつ).",
+    "words": [
+      {
+        "jp": "果物",
+        "reading": "くだもの",
+        "de": "Obst"
+      },
+      {
+        "jp": "荷物",
+        "reading": "にもつ",
+        "de": "Gepäck"
+      },
+      {
+        "jp": "物語",
+        "reading": "ものがたり",
+        "de": "Erzählung"
+      }
+    ]
+  },
+  {
+    "char": "特",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Besonders"
+    ],
+    "onyomi": [
+      "トク"
+    ],
+    "kunyomi": [],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Besonders“ über 特別 (とくべつ, besonders) und 特急 (とっきゅう).",
+    "words": [
+      {
+        "jp": "特別",
+        "reading": "とくべつ",
+        "de": "besonders"
+      },
+      {
+        "jp": "特急",
+        "reading": "とっきゅう",
+        "de": "Schnellzug"
+      }
+    ]
+  },
+  {
+    "char": "犬",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Hund"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [
+      "いぬ"
+    ],
+    "strokes": 4,
+    "mnemonicDe": "Merke dir „Hund“ im Alltagswort 犬 (いぬ, Hund).",
+    "words": [
+      {
+        "jp": "犬",
+        "reading": "いぬ",
+        "de": "Hund"
+      }
+    ]
+  },
+  {
+    "char": "独",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ledig / Single"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "どくしん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ledig / Single“ im Alltagswort 独身 (どくしん, ledig / Single).",
+    "words": [
+      {
+        "jp": "独身",
+        "reading": "どくしん",
+        "de": "ledig / Single"
+      }
+    ]
+  },
+  {
+    "char": "狭",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Eng",
+      "Schmal"
+    ],
+    "onyomi": [
+      "キョウ"
+    ],
+    "kunyomi": [
+      "せま(い)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Eng“ im Alltagswort 狭い (せまい, eng).",
+    "words": [
+      {
+        "jp": "狭い",
+        "reading": "せまい",
+        "de": "eng"
+      }
+    ]
+  },
+  {
+    "char": "猫",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Katze"
+    ],
+    "onyomi": [
+      "ビョウ"
+    ],
+    "kunyomi": [
+      "ねこ"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Katze“ im Alltagswort 猫 (ねこ, Katze).",
+    "words": [
+      {
+        "jp": "猫",
+        "reading": "ねこ",
+        "de": "Katze"
+      }
+    ]
+  },
+  {
+    "char": "玄",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Eingang (in 玄関)"
+    ],
+    "onyomi": [
+      "ゲン"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Eingang (in 玄関)“ im Alltagswort 玄関 (げんかん, Eingang / Flur).",
+    "words": [
+      {
+        "jp": "玄関",
+        "reading": "げんかん",
+        "de": "Eingang / Flur"
+      }
+    ]
+  },
+  {
+    "char": "玉",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Zwiebel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "たまねぎ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Zwiebel“ über 玉ねぎ (たまねぎ, Zwiebel) und お年玉 (おとしだま).",
+    "words": [
+      {
+        "jp": "玉ねぎ",
+        "reading": "たまねぎ",
+        "de": "Zwiebel"
+      },
+      {
+        "jp": "お年玉",
+        "reading": "おとしだま",
+        "de": "Neujahrsgeldgeschenk"
+      }
+    ]
+  },
+  {
+    "char": "王",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Prinz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おうじ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Prinz“ im Alltagswort 王子 (おうじ, Prinz).",
+    "words": [
+      {
+        "jp": "王子",
+        "reading": "おうじ",
+        "de": "Prinz"
+      }
+    ]
+  },
+  {
+    "char": "珍",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Selten"
+    ],
+    "onyomi": [
+      "チン"
+    ],
+    "kunyomi": [
+      "めずら(しい)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Selten“ im Alltagswort 珍しい (めずらしい, selten / ungewöhnlich).",
+    "words": [
+      {
+        "jp": "珍しい",
+        "reading": "めずらしい",
+        "de": "selten / ungewöhnlich"
+      }
+    ]
+  },
+  {
+    "char": "現",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bargeld"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "げんきん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bargeld“ im Alltagswort 現金 (げんきん, Bargeld).",
+    "words": [
+      {
+        "jp": "現金",
+        "reading": "げんきん",
+        "de": "Bargeld"
+      }
+    ]
+  },
+  {
+    "char": "球",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ball",
+      "Kugel"
+    ],
+    "onyomi": [
+      "キュウ"
+    ],
+    "kunyomi": [
+      "たま"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Ball“ über 野球 (やきゅう, Baseball) und 地球 (ちきゅう).",
+    "words": [
+      {
+        "jp": "野球",
+        "reading": "やきゅう",
+        "de": "Baseball"
+      },
+      {
+        "jp": "地球",
+        "reading": "ちきゅう",
+        "de": "Erde (Planet)"
+      }
+    ]
+  },
+  {
+    "char": "環",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Umwelt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かんきょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Umwelt“ im Alltagswort 環境 (かんきょう, Umwelt).",
+    "words": [
+      {
+        "jp": "環境",
+        "reading": "かんきょう",
+        "de": "Umwelt"
+      }
+    ]
+  },
+  {
+    "char": "甘",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Süß"
+    ],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [
+      "あま(い)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Süß“ im Alltagswort 甘い (あまい, süß).",
+    "words": [
+      {
+        "jp": "甘い",
+        "reading": "あまい",
+        "de": "süß"
+      }
+    ]
+  },
+  {
+    "char": "産",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Souvenir / Mitbringsel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おみやげ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Souvenir / Mitbringsel“ im Alltagswort お土産 (おみやげ, Souvenir / Mitbringsel).",
+    "words": [
+      {
+        "jp": "お土産",
+        "reading": "おみやげ",
+        "de": "Souvenir / Mitbringsel"
+      }
+    ]
+  },
+  {
+    "char": "用",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Küchenutensilien"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "だいどころようひん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Küchenutensilien“ im Alltagswort 台所用品 (だいどころようひん, Küchenutensilien).",
+    "words": [
+      {
+        "jp": "台所用品",
+        "reading": "だいどころようひん",
+        "de": "Küchenutensilien"
+      }
+    ]
+  },
+  {
+    "char": "田",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Reisfeld"
+    ],
+    "onyomi": [
+      "デン"
+    ],
+    "kunyomi": [
+      "た"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Reisfeld“ über 田中 (たなか, Tanaka (Name)) und 田舎 (いなか).",
+    "words": [
+      {
+        "jp": "田中",
+        "reading": "たなか",
+        "de": "Tanaka (Name)"
+      },
+      {
+        "jp": "田舎",
+        "reading": "いなか",
+        "de": "Land / Provinz"
+      }
+    ]
+  },
+  {
+    "char": "由",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Grund",
+      "Freiheit"
+    ],
+    "onyomi": [
+      "ユ",
+      "ユウ"
+    ],
+    "kunyomi": [
+      "よし"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Grund“ über 理由 (りゆう, Grund) und 自由 (じゆう).",
+    "words": [
+      {
+        "jp": "理由",
+        "reading": "りゆう",
+        "de": "Grund"
+      },
+      {
+        "jp": "自由",
+        "reading": "じゆう",
+        "de": "frei / Freiheit"
+      },
+      {
+        "jp": "自由席",
+        "reading": "じゆうせき",
+        "de": "nicht reservierter Sitzplatz"
+      }
+    ]
+  },
+  {
+    "char": "申",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Sagen (bescheiden)"
+    ],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "もう(す)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Sagen (bescheiden)“ im Alltagswort 申 (もうす, Sagen (bescheiden)).",
+    "words": [
+      {
+        "jp": "申",
+        "reading": "もうす",
+        "de": "Sagen (bescheiden)"
+      }
+    ]
+  },
+  {
+    "char": "界",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Welt",
+      "Grenze"
+    ],
+    "onyomi": [
+      "カイ"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Welt“ im Alltagswort 世界 (せかい, Welt).",
+    "words": [
+      {
+        "jp": "世界",
+        "reading": "せかい",
+        "de": "Welt"
+      }
+    ]
+  },
+  {
+    "char": "留",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Austauschstudent"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "りゅうがくせい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Austauschstudent“ im Alltagswort 留学生 (りゅうがくせい, Austauschstudent).",
+    "words": [
+      {
+        "jp": "留学生",
+        "reading": "りゅうがくせい",
+        "de": "Austauschstudent"
+      }
+    ]
+  },
+  {
+    "char": "番",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Nummer",
+      "Reihe"
+    ],
+    "onyomi": [
+      "バン"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Nummer“ über 一番 (いちばん, Nummer eins / am meisten) und 交番 (こうばん).",
+    "words": [
+      {
+        "jp": "一番",
+        "reading": "いちばん",
+        "de": "Nummer eins / am meisten"
+      },
+      {
+        "jp": "交番",
+        "reading": "こうばん",
+        "de": "Polizeiposten"
+      },
+      {
+        "jp": "番組",
+        "reading": "ばんぐみ",
+        "de": "TV-/Radiosendung"
+      }
+    ]
+  },
+  {
+    "char": "疲",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Müde"
+    ],
+    "onyomi": [
+      "ヒ"
+    ],
+    "kunyomi": [
+      "つか(れる)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Müde“ im Alltagswort 疲れる (つかれる, müde werden).",
+    "words": [
+      {
+        "jp": "疲れる",
+        "reading": "つかれる",
+        "de": "müde werden"
+      }
+    ]
+  },
+  {
+    "char": "痛",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schmerz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "いたみ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Schmerz“ über 痛み (いたみ, Schmerz) und 頭痛 (ずつう).",
+    "words": [
+      {
+        "jp": "痛み",
+        "reading": "いたみ",
+        "de": "Schmerz"
+      },
+      {
+        "jp": "頭痛",
+        "reading": "ずつう",
+        "de": "Kopfschmerzen"
+      },
+      {
+        "jp": "痛い",
+        "reading": "いたい",
+        "de": "schmerzhaft / tut weh"
+      }
+    ]
+  },
+  {
+    "char": "発",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Abfahrt / Abreise"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しゅっぱつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Abfahrt / Abreise“ über 出発 (しゅっぱつ, Abfahrt / Abreise) und 発音 (はつおん).",
+    "words": [
+      {
+        "jp": "出発",
+        "reading": "しゅっぱつ",
+        "de": "Abfahrt / Abreise"
+      },
+      {
+        "jp": "発音",
+        "reading": "はつおん",
+        "de": "Aussprache"
+      }
+    ]
+  },
+  {
+    "char": "登",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Steigen",
+      "Klettern"
+    ],
+    "onyomi": [
+      "トウ",
+      "ト"
+    ],
+    "kunyomi": [
+      "のぼ(る)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Steigen“ im Alltagswort 登 (のぼる, Steigen).",
+    "words": [
+      {
+        "jp": "登",
+        "reading": "のぼる",
+        "de": "Steigen"
+      }
+    ]
+  },
+  {
+    "char": "白",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Weiß"
+    ],
+    "onyomi": [
+      "ハク",
+      "ビャク"
+    ],
+    "kunyomi": [
+      "しろ(い)"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Weiß“ über 白い (しろい, weiß) und 面白い (おもしろい).",
+    "words": [
+      {
+        "jp": "白い",
+        "reading": "しろい",
+        "de": "weiß"
+      },
+      {
+        "jp": "面白い",
+        "reading": "おもしろい",
+        "de": "interessant / lustig"
+      }
+    ]
+  },
+  {
+    "char": "皿",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Teller"
+    ],
+    "onyomi": [
+      "ベイ"
+    ],
+    "kunyomi": [
+      "さら"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Teller“ im Alltagswort 皿 (さら, Geschirr/Teller).",
+    "words": [
+      {
+        "jp": "皿",
+        "reading": "さら",
+        "de": "Geschirr/Teller"
+      }
+    ]
+  },
+  {
+    "char": "盗",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Stehlen"
+    ],
+    "onyomi": [
+      "トウ"
+    ],
+    "kunyomi": [
+      "ぬす(む)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Stehlen“ im Alltagswort 盗む (ぬすむ, stehlen).",
+    "words": [
+      {
+        "jp": "盗む",
+        "reading": "ぬすむ",
+        "de": "stehlen"
+      }
+    ]
+  },
+  {
+    "char": "目",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Auge"
+    ],
+    "onyomi": [
+      "モク"
+    ],
+    "kunyomi": [
+      "め"
+    ],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Auge“ über 真面目 (まじめ, ernsthaft / fleißig) und 目 (め).",
+    "words": [
+      {
+        "jp": "真面目",
+        "reading": "まじめ",
+        "de": "ernsthaft / fleißig"
+      },
+      {
+        "jp": "目",
+        "reading": "め",
+        "de": "Auge"
+      }
+    ]
+  },
+  {
+    "char": "直",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Reparieren",
+      "Direkt"
+    ],
+    "onyomi": [
+      "チョク",
+      "ジキ"
+    ],
+    "kunyomi": [
+      "なお(す)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Reparieren“ im Alltagswort 直す (なおす, reparieren / korrigieren).",
+    "words": [
+      {
+        "jp": "直す",
+        "reading": "なおす",
+        "de": "reparieren / korrigieren"
+      }
+    ]
+  },
+  {
+    "char": "相",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Beratung / Absprache"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "そうだん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Beratung / Absprache“ über 相談 (そうだん, Beratung / Absprache) und 相談する (そうだんする).",
+    "words": [
+      {
+        "jp": "相談",
+        "reading": "そうだん",
+        "de": "Beratung / Absprache"
+      },
+      {
+        "jp": "相談する",
+        "reading": "そうだんする",
+        "de": "um Rat fragen / besprechen"
+      }
+    ]
+  },
+  {
+    "char": "眠",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "schläfrig / müde"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ねむい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „schläfrig / müde“ über 眠い (ねむい, schläfrig / müde) und 睡眠 (すいみん).",
+    "words": [
+      {
+        "jp": "眠い",
+        "reading": "ねむい",
+        "de": "schläfrig / müde"
+      },
+      {
+        "jp": "睡眠",
+        "reading": "すいみん",
+        "de": "Schlaf"
+      }
+    ]
+  },
+  {
+    "char": "眼",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Auge",
+      "Brille"
+    ],
+    "onyomi": [
+      "ガン"
+    ],
+    "kunyomi": [
+      "め"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Auge“ im Alltagswort 眼鏡 (めがね, Brille).",
+    "words": [
+      {
+        "jp": "眼鏡",
+        "reading": "めがね",
+        "de": "Brille"
+      }
+    ]
+  },
+  {
+    "char": "睡",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schlaf"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "すいみん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Schlaf“ im Alltagswort 睡眠 (すいみん, Schlaf).",
+    "words": [
+      {
+        "jp": "睡眠",
+        "reading": "すいみん",
+        "de": "Schlaf"
+      }
+    ]
+  },
+  {
+    "char": "短",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Kurz"
+    ],
+    "onyomi": [
+      "タン"
+    ],
+    "kunyomi": [
+      "みじか(い)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Kurz“ im Alltagswort 短い (みじかい, kurz).",
+    "words": [
+      {
+        "jp": "短い",
+        "reading": "みじかい",
+        "de": "kurz"
+      }
+    ]
+  },
+  {
+    "char": "石",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Seife"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せっけん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Seife“ über 石けん (せっけん, Seife) und 石 (いし).",
+    "words": [
+      {
+        "jp": "石けん",
+        "reading": "せっけん",
+        "de": "Seife"
+      },
+      {
+        "jp": "石",
+        "reading": "いし",
+        "de": "Stein"
+      }
+    ]
+  },
+  {
+    "char": "砂",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Sand",
+      "Zucker"
+    ],
+    "onyomi": [
+      "サ",
+      "シャ"
+    ],
+    "kunyomi": [
+      "すな"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Sand“ im Alltagswort 砂糖 (さとう, Zucker).",
+    "words": [
+      {
+        "jp": "砂糖",
+        "reading": "さとう",
+        "de": "Zucker"
+      }
+    ]
+  },
+  {
+    "char": "研",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Forschung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けんきゅう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Forschung“ im Alltagswort 研究 (けんきゅう, Forschung).",
+    "words": [
+      {
+        "jp": "研究",
+        "reading": "けんきゅう",
+        "de": "Forschung"
+      }
+    ]
+  },
+  {
+    "char": "硬",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "hart / fest"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かたい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „hart / fest“ im Alltagswort 硬い (かたい, hart / fest).",
+    "words": [
+      {
+        "jp": "硬い",
+        "reading": "かたい",
+        "de": "hart / fest"
+      }
+    ]
+  },
+  {
+    "char": "碗",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Reisschale"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ちゃわん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Reisschale“ im Alltagswort 茶碗 (ちゃわん, Reisschale).",
+    "words": [
+      {
+        "jp": "茶碗",
+        "reading": "ちゃわん",
+        "de": "Reisschale"
+      }
+    ]
+  },
+  {
+    "char": "確",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Sicher",
+      "Bestätigen"
+    ],
+    "onyomi": [
+      "カク"
+    ],
+    "kunyomi": [
+      "たし(か)"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Sicher“ über 確認する (かくにんする, bestätigen / prüfen) und 確かめる (たしかめる).",
+    "words": [
+      {
+        "jp": "確認する",
+        "reading": "かくにんする",
+        "de": "bestätigen / prüfen"
+      },
+      {
+        "jp": "確かめる",
+        "reading": "たしかめる",
+        "de": "überprüfen / sicherstellen"
+      }
+    ]
+  },
+  {
+    "char": "礼",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Dank",
+      "Höflichkeit"
+    ],
+    "onyomi": [
+      "レイ"
+    ],
+    "kunyomi": [],
+    "strokes": 5,
+    "mnemonicDe": "Merke dir „Dank“ im Alltagswort 失礼 (しつれい, Unhöflichkeit / Entschuldigung).",
+    "words": [
+      {
+        "jp": "失礼",
+        "reading": "しつれい",
+        "de": "Unhöflichkeit / Entschuldigung"
+      }
+    ]
+  },
+  {
+    "char": "祈",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "beten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "いのる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „beten“ im Alltagswort 祈る (いのる, beten).",
+    "words": [
+      {
+        "jp": "祈る",
+        "reading": "いのる",
+        "de": "beten"
+      }
+    ]
+  },
+  {
+    "char": "祖",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Großvater"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "そふ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Großvater“ über 祖父 (そふ, Großvater) und 祖母 (そぼ).",
+    "words": [
+      {
+        "jp": "祖父",
+        "reading": "そふ",
+        "de": "Großvater"
+      },
+      {
+        "jp": "祖母",
+        "reading": "そぼ",
+        "de": "Großmutter"
+      }
+    ]
+  },
+  {
+    "char": "神",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Shinto-Schrein"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "じんじゃ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Shinto-Schrein“ im Alltagswort 神社 (じんじゃ, Shinto-Schrein).",
+    "words": [
+      {
+        "jp": "神社",
+        "reading": "じんじゃ",
+        "de": "Shinto-Schrein"
+      }
+    ]
+  },
+  {
+    "char": "科",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Wissenschaft"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かがく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Wissenschaft“ über 科学 (かがく, Wissenschaft) und 教科書 (きょうかしょ).",
+    "words": [
+      {
+        "jp": "科学",
+        "reading": "かがく",
+        "de": "Wissenschaft"
+      },
+      {
+        "jp": "教科書",
+        "reading": "きょうかしょ",
+        "de": "Lehrbuch"
+      },
+      {
+        "jp": "歯科医",
+        "reading": "しかい",
+        "de": "Zahnarzt"
+      }
+    ]
+  },
+  {
+    "char": "税",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Mehrwertsteuer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しょうひぜい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Mehrwertsteuer“ im Alltagswort 消費税 (しょうひぜい, Mehrwertsteuer).",
+    "words": [
+      {
+        "jp": "消費税",
+        "reading": "しょうひぜい",
+        "de": "Mehrwertsteuer"
+      }
+    ]
+  },
+  {
+    "char": "種",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Art / Sorte"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しゅるい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Art / Sorte“ im Alltagswort 種類 (しゅるい, Art / Sorte).",
+    "words": [
+      {
+        "jp": "種類",
+        "reading": "しゅるい",
+        "de": "Art / Sorte"
+      }
+    ]
+  },
+  {
+    "char": "究",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Forschung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けんきゅう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Forschung“ im Alltagswort 研究 (けんきゅう, Forschung).",
+    "words": [
+      {
+        "jp": "研究",
+        "reading": "けんきゅう",
+        "de": "Forschung"
+      }
+    ]
+  },
+  {
+    "char": "窓",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Fenster"
+    ],
+    "onyomi": [
+      "ソウ"
+    ],
+    "kunyomi": [
+      "まど"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Fenster“ im Alltagswort 窓 (まど, Fenster).",
+    "words": [
+      {
+        "jp": "窓",
+        "reading": "まど",
+        "de": "Fenster"
+      }
+    ]
+  },
+  {
+    "char": "竹",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Bambus"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "たけ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bambus“ im Alltagswort 竹 (たけ, Bambus).",
+    "words": [
+      {
+        "jp": "竹",
+        "reading": "たけ",
+        "de": "Bambus"
+      }
+    ]
+  },
+  {
+    "char": "笑",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Lachen"
+    ],
+    "onyomi": [
+      "ショウ"
+    ],
+    "kunyomi": [
+      "わら(う)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Lachen“ im Alltagswort 笑う (わらう, lachen).",
+    "words": [
+      {
+        "jp": "笑う",
+        "reading": "わらう",
+        "de": "lachen"
+      }
+    ]
+  },
+  {
+    "char": "符",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Ticket",
+      "Zeichen"
+    ],
+    "onyomi": [
+      "フ"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Ticket“ im Alltagswort 切符 (きっぷ, Fahrkarte).",
+    "words": [
+      {
+        "jp": "切符",
+        "reading": "きっぷ",
+        "de": "Fahrkarte"
+      }
+    ]
+  },
+  {
+    "char": "筆",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Pinsel",
+      "Stift"
+    ],
+    "onyomi": [
+      "ヒツ"
+    ],
+    "kunyomi": [
+      "ふで"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Pinsel“ im Alltagswort 鉛筆 (えんぴつ, Bleistift).",
+    "words": [
+      {
+        "jp": "鉛筆",
+        "reading": "えんぴつ",
+        "de": "Bleistift"
+      }
+    ]
+  },
+  {
+    "char": "答",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Antwort"
+    ],
+    "onyomi": [
+      "トウ"
+    ],
+    "kunyomi": [
+      "こた(える)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Antwort“ im Alltagswort 答え (こたえ, Antwort).",
+    "words": [
+      {
+        "jp": "答え",
+        "reading": "こたえ",
+        "de": "Antwort"
+      }
+    ]
+  },
+  {
+    "char": "箱",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kiste",
+      "Schachtel"
+    ],
+    "onyomi": [
+      "ソウ"
+    ],
+    "kunyomi": [
+      "はこ"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Kiste“ über ゴミ箱 (ごみばこ, Mülleimer) und 箱 (はこ).",
+    "words": [
+      {
+        "jp": "ゴミ箱",
+        "reading": "ごみばこ",
+        "de": "Mülleimer"
+      },
+      {
+        "jp": "箱",
+        "reading": "はこ",
+        "de": "Kiste / Schachtel"
+      }
+    ]
+  },
+  {
+    "char": "箸",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Essstäbchen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おはし"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Essstäbchen“ im Alltagswort お箸 (おはし, Essstäbchen).",
+    "words": [
+      {
+        "jp": "お箸",
+        "reading": "おはし",
+        "de": "Essstäbchen"
+      }
+    ]
+  },
+  {
+    "char": "節",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Jahreszeit",
+      "Abschnitt"
+    ],
+    "onyomi": [
+      "セツ"
+    ],
+    "kunyomi": [
+      "ふし"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Jahreszeit“ über 季節 (きせつ, Jahreszeit) und 節約 (せつやく).",
+    "words": [
+      {
+        "jp": "季節",
+        "reading": "きせつ",
+        "de": "Jahreszeit"
+      },
+      {
+        "jp": "節約",
+        "reading": "せつやく",
+        "de": "Sparen / Sparsamkeit"
+      }
+    ]
+  },
+  {
+    "char": "簡",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Einfach"
+    ],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [],
+    "strokes": 18,
+    "mnemonicDe": "Merke dir „Einfach“ im Alltagswort 簡単 (かんたん, einfach).",
+    "words": [
+      {
+        "jp": "簡単",
+        "reading": "かんたん",
+        "de": "einfach"
+      }
+    ]
+  },
+  {
+    "char": "米",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Reis (ungekocht)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おこめ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Reis (ungekocht)“ im Alltagswort お米 (おこめ, Reis (ungekocht)).",
+    "words": [
+      {
+        "jp": "お米",
+        "reading": "おこめ",
+        "de": "Reis (ungekocht)"
+      }
+    ]
+  },
+  {
+    "char": "糖",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Zucker"
+    ],
+    "onyomi": [
+      "トウ"
+    ],
+    "kunyomi": [],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Zucker“ im Alltagswort 砂糖 (さとう, Zucker).",
+    "words": [
+      {
+        "jp": "砂糖",
+        "reading": "さとう",
+        "de": "Zucker"
+      }
+    ]
+  },
+  {
+    "char": "糸",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Faden / Garn"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "いと"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Faden / Garn“ im Alltagswort 糸 (いと, Faden / Garn).",
+    "words": [
+      {
+        "jp": "糸",
+        "reading": "いと",
+        "de": "Faden / Garn"
+      }
+    ]
+  },
+  {
+    "char": "約",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Versprechen",
+      "Ungefähr"
+    ],
+    "onyomi": [
+      "ヤク"
+    ],
+    "kunyomi": [],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Versprechen“ über 約束 (やくそく, Versprechen / Termin) und 節約 (せつやく).",
+    "words": [
+      {
+        "jp": "約束",
+        "reading": "やくそく",
+        "de": "Versprechen / Termin"
+      },
+      {
+        "jp": "節約",
+        "reading": "せつやく",
+        "de": "Sparen / Sparsamkeit"
+      },
+      {
+        "jp": "予約する",
+        "reading": "よやくする",
+        "de": "reservieren"
+      }
+    ]
+  },
+  {
+    "char": "紅",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "schwarzer Tee"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こうちゃ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „schwarzer Tee“ über 紅茶 (こうちゃ, schwarzer Tee) und 紅葉 (こうよう).",
+    "words": [
+      {
+        "jp": "紅茶",
+        "reading": "こうちゃ",
+        "de": "schwarzer Tee"
+      },
+      {
+        "jp": "紅葉",
+        "reading": "こうよう",
+        "de": "Herbstlaub"
+      }
+    ]
+  },
+  {
+    "char": "納",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Abgeben",
+      "Natto"
+    ],
+    "onyomi": [
+      "ノウ"
+    ],
+    "kunyomi": [
+      "おさ(める)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Abgeben“ im Alltagswort 納豆 (なっとう, Natto).",
+    "words": [
+      {
+        "jp": "納豆",
+        "reading": "なっとう",
+        "de": "Natto"
+      }
+    ]
+  },
+  {
+    "char": "紙",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Papier"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [
+      "かみ"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Papier“ über 手紙 (てがみ, Brief) und 紙 (かみ).",
+    "words": [
+      {
+        "jp": "手紙",
+        "reading": "てがみ",
+        "de": "Brief"
+      },
+      {
+        "jp": "紙",
+        "reading": "かみ",
+        "de": "Papier"
+      }
+    ]
+  },
+  {
+    "char": "素",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "wunderbar / großartig"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "すばらしい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „wunderbar / großartig“ im Alltagswort 素晴らしい (すばらしい, wunderbar / großartig).",
+    "words": [
+      {
+        "jp": "素晴らしい",
+        "reading": "すばらしい",
+        "de": "wunderbar / großartig"
+      }
+    ]
+  },
+  {
+    "char": "細",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "dünn / schmal"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ほそい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „dünn / schmal“ über 細い (ほそい, dünn / schmal) und 細かい (こまかい).",
+    "words": [
+      {
+        "jp": "細い",
+        "reading": "ほそい",
+        "de": "dünn / schmal"
+      },
+      {
+        "jp": "細かい",
+        "reading": "こまかい",
+        "de": "fein / detailliert"
+      }
+    ]
+  },
+  {
+    "char": "終",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Ende",
+      "Beenden"
+    ],
+    "onyomi": [
+      "シュウ"
+    ],
+    "kunyomi": [
+      "お(わる)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Ende“ über 終電 (しゅうでん, letzter Zug) und 終わる (おわる).",
+    "words": [
+      {
+        "jp": "終電",
+        "reading": "しゅうでん",
+        "de": "letzter Zug"
+      },
+      {
+        "jp": "終わる",
+        "reading": "おわる",
+        "de": "enden"
+      }
+    ]
+  },
+  {
+    "char": "組",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "TV-/Radiosendung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ばんぐみ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „TV-/Radiosendung“ im Alltagswort 番組 (ばんぐみ, TV-/Radiosendung).",
+    "words": [
+      {
+        "jp": "番組",
+        "reading": "ばんぐみ",
+        "de": "TV-/Radiosendung"
+      }
+    ]
+  },
+  {
+    "char": "経",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Erfahrung",
+      "Vergehen"
+    ],
+    "onyomi": [
+      "ケイ"
+    ],
+    "kunyomi": [
+      "へ(る)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Erfahrung“ über 経験 (けいけん, Erfahrung) und 経済 (けいざい).",
+    "words": [
+      {
+        "jp": "経験",
+        "reading": "けいけん",
+        "de": "Erfahrung"
+      },
+      {
+        "jp": "経済",
+        "reading": "けいざい",
+        "de": "Wirtschaft"
+      }
+    ]
+  },
+  {
+    "char": "結",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Heirat / Ehe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けっこん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Heirat / Ehe“ über 結婚 (けっこん, Heirat / Ehe) und 結ぶ (むすぶ).",
+    "words": [
+      {
+        "jp": "結婚",
+        "reading": "けっこん",
+        "de": "Heirat / Ehe"
+      },
+      {
+        "jp": "結ぶ",
+        "reading": "むすぶ",
+        "de": "binden / verknüpfen"
+      },
+      {
+        "jp": "結婚する",
+        "reading": "けっこんする",
+        "de": "heiraten"
+      }
+    ]
+  },
+  {
+    "char": "絡",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Kontakt",
+      "Verbinden"
+    ],
+    "onyomi": [
+      "ラク"
+    ],
+    "kunyomi": [
+      "から(む)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Kontakt“ über 連絡 (れんらく, Kontakt / Benachrichtigung) und 連絡する (れんらくする).",
+    "words": [
+      {
+        "jp": "連絡",
+        "reading": "れんらく",
+        "de": "Kontakt / Benachrichtigung"
+      },
+      {
+        "jp": "連絡する",
+        "reading": "れんらくする",
+        "de": "kontaktieren"
+      }
+    ]
+  },
+  {
+    "char": "給",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gehalt"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きゅうりょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gehalt“ im Alltagswort 給料 (きゅうりょう, Gehalt).",
+    "words": [
+      {
+        "jp": "給料",
+        "reading": "きゅうりょう",
+        "de": "Gehalt"
+      }
+    ]
+  },
+  {
+    "char": "絵",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bild",
+      "Zeichnung"
+    ],
+    "onyomi": [
+      "カイ",
+      "エ"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Bild“ im Alltagswort 絵 (え, Bild / Gemälde).",
+    "words": [
+      {
+        "jp": "絵",
+        "reading": "え",
+        "de": "Bild / Gemälde"
+      }
+    ]
+  },
+  {
+    "char": "続",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Fortsetzen"
+    ],
+    "onyomi": [
+      "ゾク"
+    ],
+    "kunyomi": [
+      "つづ(ける)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Fortsetzen“ über 続く (つづく, andauern / folgen) und 続ける (つづける).",
+    "words": [
+      {
+        "jp": "続く",
+        "reading": "つづく",
+        "de": "andauern / folgen"
+      },
+      {
+        "jp": "続ける",
+        "reading": "つづける",
+        "de": "fortsetzen"
+      }
+    ]
+  },
+  {
+    "char": "緊",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Nervosität"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きんちょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Nervosität“ im Alltagswort 緊張 (きんちょう, Nervosität).",
+    "words": [
+      {
+        "jp": "緊張",
+        "reading": "きんちょう",
+        "de": "Nervosität"
+      }
+    ]
+  },
+  {
+    "char": "緑",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "grüner Tee"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "りょくちゃ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „grüner Tee“ im Alltagswort 緑茶 (りょくちゃ, grüner Tee).",
+    "words": [
+      {
+        "jp": "緑茶",
+        "reading": "りょくちゃ",
+        "de": "grüner Tee"
+      }
+    ]
+  },
+  {
+    "char": "緒",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Zusammen (in 一緒)"
+    ],
+    "onyomi": [
+      "ショ"
+    ],
+    "kunyomi": [
+      "お"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Zusammen (in 一緒)“ im Alltagswort 一緒に (いっしょに, zusammen).",
+    "words": [
+      {
+        "jp": "一緒に",
+        "reading": "いっしょに",
+        "de": "zusammen"
+      }
+    ]
+  },
+  {
+    "char": "線",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Shinkansen (Hochgeschwindigkeitszug)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しんかんせん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Shinkansen (Hochgeschwindigkeitszug)“ im Alltagswort 新幹線 (しんかんせん, Shinkansen (Hochgeschwindigkeitszug)).",
+    "words": [
+      {
+        "jp": "新幹線",
+        "reading": "しんかんせん",
+        "de": "Shinkansen (Hochgeschwindigkeitszug)"
+      }
+    ]
+  },
+  {
+    "char": "績",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Noten / Leistung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せいせき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Noten / Leistung“ im Alltagswort 成績 (せいせき, Noten / Leistung).",
+    "words": [
+      {
+        "jp": "成績",
+        "reading": "せいせき",
+        "de": "Noten / Leistung"
+      }
+    ]
+  },
+  {
+    "char": "置",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Hinlegen",
+      "Stellen"
+    ],
+    "onyomi": [
+      "チ"
+    ],
+    "kunyomi": [
+      "お(く)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Hinlegen“ im Alltagswort 置く (おく, hinlegen / stellen).",
+    "words": [
+      {
+        "jp": "置く",
+        "reading": "おく",
+        "de": "hinlegen / stellen"
+      }
+    ]
+  },
+  {
+    "char": "美",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Schön"
+    ],
+    "onyomi": [
+      "ビ"
+    ],
+    "kunyomi": [
+      "うつく(しい)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Schön“ über 美術館 (びじゅつかん, Kunstmuseum) und 美しい (うつくしい).",
+    "words": [
+      {
+        "jp": "美術館",
+        "reading": "びじゅつかん",
+        "de": "Kunstmuseum"
+      },
+      {
+        "jp": "美しい",
+        "reading": "うつくしい",
+        "de": "schön / bildschön"
+      }
+    ]
+  },
+  {
+    "char": "羨",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "neidisch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "うらやましい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „neidisch“ im Alltagswort 羨ましい (うらやましい, neidisch).",
+    "words": [
+      {
+        "jp": "羨ましい",
+        "reading": "うらやましい",
+        "de": "neidisch"
+      }
+    ]
+  },
+  {
+    "char": "耳",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Ohr"
+    ],
+    "onyomi": [
+      "ジ"
+    ],
+    "kunyomi": [
+      "みみ"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Ohr“ im Alltagswort 耳 (みみ, Ohr).",
+    "words": [
+      {
+        "jp": "耳",
+        "reading": "みみ",
+        "de": "Ohr"
+      }
+    ]
+  },
+  {
+    "char": "肩",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schulter"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かた"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Schulter“ im Alltagswort 肩 (かた, Schulter).",
+    "words": [
+      {
+        "jp": "肩",
+        "reading": "かた",
+        "de": "Schulter"
+      }
+    ]
+  },
+  {
+    "char": "育",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Erziehen",
+      "Wachsen"
+    ],
+    "onyomi": [
+      "イク"
+    ],
+    "kunyomi": [
+      "そだ(てる)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Erziehen“ über 教育 (きょういく, Bildung / Erziehung) und 育つ (そだつ).",
+    "words": [
+      {
+        "jp": "教育",
+        "reading": "きょういく",
+        "de": "Bildung / Erziehung"
+      },
+      {
+        "jp": "育つ",
+        "reading": "そだつ",
+        "de": "aufwachsen"
+      },
+      {
+        "jp": "育てる",
+        "reading": "そだてる",
+        "de": "erziehen / pflegen"
+      }
+    ]
+  },
+  {
+    "char": "背",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Rücken"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "せなか"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Rücken“ im Alltagswort 背中 (せなか, Rücken).",
+    "words": [
+      {
+        "jp": "背中",
+        "reading": "せなか",
+        "de": "Rücken"
+      }
+    ]
+  },
+  {
+    "char": "胡",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Pfeffer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こしょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Pfeffer“ im Alltagswort 胡椒 (こしょう, Pfeffer).",
+    "words": [
+      {
+        "jp": "胡椒",
+        "reading": "こしょう",
+        "de": "Pfeffer"
+      }
+    ]
+  },
+  {
+    "char": "胸",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Brust"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むね"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Brust“ im Alltagswort 胸 (むね, Brust).",
+    "words": [
+      {
+        "jp": "胸",
+        "reading": "むね",
+        "de": "Brust"
+      }
+    ]
+  },
+  {
+    "char": "脱",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Ausziehen"
+    ],
+    "onyomi": [
+      "ダツ"
+    ],
+    "kunyomi": [
+      "ぬ(ぐ)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Ausziehen“ im Alltagswort 脱ぐ (ぬぐ, ausziehen).",
+    "words": [
+      {
+        "jp": "脱ぐ",
+        "reading": "ぬぐ",
+        "de": "ausziehen"
+      }
+    ]
+  },
+  {
+    "char": "腐",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Tofu"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "とうふ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Tofu“ im Alltagswort 豆腐 (とうふ, Tofu).",
+    "words": [
+      {
+        "jp": "豆腐",
+        "reading": "とうふ",
+        "de": "Tofu"
+      }
+    ]
+  },
+  {
+    "char": "腹",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Bauch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おなか"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Bauch“ im Alltagswort お腹 (おなか, Bauch).",
+    "words": [
+      {
+        "jp": "お腹",
+        "reading": "おなか",
+        "de": "Bauch"
+      }
+    ]
+  },
+  {
+    "char": "自",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Selbst"
+    ],
+    "onyomi": [
+      "ジ",
+      "シ"
+    ],
+    "kunyomi": [
+      "みずか(ら)"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Selbst“ über 自由 (じゆう, frei / Freiheit) und 自然 (しぜん).",
+    "words": [
+      {
+        "jp": "自由",
+        "reading": "じゆう",
+        "de": "frei / Freiheit"
+      },
+      {
+        "jp": "自然",
+        "reading": "しぜん",
+        "de": "Natur"
+      },
+      {
+        "jp": "自転車",
+        "reading": "じてんしゃ",
+        "de": "Fahrrad"
+      }
+    ]
+  },
+  {
+    "char": "舎",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Land / Provinz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "いなか"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Land / Provinz“ im Alltagswort 田舎 (いなか, Land / Provinz).",
+    "words": [
+      {
+        "jp": "田舎",
+        "reading": "いなか",
+        "de": "Land / Provinz"
+      }
+    ]
+  },
+  {
+    "char": "船",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schiff",
+      "Boot"
+    ],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [
+      "ふね"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Schiff“ im Alltagswort 船 (ふね, Schiff).",
+    "words": [
+      {
+        "jp": "船",
+        "reading": "ふね",
+        "de": "Schiff"
+      }
+    ]
+  },
+  {
+    "char": "良",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Gut"
+    ],
+    "onyomi": [
+      "リョウ"
+    ],
+    "kunyomi": [
+      "よ(い)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Gut“ im Alltagswort 良い (よい, gut).",
+    "words": [
+      {
+        "jp": "良い",
+        "reading": "よい",
+        "de": "gut"
+      }
+    ]
+  },
+  {
+    "char": "色",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Landschaft / Aussicht"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けしき"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Landschaft / Aussicht“ über 景色 (けしき, Landschaft / Aussicht) und 色 (いろ).",
+    "words": [
+      {
+        "jp": "景色",
+        "reading": "けしき",
+        "de": "Landschaft / Aussicht"
+      },
+      {
+        "jp": "色",
+        "reading": "いろ",
+        "de": "Farbe"
+      }
+    ]
+  },
+  {
+    "char": "苦",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "bitter"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "にがい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „bitter“ über 苦い (にがい, bitter) und 苦しい (くるしい).",
+    "words": [
+      {
+        "jp": "苦い",
+        "reading": "にがい",
+        "de": "bitter"
+      },
+      {
+        "jp": "苦しい",
+        "reading": "くるしい",
+        "de": "quälend / unangenehm"
+      }
+    ]
+  },
+  {
+    "char": "英",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Englisch",
+      "Herausragend"
+    ],
+    "onyomi": [
+      "エイ"
+    ],
+    "kunyomi": [],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Englisch“ im Alltagswort 英語 (えいご, Englisch).",
+    "words": [
+      {
+        "jp": "英語",
+        "reading": "えいご",
+        "de": "Englisch"
+      }
+    ]
+  },
+  {
+    "char": "草",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Gras / Kraut"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "くさ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gras / Kraut“ im Alltagswort 草 (くさ, Gras / Kraut).",
+    "words": [
+      {
+        "jp": "草",
+        "reading": "くさ",
+        "de": "Gras / Kraut"
+      }
+    ]
+  },
+  {
+    "char": "荷",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gepäck",
+      "Ladung"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "に"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Gepäck“ im Alltagswort 荷物 (にもつ, Gepäck).",
+    "words": [
+      {
+        "jp": "荷物",
+        "reading": "にもつ",
+        "de": "Gepäck"
+      }
+    ]
+  },
+  {
+    "char": "菓",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Süßigkeit"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Süßigkeit“ im Alltagswort お菓子 (おかし, Süßigkeiten).",
+    "words": [
+      {
+        "jp": "お菓子",
+        "reading": "おかし",
+        "de": "Süßigkeiten"
+      }
+    ]
+  },
+  {
+    "char": "落",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Fallen lassen"
+    ],
+    "onyomi": [
+      "ラク"
+    ],
+    "kunyomi": [
+      "お(とす)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Fallen lassen“ über 落とす (おとす, fallen lassen / verlieren) und 落ちる (おちる).",
+    "words": [
+      {
+        "jp": "落とす",
+        "reading": "おとす",
+        "de": "fallen lassen / verlieren"
+      },
+      {
+        "jp": "落ちる",
+        "reading": "おちる",
+        "de": "fallen / durchfallen"
+      }
+    ]
+  },
+  {
+    "char": "葉",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Blatt",
+      "Wort"
+    ],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [
+      "は"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Blatt“ über 言葉 (ことば, Wort / Sprache) und 紅葉 (こうよう).",
+    "words": [
+      {
+        "jp": "言葉",
+        "reading": "ことば",
+        "de": "Wort / Sprache"
+      },
+      {
+        "jp": "紅葉",
+        "reading": "こうよう",
+        "de": "Herbstlaub"
+      }
+    ]
+  },
+  {
+    "char": "蔵",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kühlschrank"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "れいぞうこ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Kühlschrank“ im Alltagswort 冷蔵庫 (れいぞうこ, Kühlschrank).",
+    "words": [
+      {
+        "jp": "冷蔵庫",
+        "reading": "れいぞうこ",
+        "de": "Kühlschrank"
+      }
+    ]
+  },
+  {
+    "char": "薄",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "dünn / mild"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "うすい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „dünn / mild“ im Alltagswort 薄い (うすい, dünn / mild).",
+    "words": [
+      {
+        "jp": "薄い",
+        "reading": "うすい",
+        "de": "dünn / mild"
+      }
+    ]
+  },
+  {
+    "char": "虫",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Insekt / Käfer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むし"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Insekt / Käfer“ im Alltagswort 虫 (むし, Insekt / Käfer).",
+    "words": [
+      {
+        "jp": "虫",
+        "reading": "むし",
+        "de": "Insekt / Käfer"
+      }
+    ]
+  },
+  {
+    "char": "術",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Kunst",
+      "Technik"
+    ],
+    "onyomi": [
+      "ジュツ"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Kunst“ über 技術 (ぎじゅつ, Technik / Technologie) und 美術館 (びじゅつかん).",
+    "words": [
+      {
+        "jp": "技術",
+        "reading": "ぎじゅつ",
+        "de": "Technik / Technologie"
+      },
+      {
+        "jp": "美術館",
+        "reading": "びじゅつかん",
+        "de": "Kunstmuseum"
+      }
+    ]
+  },
+  {
+    "char": "表",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Fahrplan"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "じこくひょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Fahrplan“ im Alltagswort 時刻表 (じこくひょう, Fahrplan).",
+    "words": [
+      {
+        "jp": "時刻表",
+        "reading": "じこくひょう",
+        "de": "Fahrplan"
+      }
+    ]
+  },
+  {
+    "char": "袋",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Tüte / Beutel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふくろ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Tüte / Beutel“ im Alltagswort 袋 (ふくろ, Tüte / Beutel).",
+    "words": [
+      {
+        "jp": "袋",
+        "reading": "ふくろ",
+        "de": "Tüte / Beutel"
+      }
+    ]
+  },
+  {
+    "char": "複",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "kompliziert"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ふくざつ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „kompliziert“ im Alltagswort 複雑 (ふくざつ, kompliziert).",
+    "words": [
+      {
+        "jp": "複雑",
+        "reading": "ふくざつ",
+        "de": "kompliziert"
+      }
+    ]
+  },
+  {
+    "char": "褒",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Loben"
+    ],
+    "onyomi": [
+      "ホウ"
+    ],
+    "kunyomi": [
+      "ほ(める)"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Loben“ im Alltagswort 褒める (ほめる, loben).",
+    "words": [
+      {
+        "jp": "褒める",
+        "reading": "ほめる",
+        "de": "loben"
+      }
+    ]
+  },
+  {
+    "char": "西",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Westen"
+    ],
+    "onyomi": [
+      "セイ",
+      "サイ"
+    ],
+    "kunyomi": [
+      "にし"
+    ],
+    "strokes": 6,
+    "mnemonicDe": "Merke dir „Westen“ im Alltagswort 西 (にし, Westen).",
+    "words": [
+      {
+        "jp": "西",
+        "reading": "にし",
+        "de": "Westen"
+      }
+    ]
+  },
+  {
+    "char": "要",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Notwendig"
+    ],
+    "onyomi": [
+      "ヨウ"
+    ],
+    "kunyomi": [
+      "い(る)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Notwendig“ im Alltagswort 必要 (ひつよう, notwendig).",
+    "words": [
+      {
+        "jp": "必要",
+        "reading": "ひつよう",
+        "de": "notwendig"
+      }
+    ]
+  },
+  {
+    "char": "規",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Regel / Vorschrift"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きそく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Regel / Vorschrift“ im Alltagswort 規則 (きそく, Regel / Vorschrift).",
+    "words": [
+      {
+        "jp": "規則",
+        "reading": "きそく",
+        "de": "Regel / Vorschrift"
+      }
+    ]
+  },
+  {
+    "char": "観",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Betrachten",
+      "Sightseeing"
+    ],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [],
+    "strokes": 18,
+    "mnemonicDe": "Merke dir „Betrachten“ im Alltagswort 観光 (かんこう, Sightseeing).",
+    "words": [
+      {
+        "jp": "観光",
+        "reading": "かんこう",
+        "de": "Sightseeing"
+      }
+    ]
+  },
+  {
+    "char": "角",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "viereckig"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しかくい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „viereckig“ über 四角い (しかくい, viereckig) und 角 (かど).",
+    "words": [
+      {
+        "jp": "四角い",
+        "reading": "しかくい",
+        "de": "viereckig"
+      },
+      {
+        "jp": "角",
+        "reading": "かど",
+        "de": "Ecke"
+      }
+    ]
+  },
+  {
+    "char": "触",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Berühren"
+    ],
+    "onyomi": [
+      "ショク"
+    ],
+    "kunyomi": [
+      "さわ(る)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Berühren“ im Alltagswort 触る (さわる, berühren).",
+    "words": [
+      {
+        "jp": "触る",
+        "reading": "さわる",
+        "de": "berühren"
+      }
+    ]
+  },
+  {
+    "char": "言",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Sagen",
+      "Wort"
+    ],
+    "onyomi": [
+      "ゲン",
+      "ゴン"
+    ],
+    "kunyomi": [
+      "い(う)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Sagen“ über 言葉 (ことば, Wort / Sprache) und 言う (いう).",
+    "words": [
+      {
+        "jp": "言葉",
+        "reading": "ことば",
+        "de": "Wort / Sprache"
+      },
+      {
+        "jp": "言う",
+        "reading": "いう",
+        "de": "sagen"
+      }
+    ]
+  },
+  {
+    "char": "計",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Uhr",
+      "Messen",
+      "Plan"
+    ],
+    "onyomi": [
+      "ケイ"
+    ],
+    "kunyomi": [
+      "はか(る)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Uhr“ über 時計 (とけい, Uhr) und 会計 (かいけい).",
+    "words": [
+      {
+        "jp": "時計",
+        "reading": "とけい",
+        "de": "Uhr"
+      },
+      {
+        "jp": "会計",
+        "reading": "かいけい",
+        "de": "Rechnung / Kasse"
+      },
+      {
+        "jp": "計画",
+        "reading": "けいかく",
+        "de": "Planung / Projekt"
+      }
+    ]
+  },
+  {
+    "char": "記",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Artikel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "きじ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Artikel“ im Alltagswort 記事 (きじ, Artikel).",
+    "words": [
+      {
+        "jp": "記事",
+        "reading": "きじ",
+        "de": "Artikel"
+      }
+    ]
+  },
+  {
+    "char": "許",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "verzeihen / erlauben"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ゆるす"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „verzeihen / erlauben“ im Alltagswort 許す (ゆるす, verzeihen / erlauben).",
+    "words": [
+      {
+        "jp": "許す",
+        "reading": "ゆるす",
+        "de": "verzeihen / erlauben"
+      }
+    ]
+  },
+  {
+    "char": "診",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gesundheitscheck"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "けんこうしんだん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gesundheitscheck“ im Alltagswort 健康診断 (けんこうしんだん, Gesundheitscheck).",
+    "words": [
+      {
+        "jp": "健康診断",
+        "reading": "けんこうしんだん",
+        "de": "Gesundheitscheck"
+      }
+    ]
+  },
+  {
+    "char": "詳",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ausführlich / kenntnisreich"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "くわしい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ausführlich / kenntnisreich“ im Alltagswort 詳しい (くわしい, ausführlich / kenntnisreich).",
+    "words": [
+      {
+        "jp": "詳しい",
+        "reading": "くわしい",
+        "de": "ausführlich / kenntnisreich"
+      }
+    ]
+  },
+  {
+    "char": "誌",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zeitschrift"
+    ],
+    "onyomi": [
+      "シ"
+    ],
+    "kunyomi": [],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Zeitschrift“ im Alltagswort 雑誌 (ざっし, Zeitschrift).",
+    "words": [
+      {
+        "jp": "雑誌",
+        "reading": "ざっし",
+        "de": "Zeitschrift"
+      }
+    ]
+  },
+  {
+    "char": "認",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Erkennen",
+      "Bestätigen"
+    ],
+    "onyomi": [
+      "ニン"
+    ],
+    "kunyomi": [
+      "みと(める)"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Erkennen“ im Alltagswort 確認する (かくにんする, bestätigen / prüfen).",
+    "words": [
+      {
+        "jp": "確認する",
+        "reading": "かくにんする",
+        "de": "bestätigen / prüfen"
+      }
+    ]
+  },
+  {
+    "char": "誕",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Geburt"
+    ],
+    "onyomi": [
+      "タン"
+    ],
+    "kunyomi": [],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Geburt“ im Alltagswort 誕生日 (たんじょうび, Geburtstag).",
+    "words": [
+      {
+        "jp": "誕生日",
+        "reading": "たんじょうび",
+        "de": "Geburtstag"
+      }
+    ]
+  },
+  {
+    "char": "誘",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Einladen"
+    ],
+    "onyomi": [
+      "ユウ"
+    ],
+    "kunyomi": [
+      "さそ(う)"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Einladen“ im Alltagswort 誘う (さそう, einladen).",
+    "words": [
+      {
+        "jp": "誘う",
+        "reading": "さそう",
+        "de": "einladen"
+      }
+    ]
+  },
+  {
+    "char": "説",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Erklären",
+      "Theorie"
+    ],
+    "onyomi": [
+      "セツ"
+    ],
+    "kunyomi": [
+      "と(く)"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Erklären“ über 小説 (しょうせつ, Roman) und 説明会 (せつめいかい).",
+    "words": [
+      {
+        "jp": "小説",
+        "reading": "しょうせつ",
+        "de": "Roman"
+      },
+      {
+        "jp": "説明会",
+        "reading": "せつめいかい",
+        "de": "Infoveranstaltung"
+      },
+      {
+        "jp": "説明する",
+        "reading": "せつめいする",
+        "de": "erklären"
+      }
+    ]
+  },
+  {
+    "char": "誰",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Wer"
+    ],
+    "onyomi": [
+      "スイ"
+    ],
+    "kunyomi": [
+      "だれ"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Wer“ im Alltagswort 誰 (だれ, wer).",
+    "words": [
+      {
+        "jp": "誰",
+        "reading": "だれ",
+        "de": "wer"
+      }
+    ]
+  },
+  {
+    "char": "調",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "nachschlagen / untersuchen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しらべる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „nachschlagen / untersuchen“ im Alltagswort 調べる (しらべる, nachschlagen / untersuchen).",
+    "words": [
+      {
+        "jp": "調べる",
+        "reading": "しらべる",
+        "de": "nachschlagen / untersuchen"
+      }
+    ]
+  },
+  {
+    "char": "談",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Beratung / Absprache"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "そうだん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Beratung / Absprache“ über 相談 (そうだん, Beratung / Absprache) und 相談する (そうだんする).",
+    "words": [
+      {
+        "jp": "相談",
+        "reading": "そうだん",
+        "de": "Beratung / Absprache"
+      },
+      {
+        "jp": "相談する",
+        "reading": "そうだんする",
+        "de": "um Rat fragen / besprechen"
+      }
+    ]
+  },
+  {
+    "char": "諦",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "aufgeben"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あきらめる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „aufgeben“ im Alltagswort 諦める (あきらめる, aufgeben).",
+    "words": [
+      {
+        "jp": "諦める",
+        "reading": "あきらめる",
+        "de": "aufgeben"
+      }
+    ]
+  },
+  {
+    "char": "謝",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "sich entschuldigen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "あやまる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „sich entschuldigen“ im Alltagswort 謝る (あやまる, sich entschuldigen).",
+    "words": [
+      {
+        "jp": "謝る",
+        "reading": "あやまる",
+        "de": "sich entschuldigen"
+      }
+    ]
+  },
+  {
+    "char": "警",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Warnung",
+      "Polizei"
+    ],
+    "onyomi": [
+      "ケイ"
+    ],
+    "kunyomi": [],
+    "strokes": 19,
+    "mnemonicDe": "Merke dir „Warnung“ im Alltagswort 警察 (けいさつ, Polizei).",
+    "words": [
+      {
+        "jp": "警察",
+        "reading": "けいさつ",
+        "de": "Polizei"
+      }
+    ]
+  },
+  {
+    "char": "議",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Beratung",
+      "Konferenz"
+    ],
+    "onyomi": [
+      "ギ"
+    ],
+    "kunyomi": [],
+    "strokes": 20,
+    "mnemonicDe": "Merke dir „Beratung“ über 会議 (かいぎ, Besprechung) und 会議室 (かいぎしつ).",
+    "words": [
+      {
+        "jp": "会議",
+        "reading": "かいぎ",
+        "de": "Besprechung"
+      },
+      {
+        "jp": "会議室",
+        "reading": "かいぎしつ",
+        "de": "Konferenzraum"
+      },
+      {
+        "jp": "不思議",
+        "reading": "ふしぎ",
+        "de": "seltsam / geheimnisvoll"
+      }
+    ]
+  },
+  {
+    "char": "豆",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Bohne"
+    ],
+    "onyomi": [
+      "トウ",
+      "ズ"
+    ],
+    "kunyomi": [
+      "まめ"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Bohne“ über 納豆 (なっとう, Natto) und 豆腐 (とうふ).",
+    "words": [
+      {
+        "jp": "納豆",
+        "reading": "なっとう",
+        "de": "Natto"
+      },
+      {
+        "jp": "豆腐",
+        "reading": "とうふ",
+        "de": "Tofu"
+      }
+    ]
+  },
+  {
+    "char": "豚",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schweinefleisch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ぶたにく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Schweinefleisch“ im Alltagswort 豚肉 (ぶたにく, Schweinefleisch).",
+    "words": [
+      {
+        "jp": "豚肉",
+        "reading": "ぶたにく",
+        "de": "Schweinefleisch"
+      }
+    ]
+  },
+  {
+    "char": "貝",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Muschel"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Muschel“ im Alltagswort 貝 (かい, Muschel).",
+    "words": [
+      {
+        "jp": "貝",
+        "reading": "かい",
+        "de": "Muschel"
+      }
+    ]
+  },
+  {
+    "char": "財",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Geld",
+      "Vermögen"
+    ],
+    "onyomi": [
+      "ザイ"
+    ],
+    "kunyomi": [],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Geld“ über 財布 (さいふ, Geldbeutel) und 財布の中 (さいふのなか).",
+    "words": [
+      {
+        "jp": "財布",
+        "reading": "さいふ",
+        "de": "Geldbeutel"
+      },
+      {
+        "jp": "財布の中",
+        "reading": "さいふのなか",
+        "de": "im Geldbeutel"
+      }
+    ]
+  },
+  {
+    "char": "貯",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Sparen"
+    ],
+    "onyomi": [
+      "チョ"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Sparen“ über 貯金 (ちょきん, Ersparnisse) und 貯金する (ちょきんする).",
+    "words": [
+      {
+        "jp": "貯金",
+        "reading": "ちょきん",
+        "de": "Ersparnisse"
+      },
+      {
+        "jp": "貯金する",
+        "reading": "ちょきんする",
+        "de": "Geld sparen"
+      }
+    ]
+  },
+  {
+    "char": "貸",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Verleihen"
+    ],
+    "onyomi": [
+      "タイ"
+    ],
+    "kunyomi": [
+      "か(す)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Verleihen“ im Alltagswort 貸す (かす, verleihen).",
+    "words": [
+      {
+        "jp": "貸す",
+        "reading": "かす",
+        "de": "verleihen"
+      }
+    ]
+  },
+  {
+    "char": "費",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Mehrwertsteuer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しょうひぜい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Mehrwertsteuer“ im Alltagswort 消費税 (しょうひぜい, Mehrwertsteuer).",
+    "words": [
+      {
+        "jp": "消費税",
+        "reading": "しょうひぜい",
+        "de": "Mehrwertsteuer"
+      }
+    ]
+  },
+  {
+    "char": "貼",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "aufkleben"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "はる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „aufkleben“ im Alltagswort 貼る (はる, aufkleben).",
+    "words": [
+      {
+        "jp": "貼る",
+        "reading": "はる",
+        "de": "aufkleben"
+      }
+    ]
+  },
+  {
+    "char": "賃",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Miete"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "やちん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Miete“ im Alltagswort 家賃 (やちん, Miete).",
+    "words": [
+      {
+        "jp": "家賃",
+        "reading": "やちん",
+        "de": "Miete"
+      }
+    ]
+  },
+  {
+    "char": "資",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Unterlagen / Material"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しりょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Unterlagen / Material“ im Alltagswort 資料 (しりょう, Unterlagen / Material).",
+    "words": [
+      {
+        "jp": "資料",
+        "reading": "しりょう",
+        "de": "Unterlagen / Material"
+      }
+    ]
+  },
+  {
+    "char": "賛",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zustimmung / dafür"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "さんせい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Zustimmung / dafür“ im Alltagswort 賛成 (さんせい, Zustimmung / dafür).",
+    "words": [
+      {
+        "jp": "賛成",
+        "reading": "さんせい",
+        "de": "Zustimmung / dafür"
+      }
+    ]
+  },
+  {
+    "char": "質",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Qualität",
+      "Frage"
+    ],
+    "onyomi": [
+      "シツ"
+    ],
+    "kunyomi": [],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Qualität“ über 質問 (しつもん, Frage) und 品質 (ひんしつ).",
+    "words": [
+      {
+        "jp": "質問",
+        "reading": "しつもん",
+        "de": "Frage"
+      },
+      {
+        "jp": "品質",
+        "reading": "ひんしつ",
+        "de": "Qualität"
+      }
+    ]
+  },
+  {
+    "char": "赤",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Rot"
+    ],
+    "onyomi": [
+      "セキ"
+    ],
+    "kunyomi": [
+      "あか(い)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Rot“ im Alltagswort 赤い (あかい, rot).",
+    "words": [
+      {
+        "jp": "赤い",
+        "reading": "あかい",
+        "de": "rot"
+      }
+    ]
+  },
+  {
+    "char": "越",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Umzug"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ひっこし"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Umzug“ über 引越し (ひっこし, Umzug) und 引越しする (ひっこしする).",
+    "words": [
+      {
+        "jp": "引越し",
+        "reading": "ひっこし",
+        "de": "Umzug"
+      },
+      {
+        "jp": "引越しする",
+        "reading": "ひっこしする",
+        "de": "umziehen"
+      }
+    ]
+  },
+  {
+    "char": "趣",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Hobby",
+      "Geschmack"
+    ],
+    "onyomi": [
+      "シュ"
+    ],
+    "kunyomi": [],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Hobby“ über 趣味 (しゅみ, Hobby) und 趣味活動 (しゅみかつどう).",
+    "words": [
+      {
+        "jp": "趣味",
+        "reading": "しゅみ",
+        "de": "Hobby"
+      },
+      {
+        "jp": "趣味活動",
+        "reading": "しゅみかつどう",
+        "de": "Freizeitaktivität"
+      }
+    ]
+  },
+  {
+    "char": "足",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Fuß",
+      "Bein"
+    ],
+    "onyomi": [
+      "ソク"
+    ],
+    "kunyomi": [
+      "あし"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Fuß“ über 足りる (たりる, ausreichen) und 足 (あし).",
+    "words": [
+      {
+        "jp": "足りる",
+        "reading": "たりる",
+        "de": "ausreichen"
+      },
+      {
+        "jp": "足",
+        "reading": "あし",
+        "de": "Fuß / Bein"
+      }
+    ]
+  },
+  {
+    "char": "路",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Autobahn"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "こうそくどうろ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Autobahn“ im Alltagswort 高速道路 (こうそくどうろ, Autobahn).",
+    "words": [
+      {
+        "jp": "高速道路",
+        "reading": "こうそくどうろ",
+        "de": "Autobahn"
+      }
+    ]
+  },
+  {
+    "char": "身",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Körpergröße"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しんちょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Körpergröße“ über 身長 (しんちょう, Körpergröße) und 独身 (どくしん).",
+    "words": [
+      {
+        "jp": "身長",
+        "reading": "しんちょう",
+        "de": "Körpergröße"
+      },
+      {
+        "jp": "独身",
+        "reading": "どくしん",
+        "de": "ledig / Single"
+      }
+    ]
+  },
+  {
+    "char": "転",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Rollen",
+      "Drehen"
+    ],
+    "onyomi": [
+      "テン"
+    ],
+    "kunyomi": [
+      "ころ(ぶ)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Rollen“ über 運転 (うんてん, Fahren) und 転ぶ (ころぶ).",
+    "words": [
+      {
+        "jp": "運転",
+        "reading": "うんてん",
+        "de": "Fahren"
+      },
+      {
+        "jp": "転ぶ",
+        "reading": "ころぶ",
+        "de": "hinfallen / stolpern"
+      },
+      {
+        "jp": "自転車",
+        "reading": "じてんしゃ",
+        "de": "Fahrrad"
+      }
+    ]
+  },
+  {
+    "char": "軽",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Leicht"
+    ],
+    "onyomi": [
+      "ケイ"
+    ],
+    "kunyomi": [
+      "かる(い)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Leicht“ im Alltagswort 軽い (かるい, leicht).",
+    "words": [
+      {
+        "jp": "軽い",
+        "reading": "かるい",
+        "de": "leicht"
+      }
+    ]
+  },
+  {
+    "char": "輩",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Kamerad",
+      "Senior"
+    ],
+    "onyomi": [
+      "ハイ"
+    ],
+    "kunyomi": [],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Kamerad“ über 先輩 (せんぱい, Älterer / Senior) und 後輩 (こうはい).",
+    "words": [
+      {
+        "jp": "先輩",
+        "reading": "せんぱい",
+        "de": "Älterer / Senior"
+      },
+      {
+        "jp": "後輩",
+        "reading": "こうはい",
+        "de": "Jüngerer / Junior"
+      }
+    ]
+  },
+  {
+    "char": "辛",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Scharf",
+      "Schwer"
+    ],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "から(い)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Scharf“ im Alltagswort 辛い (からい, scharf).",
+    "words": [
+      {
+        "jp": "辛い",
+        "reading": "からい",
+        "de": "scharf"
+      }
+    ]
+  },
+  {
+    "char": "辞",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Wörterbuch",
+      "Aufhören"
+    ],
+    "onyomi": [
+      "ジ"
+    ],
+    "kunyomi": [
+      "や(める)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Wörterbuch“ im Alltagswort 辞書 (じしょ, Wörterbuch).",
+    "words": [
+      {
+        "jp": "辞書",
+        "reading": "じしょ",
+        "de": "Wörterbuch"
+      }
+    ]
+  },
+  {
+    "char": "迎",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "abholen / empfangen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むかえる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „abholen / empfangen“ im Alltagswort 迎える (むかえる, abholen / empfangen).",
+    "words": [
+      {
+        "jp": "迎える",
+        "reading": "むかえる",
+        "de": "abholen / empfangen"
+      }
+    ]
+  },
+  {
+    "char": "近",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Nah"
+    ],
+    "onyomi": [
+      "キン"
+    ],
+    "kunyomi": [
+      "ちか(い)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Nah“ über 最近 (さいきん, in letzter Zeit) und 近く (ちかく).",
+    "words": [
+      {
+        "jp": "最近",
+        "reading": "さいきん",
+        "de": "in letzter Zeit"
+      },
+      {
+        "jp": "近く",
+        "reading": "ちかく",
+        "de": "Nähe"
+      },
+      {
+        "jp": "近い",
+        "reading": "ちかい",
+        "de": "nah"
+      }
+    ]
+  },
+  {
+    "char": "返",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Zurückgeben"
+    ],
+    "onyomi": [
+      "ヘン"
+    ],
+    "kunyomi": [
+      "かえ(す)"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Zurückgeben“ über 返す (かえす, zurückgeben) und 返品 (へんぴん).",
+    "words": [
+      {
+        "jp": "返す",
+        "reading": "かえす",
+        "de": "zurückgeben"
+      },
+      {
+        "jp": "返品",
+        "reading": "へんぴん",
+        "de": "Rückgabe"
+      }
+    ]
+  },
+  {
+    "char": "退",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Entlassung (Klinik)"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "たいいん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Entlassung (Klinik)“ über 退院 (たいいん, Entlassung (Klinik)) und 退院する (たいいんする).",
+    "words": [
+      {
+        "jp": "退院",
+        "reading": "たいいん",
+        "de": "Entlassung (Klinik)"
+      },
+      {
+        "jp": "退院する",
+        "reading": "たいいんする",
+        "de": "aus dem Krankenhaus entlassen werden"
+      }
+    ]
+  },
+  {
+    "char": "送",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Senden",
+      "Schicken"
+    ],
+    "onyomi": [
+      "ソウ"
+    ],
+    "kunyomi": [
+      "おく(る)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Senden“ im Alltagswort 送る (おくる, senden / schicken).",
+    "words": [
+      {
+        "jp": "送る",
+        "reading": "おくる",
+        "de": "senden / schicken"
+      }
+    ]
+  },
+  {
+    "char": "逃",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "fliehen / weglaufen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "にげる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „fliehen / weglaufen“ im Alltagswort 逃げる (にげる, fliehen / weglaufen).",
+    "words": [
+      {
+        "jp": "逃げる",
+        "reading": "にげる",
+        "de": "fliehen / weglaufen"
+      }
+    ]
+  },
+  {
+    "char": "通",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Durchgehen",
+      "Verkehr"
+    ],
+    "onyomi": [
+      "ツウ"
+    ],
+    "kunyomi": [
+      "とお(る)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Durchgehen“ über 交通 (こうつう, Verkehr) und 通う (かよう).",
+    "words": [
+      {
+        "jp": "交通",
+        "reading": "こうつう",
+        "de": "Verkehr"
+      },
+      {
+        "jp": "通う",
+        "reading": "かよう",
+        "de": "pendeln / regelmäßig besuchen"
+      }
+    ]
+  },
+  {
+    "char": "速",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Schnell"
+    ],
+    "onyomi": [
+      "ソク"
+    ],
+    "kunyomi": [
+      "はや(い)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Schnell“ über 速い (はやい, schnell) und 高速道路 (こうそくどうろ).",
+    "words": [
+      {
+        "jp": "速い",
+        "reading": "はやい",
+        "de": "schnell"
+      },
+      {
+        "jp": "高速道路",
+        "reading": "こうそくどうろ",
+        "de": "Autobahn"
+      }
+    ]
+  },
+  {
+    "char": "連",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Mitnehmen",
+      "Verbinden"
+    ],
+    "onyomi": [
+      "レン"
+    ],
+    "kunyomi": [
+      "つ(れる)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Mitnehmen“ über 連絡 (れんらく, Kontakt / Benachrichtigung) und 連絡する (れんらくする).",
+    "words": [
+      {
+        "jp": "連絡",
+        "reading": "れんらく",
+        "de": "Kontakt / Benachrichtigung"
+      },
+      {
+        "jp": "連絡する",
+        "reading": "れんらくする",
+        "de": "kontaktieren"
+      }
+    ]
+  },
+  {
+    "char": "進",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Voranschreiten"
+    ],
+    "onyomi": [
+      "シン"
+    ],
+    "kunyomi": [
+      "すす(む)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Voranschreiten“ im Alltagswort 進む (すすむ, voranschreiten).",
+    "words": [
+      {
+        "jp": "進む",
+        "reading": "すすむ",
+        "de": "voranschreiten"
+      }
+    ]
+  },
+  {
+    "char": "遅",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Spät",
+      "Langsam"
+    ],
+    "onyomi": [
+      "チ"
+    ],
+    "kunyomi": [
+      "おそ(い)",
+      "おく(れる)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Spät“ über 遅い (おそい, spät / langsam) und 遅れる (おくれる).",
+    "words": [
+      {
+        "jp": "遅い",
+        "reading": "おそい",
+        "de": "spät / langsam"
+      },
+      {
+        "jp": "遅れる",
+        "reading": "おくれる",
+        "de": "zu spät kommen"
+      }
+    ]
+  },
+  {
+    "char": "遊",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Spielen"
+    ],
+    "onyomi": [
+      "ユウ"
+    ],
+    "kunyomi": [
+      "あそ(ぶ)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Spielen“ im Alltagswort 遊ぶ (あそぶ, spielen / ausgehen).",
+    "words": [
+      {
+        "jp": "遊ぶ",
+        "reading": "あそぶ",
+        "de": "spielen / ausgehen"
+      }
+    ]
+  },
+  {
+    "char": "過",
+    "level": "N4",
+    "category": "time",
+    "meaningDe": [
+      "Vergehen",
+      "Zu sehr"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "す(ぎる)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Vergehen“ im Alltagswort 過 (すぎる, Vergehen).",
+    "words": [
+      {
+        "jp": "過",
+        "reading": "すぎる",
+        "de": "Vergehen"
+      }
+    ]
+  },
+  {
+    "char": "道",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Weg",
+      "Straße"
+    ],
+    "onyomi": [
+      "ドウ"
+    ],
+    "kunyomi": [
+      "みち"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Weg“ über 水道 (すいどう, Leitungswasser) und 片道 (かたみち).",
+    "words": [
+      {
+        "jp": "水道",
+        "reading": "すいどう",
+        "de": "Leitungswasser"
+      },
+      {
+        "jp": "片道",
+        "reading": "かたみち",
+        "de": "einfache Fahrt"
+      },
+      {
+        "jp": "水道代",
+        "reading": "すいどうだい",
+        "de": "Wasserrechnung"
+      }
+    ]
+  },
+  {
+    "char": "達",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Freund",
+      "Erreichen"
+    ],
+    "onyomi": [
+      "タツ"
+    ],
+    "kunyomi": [],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Freund“ über 友達 (ともだち, Freund) und 配達 (はいたつ).",
+    "words": [
+      {
+        "jp": "友達",
+        "reading": "ともだち",
+        "de": "Freund"
+      },
+      {
+        "jp": "配達",
+        "reading": "はいたつ",
+        "de": "Lieferung / Zustellung"
+      }
+    ]
+  },
+  {
+    "char": "違",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "verwechseln / Fehler machen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "まちがえる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „verwechseln / Fehler machen“ im Alltagswort 間違える (まちがえる, verwechseln / Fehler machen).",
+    "words": [
+      {
+        "jp": "間違える",
+        "reading": "まちがえる",
+        "de": "verwechseln / Fehler machen"
+      }
+    ]
+  },
+  {
+    "char": "遠",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Weit entfernt"
+    ],
+    "onyomi": [
+      "エン"
+    ],
+    "kunyomi": [
+      "とお(い)"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Weit entfernt“ im Alltagswort 遠い (とおい, weit entfernt).",
+    "words": [
+      {
+        "jp": "遠い",
+        "reading": "とおい",
+        "de": "weit entfernt"
+      }
+    ]
+  },
+  {
+    "char": "適",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "passend / angemessen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "てきとう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „passend / angemessen“ im Alltagswort 適当 (てきとう, passend / angemessen).",
+    "words": [
+      {
+        "jp": "適当",
+        "reading": "てきとう",
+        "de": "passend / angemessen"
+      }
+    ]
+  },
+  {
+    "char": "選",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Auswählen"
+    ],
+    "onyomi": [
+      "セン"
+    ],
+    "kunyomi": [
+      "えら(ぶ)"
+    ],
+    "strokes": 15,
+    "mnemonicDe": "Merke dir „Auswählen“ im Alltagswort 選ぶ (えらぶ, auswählen).",
+    "words": [
+      {
+        "jp": "選ぶ",
+        "reading": "えらぶ",
+        "de": "auswählen"
+      }
+    ]
+  },
+  {
+    "char": "邪",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Erkältung (in 風邪)"
+    ],
+    "onyomi": [
+      "ジャ"
+    ],
+    "kunyomi": [],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Erkältung (in 風邪)“ im Alltagswort 風邪 (かぜ, Erkältung).",
+    "words": [
+      {
+        "jp": "風邪",
+        "reading": "かぜ",
+        "de": "Erkältung"
+      }
+    ]
+  },
+  {
+    "char": "部",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Abteilung",
+      "Zimmer"
+    ],
+    "onyomi": [
+      "ブ"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Abteilung“ über 部屋 (へや, Zimmer) und 部長 (ぶちょう).",
+    "words": [
+      {
+        "jp": "部屋",
+        "reading": "へや",
+        "de": "Zimmer"
+      },
+      {
+        "jp": "部長",
+        "reading": "ぶちょう",
+        "de": "Abteilungsleiter"
+      },
+      {
+        "jp": "全部",
+        "reading": "ぜんぶ",
+        "de": "alles / vollständig"
+      }
+    ]
+  },
+  {
+    "char": "郵",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Post"
+    ],
+    "onyomi": [
+      "ユウ"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Post“ im Alltagswort 郵便局 (ゆうびんきょく, Postamt).",
+    "words": [
+      {
+        "jp": "郵便局",
+        "reading": "ゆうびんきょく",
+        "de": "Postamt"
+      }
+    ]
+  },
+  {
+    "char": "配",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Verteilen",
+      "Sorge"
+    ],
+    "onyomi": [
+      "ハイ"
+    ],
+    "kunyomi": [
+      "くば(る)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Verteilen“ über 心配 (しんぱい, Sorge) und 配達 (はいたつ).",
+    "words": [
+      {
+        "jp": "心配",
+        "reading": "しんぱい",
+        "de": "Sorge"
+      },
+      {
+        "jp": "配達",
+        "reading": "はいたつ",
+        "de": "Lieferung / Zustellung"
+      },
+      {
+        "jp": "心配する",
+        "reading": "しんぱいする",
+        "de": "sich Sorgen machen"
+      }
+    ]
+  },
+  {
+    "char": "酒",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Alkohol",
+      "Sake"
+    ],
+    "onyomi": [
+      "シュ"
+    ],
+    "kunyomi": [
+      "さけ"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Alkohol“ im Alltagswort お酒 (おさけ, Alkohol / Sake).",
+    "words": [
+      {
+        "jp": "お酒",
+        "reading": "おさけ",
+        "de": "Alkohol / Sake"
+      }
+    ]
+  },
+  {
+    "char": "酸",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "sauer"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "すっぱい"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „sauer“ im Alltagswort 酸っぱい (すっぱい, sauer).",
+    "words": [
+      {
+        "jp": "酸っぱい",
+        "reading": "すっぱい",
+        "de": "sauer"
+      }
+    ]
+  },
+  {
+    "char": "醤",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Sojasauce"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しょうゆ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Sojasauce“ im Alltagswort 醤油 (しょうゆ, Sojasauce).",
+    "words": [
+      {
+        "jp": "醤油",
+        "reading": "しょうゆ",
+        "de": "Sojasauce"
+      }
+    ]
+  },
+  {
+    "char": "重",
+    "level": "N4",
+    "category": "basics",
+    "meaningDe": [
+      "Schwer"
+    ],
+    "onyomi": [
+      "ジュウ",
+      "チョウ"
+    ],
+    "kunyomi": [
+      "おも(い)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Schwer“ über 重い (おもい, schwer) und 体重 (たいじゅう).",
+    "words": [
+      {
+        "jp": "重い",
+        "reading": "おもい",
+        "de": "schwer"
+      },
+      {
+        "jp": "体重",
+        "reading": "たいじゅう",
+        "de": "Körpergewicht"
+      }
+    ]
+  },
+  {
+    "char": "釣",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Wechselgeld"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おつり"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Wechselgeld“ im Alltagswort お釣り (おつり, Wechselgeld).",
+    "words": [
+      {
+        "jp": "お釣り",
+        "reading": "おつり",
+        "de": "Wechselgeld"
+      }
+    ]
+  },
+  {
+    "char": "鉄",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Eisen",
+      "U-Bahn"
+    ],
+    "onyomi": [
+      "テツ"
+    ],
+    "kunyomi": [],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Eisen“ im Alltagswort 地下鉄 (ちかてつ, U-Bahn).",
+    "words": [
+      {
+        "jp": "地下鉄",
+        "reading": "ちかてつ",
+        "de": "U-Bahn"
+      }
+    ]
+  },
+  {
+    "char": "鉛",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Blei",
+      "Bleistift"
+    ],
+    "onyomi": [
+      "エン"
+    ],
+    "kunyomi": [
+      "なまり"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Blei“ im Alltagswort 鉛筆 (えんぴつ, Bleistift).",
+    "words": [
+      {
+        "jp": "鉛筆",
+        "reading": "えんぴつ",
+        "de": "Bleistift"
+      }
+    ]
+  },
+  {
+    "char": "銀",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Silber",
+      "Bank"
+    ],
+    "onyomi": [
+      "ギン"
+    ],
+    "kunyomi": [],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Silber“ über 銀行 (ぎんこう, Bank) und 銀行口座 (ぎんこうこうざ).",
+    "words": [
+      {
+        "jp": "銀行",
+        "reading": "ぎんこう",
+        "de": "Bank"
+      },
+      {
+        "jp": "銀行口座",
+        "reading": "ぎんこうこうざ",
+        "de": "Bankkonto"
+      }
+    ]
+  },
+  {
+    "char": "鍋",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Topf / Eintopf"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "なべ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Topf / Eintopf“ im Alltagswort 鍋 (なべ, Topf / Eintopf).",
+    "words": [
+      {
+        "jp": "鍋",
+        "reading": "なべ",
+        "de": "Topf / Eintopf"
+      }
+    ]
+  },
+  {
+    "char": "鍵",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schlüssel"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [
+      "かぎ"
+    ],
+    "strokes": 17,
+    "mnemonicDe": "Merke dir „Schlüssel“ im Alltagswort 鍵 (かぎ, Schlüssel).",
+    "words": [
+      {
+        "jp": "鍵",
+        "reading": "かぎ",
+        "de": "Schlüssel"
+      }
+    ]
+  },
+  {
+    "char": "鏡",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Spiegel",
+      "Brille"
+    ],
+    "onyomi": [
+      "キョウ"
+    ],
+    "kunyomi": [
+      "かがみ"
+    ],
+    "strokes": 19,
+    "mnemonicDe": "Merke dir „Spiegel“ über 眼鏡 (めがね, Brille) und 鏡 (かがみ).",
+    "words": [
+      {
+        "jp": "眼鏡",
+        "reading": "めがね",
+        "de": "Brille"
+      },
+      {
+        "jp": "鏡",
+        "reading": "かがみ",
+        "de": "Spiegel"
+      }
+    ]
+  },
+  {
+    "char": "長",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Lang",
+      "Chef"
+    ],
+    "onyomi": [
+      "チョウ"
+    ],
+    "kunyomi": [
+      "なが(い)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Lang“ über 社長 (しゃちょう, Firmenchef) und 部長 (ぶちょう).",
+    "words": [
+      {
+        "jp": "社長",
+        "reading": "しゃちょう",
+        "de": "Firmenchef"
+      },
+      {
+        "jp": "部長",
+        "reading": "ぶちょう",
+        "de": "Abteilungsleiter"
+      },
+      {
+        "jp": "長い",
+        "reading": "ながい",
+        "de": "lang"
+      }
+    ]
+  },
+  {
+    "char": "閉",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Schließen"
+    ],
+    "onyomi": [
+      "ヘイ"
+    ],
+    "kunyomi": [
+      "し(める)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Schließen“ über 閉める (しめる, schließen) und 閉まる (しまる).",
+    "words": [
+      {
+        "jp": "閉める",
+        "reading": "しめる",
+        "de": "schließen"
+      },
+      {
+        "jp": "閉まる",
+        "reading": "しまる",
+        "de": "sich schließen"
+      }
+    ]
+  },
+  {
+    "char": "開",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Öffnen"
+    ],
+    "onyomi": [
+      "カイ"
+    ],
+    "kunyomi": [
+      "あ(ける)",
+      "ひらく"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Öffnen“ über 開く (あく, sich öffnen) und 開ける (あける).",
+    "words": [
+      {
+        "jp": "開く",
+        "reading": "あく",
+        "de": "sich öffnen"
+      },
+      {
+        "jp": "開ける",
+        "reading": "あける",
+        "de": "öffnen"
+      }
+    ]
+  },
+  {
+    "char": "関",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Eingang",
+      "Verbindung"
+    ],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [
+      "せき"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Eingang“ im Alltagswort 玄関 (げんかん, Eingang / Flur).",
+    "words": [
+      {
+        "jp": "玄関",
+        "reading": "げんかん",
+        "de": "Eingang / Flur"
+      }
+    ]
+  },
+  {
+    "char": "阪",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Osaka (in 大阪)"
+    ],
+    "onyomi": [
+      "ハン"
+    ],
+    "kunyomi": [
+      "さか"
+    ],
+    "strokes": 7,
+    "mnemonicDe": "Merke dir „Osaka (in 大阪)“ im Alltagswort 大阪 (おおさか, Osaka).",
+    "words": [
+      {
+        "jp": "大阪",
+        "reading": "おおさか",
+        "de": "Osaka"
+      }
+    ]
+  },
+  {
+    "char": "除",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Putzen",
+      "Entfernen"
+    ],
+    "onyomi": [
+      "ジョ"
+    ],
+    "kunyomi": [
+      "のぞ(く)"
+    ],
+    "strokes": 10,
+    "mnemonicDe": "Merke dir „Putzen“ über 掃除 (そうじ, Putzen) und 掃除機 (そうじき).",
+    "words": [
+      {
+        "jp": "掃除",
+        "reading": "そうじ",
+        "de": "Putzen"
+      },
+      {
+        "jp": "掃除機",
+        "reading": "そうじき",
+        "de": "Staubsauger"
+      },
+      {
+        "jp": "掃除する",
+        "reading": "そうじする",
+        "de": "putzen"
+      }
+    ]
+  },
+  {
+    "char": "険",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Gefährlich",
+      "Steil"
+    ],
+    "onyomi": [
+      "ケン"
+    ],
+    "kunyomi": [],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Gefährlich“ im Alltagswort 危険 (きけん, gefährlich).",
+    "words": [
+      {
+        "jp": "危険",
+        "reading": "きけん",
+        "de": "gefährlich"
+      }
+    ]
+  },
+  {
+    "char": "階",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Treppe"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かいだん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Treppe“ im Alltagswort 階段 (かいだん, Treppe).",
+    "words": [
+      {
+        "jp": "階段",
+        "reading": "かいだん",
+        "de": "Treppe"
+      }
+    ]
+  },
+  {
+    "char": "隣",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Nachbar",
+      "Daneben"
+    ],
+    "onyomi": [
+      "リン"
+    ],
+    "kunyomi": [
+      "となり"
+    ],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Nachbar“ im Alltagswort 隣 (となり, daneben / Nachbar).",
+    "words": [
+      {
+        "jp": "隣",
+        "reading": "となり",
+        "de": "daneben / Nachbar"
+      }
+    ]
+  },
+  {
+    "char": "集",
+    "level": "N4",
+    "category": "actions",
+    "meaningDe": [
+      "Sammeln"
+    ],
+    "onyomi": [
+      "シュウ"
+    ],
+    "kunyomi": [
+      "あつ(める)"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Sammeln“ über 集める (あつめる, sammeln) und 集まる (あつまる).",
+    "words": [
+      {
+        "jp": "集める",
+        "reading": "あつめる",
+        "de": "sammeln"
+      },
+      {
+        "jp": "集まる",
+        "reading": "あつまる",
+        "de": "sich versammeln"
+      }
+    ]
+  },
+  {
+    "char": "雑",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Zeitschrift",
+      "Gemischt"
+    ],
+    "onyomi": [
+      "ザツ"
+    ],
+    "kunyomi": [],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Zeitschrift“ über 雑誌 (ざっし, Zeitschrift) und 複雑 (ふくざつ).",
+    "words": [
+      {
+        "jp": "雑誌",
+        "reading": "ざっし",
+        "de": "Zeitschrift"
+      },
+      {
+        "jp": "複雑",
+        "reading": "ふくざつ",
+        "de": "kompliziert"
+      }
+    ]
+  },
+  {
+    "char": "離",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Scheidung"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "りこん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Scheidung“ im Alltagswort 離婚 (りこん, Scheidung).",
+    "words": [
+      {
+        "jp": "離婚",
+        "reading": "りこん",
+        "de": "Scheidung"
+      }
+    ]
+  },
+  {
+    "char": "雪",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Schnee"
+    ],
+    "onyomi": [
+      "セツ"
+    ],
+    "kunyomi": [
+      "ゆき"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Schnee“ im Alltagswort 雪 (ゆき, Schnee).",
+    "words": [
+      {
+        "jp": "雪",
+        "reading": "ゆき",
+        "de": "Schnee"
+      }
+    ]
+  },
+  {
+    "char": "雲",
+    "level": "N4",
+    "category": "nature",
+    "meaningDe": [
+      "Wolke"
+    ],
+    "onyomi": [
+      "ウン"
+    ],
+    "kunyomi": [
+      "くも"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Wolke“ im Alltagswort 雲 (くも, Wolke).",
+    "words": [
+      {
+        "jp": "雲",
+        "reading": "くも",
+        "de": "Wolke"
+      }
+    ]
+  },
+  {
+    "char": "震",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Erdbeben"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "じしん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Erdbeben“ im Alltagswort 地震 (じしん, Erdbeben).",
+    "words": [
+      {
+        "jp": "地震",
+        "reading": "じしん",
+        "de": "Erdbeben"
+      }
+    ]
+  },
+  {
+    "char": "青",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Blau"
+    ],
+    "onyomi": [
+      "セイ",
+      "ショウ"
+    ],
+    "kunyomi": [
+      "あお(い)"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Blau“ im Alltagswort 青い (あおい, blau).",
+    "words": [
+      {
+        "jp": "青い",
+        "reading": "あおい",
+        "de": "blau"
+      }
+    ]
+  },
+  {
+    "char": "面",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Gesicht",
+      "Seite"
+    ],
+    "onyomi": [
+      "メン"
+    ],
+    "kunyomi": [
+      "おもて"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Gesicht“ über 面接 (めんせつ, Vorstellungsgespräch) und 面白い (おもしろい).",
+    "words": [
+      {
+        "jp": "面接",
+        "reading": "めんせつ",
+        "de": "Vorstellungsgespräch"
+      },
+      {
+        "jp": "面白い",
+        "reading": "おもしろい",
+        "de": "interessant / lustig"
+      },
+      {
+        "jp": "真面目",
+        "reading": "まじめ",
+        "de": "ernsthaft / fleißig"
+      }
+    ]
+  },
+  {
+    "char": "靴",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Schuhe"
+    ],
+    "onyomi": [
+      "カ"
+    ],
+    "kunyomi": [
+      "くつ"
+    ],
+    "strokes": 13,
+    "mnemonicDe": "Merke dir „Schuhe“ im Alltagswort 靴 (くつ, Schuhe).",
+    "words": [
+      {
+        "jp": "靴",
+        "reading": "くつ",
+        "de": "Schuhe"
+      }
+    ]
+  },
+  {
+    "char": "頑",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "sein Bestes geben"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "がんばる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „sein Bestes geben“ im Alltagswort 頑張る (がんばる, sein Bestes geben).",
+    "words": [
+      {
+        "jp": "頑張る",
+        "reading": "がんばる",
+        "de": "sein Bestes geben"
+      }
+    ]
+  },
+  {
+    "char": "頭",
+    "level": "N5",
+    "category": "people",
+    "meaningDe": [
+      "Kopf"
+    ],
+    "onyomi": [
+      "トウ",
+      "ズ"
+    ],
+    "kunyomi": [
+      "あたま"
+    ],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Kopf“ über 頭痛 (ずつう, Kopfschmerzen) und 頭 (あたま).",
+    "words": [
+      {
+        "jp": "頭痛",
+        "reading": "ずつう",
+        "de": "Kopfschmerzen"
+      },
+      {
+        "jp": "頭",
+        "reading": "あたま",
+        "de": "Kopf"
+      }
+    ]
+  },
+  {
+    "char": "頼",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "bitten / bestellen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "たのむ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „bitten / bestellen“ im Alltagswort 頼む (たのむ, bitten / bestellen).",
+    "words": [
+      {
+        "jp": "頼む",
+        "reading": "たのむ",
+        "de": "bitten / bestellen"
+      }
+    ]
+  },
+  {
+    "char": "題",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Thema",
+      "Aufgabe"
+    ],
+    "onyomi": [
+      "ダイ"
+    ],
+    "kunyomi": [],
+    "strokes": 18,
+    "mnemonicDe": "Merke dir „Thema“ über 宿題 (しゅくだい, Hausaufgabe) und 問題 (もんだい).",
+    "words": [
+      {
+        "jp": "宿題",
+        "reading": "しゅくだい",
+        "de": "Hausaufgabe"
+      },
+      {
+        "jp": "問題",
+        "reading": "もんだい",
+        "de": "Problem / Aufgabe"
+      },
+      {
+        "jp": "問題点",
+        "reading": "もんだいてん",
+        "de": "Problemstelle"
+      }
+    ]
+  },
+  {
+    "char": "顔",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gesicht"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かお"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gesicht“ im Alltagswort 顔 (かお, Gesicht).",
+    "words": [
+      {
+        "jp": "顔",
+        "reading": "かお",
+        "de": "Gesicht"
+      }
+    ]
+  },
+  {
+    "char": "願",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "wünschen / hoffen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ねがう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „wünschen / hoffen“ im Alltagswort 願う (ねがう, wünschen / hoffen).",
+    "words": [
+      {
+        "jp": "願う",
+        "reading": "ねがう",
+        "de": "wünschen / hoffen"
+      }
+    ]
+  },
+  {
+    "char": "類",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Art",
+      "Dokument"
+    ],
+    "onyomi": [
+      "ルイ"
+    ],
+    "kunyomi": [],
+    "strokes": 18,
+    "mnemonicDe": "Merke dir „Art“ über 書類 (しょるい, Dokument) und 種類 (しゅるい).",
+    "words": [
+      {
+        "jp": "書類",
+        "reading": "しょるい",
+        "de": "Dokument"
+      },
+      {
+        "jp": "種類",
+        "reading": "しゅるい",
+        "de": "Art / Sorte"
+      }
+    ]
+  },
+  {
+    "char": "飛",
+    "level": "N5",
+    "category": "actions",
+    "meaningDe": [
+      "Fliegen"
+    ],
+    "onyomi": [
+      "ヒ"
+    ],
+    "kunyomi": [
+      "と(ぶ)"
+    ],
+    "strokes": 9,
+    "mnemonicDe": "Merke dir „Fliegen“ im Alltagswort 飛行機 (ひこうき, Flugzeug).",
+    "words": [
+      {
+        "jp": "飛行機",
+        "reading": "ひこうき",
+        "de": "Flugzeug"
+      }
+    ]
+  },
+  {
+    "char": "飯",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Reis",
+      "Essen"
+    ],
+    "onyomi": [
+      "ハン"
+    ],
+    "kunyomi": [
+      "めし"
+    ],
+    "strokes": 12,
+    "mnemonicDe": "Merke dir „Reis“ im Alltagswort ご飯 (ごはん, Reis / Essen).",
+    "words": [
+      {
+        "jp": "ご飯",
+        "reading": "ごはん",
+        "de": "Reis / Essen"
+      }
+    ]
+  },
+  {
+    "char": "飼",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "ein Haustier halten"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „ein Haustier halten“ im Alltagswort 飼う (かう, ein Haustier halten).",
+    "words": [
+      {
+        "jp": "飼う",
+        "reading": "かう",
+        "de": "ein Haustier halten"
+      }
+    ]
+  },
+  {
+    "char": "飾",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "schmücken / dekorieren"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かざる"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „schmücken / dekorieren“ im Alltagswort 飾る (かざる, schmücken / dekorieren).",
+    "words": [
+      {
+        "jp": "飾る",
+        "reading": "かざる",
+        "de": "schmücken / dekorieren"
+      }
+    ]
+  },
+  {
+    "char": "館",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gebäude",
+      "Halle"
+    ],
+    "onyomi": [
+      "カン"
+    ],
+    "kunyomi": [],
+    "strokes": 16,
+    "mnemonicDe": "Merke dir „Gebäude“ über 旅館 (りょかん, japanisches Gasthaus) und 図書館 (としょかん).",
+    "words": [
+      {
+        "jp": "旅館",
+        "reading": "りょかん",
+        "de": "japanisches Gasthaus"
+      },
+      {
+        "jp": "図書館",
+        "reading": "としょかん",
+        "de": "Bibliothek"
+      },
+      {
+        "jp": "映画館",
+        "reading": "えいがかん",
+        "de": "Kino"
+      }
+    ]
+  },
+  {
+    "char": "首",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Hals / Nacken"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "くび"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Hals / Nacken“ im Alltagswort 首 (くび, Hals / Nacken).",
+    "words": [
+      {
+        "jp": "首",
+        "reading": "くび",
+        "de": "Hals / Nacken"
+      }
+    ]
+  },
+  {
+    "char": "駐",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Parkplatz"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "ちゅうしゃじょう"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Parkplatz“ im Alltagswort 駐車場 (ちゅうしゃじょう, Parkplatz).",
+    "words": [
+      {
+        "jp": "駐車場",
+        "reading": "ちゅうしゃじょう",
+        "de": "Parkplatz"
+      }
+    ]
+  },
+  {
+    "char": "驚",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "überrascht sein"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "おどろく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „überrascht sein“ im Alltagswort 驚く (おどろく, überrascht sein).",
+    "words": [
+      {
+        "jp": "驚く",
+        "reading": "おどろく",
+        "de": "überrascht sein"
+      }
+    ]
+  },
+  {
+    "char": "髪",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Haar"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "かみ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Haar“ im Alltagswort 髪 (かみ, Haar).",
+    "words": [
+      {
+        "jp": "髪",
+        "reading": "かみ",
+        "de": "Haar"
+      }
+    ]
+  },
+  {
+    "char": "鮮",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "frisch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "しんせん"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „frisch“ im Alltagswort 新鮮 (しんせん, frisch).",
+    "words": [
+      {
+        "jp": "新鮮",
+        "reading": "しんせん",
+        "de": "frisch"
+      }
+    ]
+  },
+  {
+    "char": "鳥",
+    "level": "N5",
+    "category": "nature",
+    "meaningDe": [
+      "Vogel"
+    ],
+    "onyomi": [
+      "チョウ"
+    ],
+    "kunyomi": [
+      "とり"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Vogel“ im Alltagswort 鳥 (とり, Vogel).",
+    "words": [
+      {
+        "jp": "鳥",
+        "reading": "とり",
+        "de": "Vogel"
+      }
+    ]
+  },
+  {
+    "char": "鳴",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "zwitschern / miauen / bellen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "なく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „zwitschern / miauen / bellen“ im Alltagswort 鳴く (なく, zwitschern / miauen / bellen).",
+    "words": [
+      {
+        "jp": "鳴く",
+        "reading": "なく",
+        "de": "zwitschern / miauen / bellen"
+      }
+    ]
+  },
+  {
+    "char": "鶏",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Hähnchenfleisch"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "とりにく"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Hähnchenfleisch“ im Alltagswort 鶏肉 (とりにく, Hähnchenfleisch).",
+    "words": [
+      {
+        "jp": "鶏肉",
+        "reading": "とりにく",
+        "de": "Hähnchenfleisch"
+      }
+    ]
+  },
+  {
+    "char": "麦",
+    "level": "N4",
+    "category": "society",
+    "meaningDe": [
+      "Gerste / Weizen"
+    ],
+    "onyomi": [],
+    "kunyomi": [
+      "むぎ"
+    ],
+    "strokes": 8,
+    "mnemonicDe": "Merke dir „Gerste / Weizen“ im Alltagswort 麦 (むぎ, Gerste / Weizen).",
+    "words": [
+      {
+        "jp": "麦",
+        "reading": "むぎ",
+        "de": "Gerste / Weizen"
+      }
+    ]
+  },
+  {
+    "char": "黒",
+    "level": "N5",
+    "category": "basics",
+    "meaningDe": [
+      "Schwarz"
+    ],
+    "onyomi": [
+      "コク"
+    ],
+    "kunyomi": [
+      "くろ(い)"
+    ],
+    "strokes": 11,
+    "mnemonicDe": "Merke dir „Schwarz“ im Alltagswort 黒い (くろい, schwarz).",
+    "words": [
+      {
+        "jp": "黒い",
+        "reading": "くろい",
+        "de": "schwarz"
+      }
+    ]
+  },
+  {
+    "char": "鼻",
+    "level": "N4",
+    "category": "people",
+    "meaningDe": [
+      "Nase"
+    ],
+    "onyomi": [
+      "ビ"
+    ],
+    "kunyomi": [
+      "はな"
+    ],
+    "strokes": 14,
+    "mnemonicDe": "Merke dir „Nase“ im Alltagswort 鼻 (はな, Nase).",
+    "words": [
+      {
+        "jp": "鼻",
+        "reading": "はな",
+        "de": "Nase"
+      }
+    ]
+  }
 ];
-
-function hydrate(rows: RawKanji[]): KanjiEntry[] {
-  return rows.map(([char, level, category, m, on, kun, strokes, mnemonicDe, wordsRaw]) => ({
-    char,
-    level,
-    category,
-    meaningDe: m.split('|').filter(Boolean),
-    onyomi: on ? on.split('|').filter(Boolean) : [],
-    kunyomi: kun ? kun.split('|').filter(Boolean) : [],
-    strokes,
-    mnemonicDe,
-    words: wordsRaw
-      .split(';')
-      .filter(Boolean)
-      .map((w) => {
-        const [jp, reading, de] = w.split(':');
-        return { jp, reading, de };
-      }),
-  }));
-}
-
-export const KANJI_EXTRA: KanjiEntry[] = hydrate([
-  ['丁', 'N4', 'society', 'Stadtteil|Zähler', 'チョウ|テイ', '', 2, 'Grundbedeutung: Stadtteil (2 Striche).', '丁:チョウ:stadtteil'],
-  ['丈', 'N4', 'basics', 'Robust|Länge', 'ジョウ', 'たけ', 3, 'Grundbedeutung: Robust (3 Striche).', '丈:たけ:robust'],
-  ['世', 'N4', 'society', 'Welt|Generation', 'セイ|セ', 'よ', 5, 'Grundbedeutung: Welt (5 Striche).', '世:よ:welt'],
-  ['両', 'N4', 'basics', 'Beide', 'リョウ', '', 6, 'Grundbedeutung: Beide (6 Striche).', '両:リョウ:beide'],
-  ['並', 'N4', 'actions', 'Reihe|Ordnen', 'ヘイ', 'なら(べる)', 8, 'Grundbedeutung: Reihe (8 Striche).', '並:ならべる:reihe'],
-  ['乳', 'N4', 'nature', 'Milch', 'ニュウ', 'ちち', 8, 'Grundbedeutung: Milch (8 Striche).', '乳:ちち:milch'],
-  ['予', 'N4', 'time', 'Voraus|Plan', 'ヨ', '', 4, 'Grundbedeutung: Voraus (4 Striche).', '予:ヨ:voraus'],
-  ['交', 'N4', 'society', 'Kreuzen|Tauschen', 'コウ', 'まじ(わる)', 6, 'Grundbedeutung: Kreuzen (6 Striche).', '交:まじわる:kreuzen'],
-  ['伝', 'N4', 'actions', 'Übermitteln', 'デン', 'つた(える)', 6, 'Grundbedeutung: Übermitteln (6 Striche).', '伝:つたえる:übermitteln'],
-  ['体', 'N4', 'people', 'Körper', 'タイ', 'からだ', 7, 'Grundbedeutung: Körper (7 Striche).', '体:からだ:körper'],
-  ['何', 'N4', 'basics', 'Was', 'カ', 'なに|なん', 7, 'Grundbedeutung: Was (7 Striche).', '何:なに:was'],
-  ['作', 'N4', 'actions', 'Machen|Herstellen', 'サク|サ', 'つく(る)', 7, 'Grundbedeutung: Machen (7 Striche).', '作:つくる:machen'],
-  ['使', 'N4', 'actions', 'Benutzen', 'シ', 'つか(う)', 8, 'Grundbedeutung: Benutzen (8 Striche).', '使:つかう:benutzen'],
-  ['例', 'N4', 'society', 'Beispiel', 'レイ', 'たと(える)', 8, 'Grundbedeutung: Beispiel (8 Striche).', '例:たとえる:beispiel'],
-  ['供', 'N4', 'people', 'Begleiten|Kind', 'キョウ|ク', 'とも', 8, 'Grundbedeutung: Begleiten (8 Striche).', '供:とも:begleiten'],
-  ['便', 'N4', 'society', 'Bequem|Post', 'ベン|ビン', 'たよ(り)', 9, 'Grundbedeutung: Bequem (9 Striche).', '便:たより:bequem'],
-  ['個', 'N4', 'basics', 'Stück (Zähler)', 'コ', '', 10, 'Grundbedeutung: Stück (Zähler) (10 Striche).', '個:コ:stück (zähler)'],
-  ['借', 'N4', 'actions', 'Ausleihen', 'シャク', 'か(りる)', 10, 'Grundbedeutung: Ausleihen (10 Striche).', '借:かりる:ausleihen'],
-  ['健', 'N4', 'people', 'Gesund|Kräftig', 'ケン', 'すこ(やか)', 11, 'Grundbedeutung: Gesund (11 Striche).', '健:すこやか:gesund'],
-  ['傘', 'N4', 'society', 'Regenschirm', 'サン', 'かさ', 12, 'Grundbedeutung: Regenschirm (12 Striche).', '傘:かさ:regenschirm'],
-  ['備', 'N4', 'actions', 'Vorbereiten', 'ビ', 'そな(える)', 12, 'Grundbedeutung: Vorbereiten (12 Striche).', '備:そなえる:vorbereiten'],
-  ['元', 'N4', 'basics', 'Ursprung|Gesund', 'ゲン|ガン', 'もと', 4, 'Grundbedeutung: Ursprung (4 Striche).', '元:もと:ursprung'],
-  ['光', 'N4', 'nature', 'Licht|Scheinen', 'コウ', 'ひか(る)', 6, 'Grundbedeutung: Licht (6 Striche).', '光:ひかる:licht'],
-  ['全', 'N4', 'basics', 'Ganz|Alle', 'ゼン', 'すべ(て)', 6, 'Grundbedeutung: Ganz (6 Striche).', '全:すべて:ganz'],
-  ['公', 'N4', 'society', 'Öffentlich', 'コウ', 'おおやけ', 4, 'Grundbedeutung: Öffentlich (4 Striche).', '公:おおやけ:öffentlich'],
-  ['冊', 'N4', 'basics', 'Buch (Zähler)', 'サツ', '', 5, 'Grundbedeutung: Buch (Zähler) (5 Striche).', '冊:サツ:buch (zähler)'],
-  ['冷', 'N4', 'nature', 'Kalt|Kühlen', 'レイ', 'つめ(たい)', 7, 'Grundbedeutung: Kalt (7 Striche).', '冷:つめたい:kalt'],
-  ['分', 'N4', 'time', 'Teil|Minute|Verstehen', 'ブン|フン', 'わ(かる)', 4, 'Grundbedeutung: Teil (4 Striche).', '分:わかる:teil'],
-  ['別', 'N4', 'basics', 'Getrennt|Anders', 'ベツ', 'わか(れる)', 7, 'Grundbedeutung: Getrennt (7 Striche).', '別:わかれる:getrennt'],
-  ['利', 'N4', 'society', 'Nutzen|Vorteil', 'リ', 'き(く)', 7, 'Grundbedeutung: Nutzen (7 Striche).', '利:きく:nutzen'],
-  ['助', 'N4', 'actions', 'Helfen', 'ジョ', 'たす(ける)', 7, 'Grundbedeutung: Helfen (7 Striche).', '助:たすける:helfen'],
-  ['労', 'N4', 'society', 'Arbeit|Mühe', 'ロウ', '', 7, 'Grundbedeutung: Arbeit (7 Striche).', '労:ロウ:arbeit'],
-  ['務', 'N4', 'society', 'Aufgabe|Pflicht', 'ム', 'つと(める)', 11, 'Grundbedeutung: Aufgabe (11 Striche).', '務:つとめる:aufgabe'],
-  ['化', 'N4', 'basics', 'Wandeln', 'カ|ケ', 'ば(ける)', 4, 'Grundbedeutung: Wandeln (4 Striche).', '化:ばける:wandeln'],
-  ['北', 'N5', 'nature', 'Norden', 'ホク', 'きた', 5, 'Grundbedeutung: Norden (5 Striche).', '北:きた:norden'],
-  ['午', 'N5', 'time', 'Mittag', 'ゴ', '', 4, 'Grundbedeutung: Mittag (4 Striche).', '午:ゴ:mittag'],
-  ['半', 'N5', 'time', 'Halb', 'ハン', 'なか(ば)', 5, 'Grundbedeutung: Halb (5 Striche).', '半:なかば:halb'],
-  ['南', 'N5', 'nature', 'Süden', 'ナン', 'みなみ', 9, 'Grundbedeutung: Süden (9 Striche).', '南:みなみ:süden'],
-  ['単', 'N4', 'basics', 'Einfach|Einzeln', 'タン', '', 9, 'Grundbedeutung: Einfach (9 Striche).', '単:タン:einfach'],
-  ['危', 'N4', 'nature', 'Gefährlich', 'キ', 'あぶ(ない)', 6, 'Grundbedeutung: Gefährlich (6 Striche).', '危:あぶない:gefährlich'],
-  ['卵', 'N4', 'nature', 'Ei', 'ラン', 'たまご', 7, 'Grundbedeutung: Ei (7 Striche).', '卵:たまご:ei'],
-  ['去', 'N4', 'time', 'Vergehen|Weggehen', 'キョ|コ', 'さ(る)', 5, 'Grundbedeutung: Vergehen (5 Striche).', '去:さる:vergehen'],
-  ['参', 'N4', 'actions', 'Besuchen (bescheiden)', 'サン', 'まい(る)', 8, 'Grundbedeutung: Besuchen (bescheiden) (8 Striche).', '参:まいる:besuchen (bescheiden)'],
-  ['取', 'N4', 'actions', 'Nehmen', 'シュ', 'と(る)', 8, 'Grundbedeutung: Nehmen (8 Striche).', '取:とる:nehmen'],
-  ['受', 'N4', 'actions', 'Erhalten|Ablegen', 'ジュ', 'う(ける)', 8, 'Grundbedeutung: Erhalten (8 Striche).', '受:うける:erhalten'],
-  ['口', 'N5', 'people', 'Mund|Öffnung', 'コウ|ク', 'くち', 3, 'Grundbedeutung: Mund (3 Striche).', '口:くち:mund'],
-  ['召', 'N4', 'actions', 'Rufen|Essen (höflich)', 'ショウ', 'め(す)', 5, 'Grundbedeutung: Rufen (5 Striche).', '召:めす:rufen'],
-  ['台', 'N4', 'society', 'Gestell|Plattform', 'ダイ|タイ', '', 5, 'Grundbedeutung: Gestell (5 Striche).', '台:ダイ:gestell'],
-  ['叱', 'N4', 'actions', 'Schimpfen', 'シツ', 'しか(る)', 5, 'Grundbedeutung: Schimpfen (5 Striche).', '叱:しかる:schimpfen'],
-  ['史', 'N4', 'society', 'Geschichte', 'シ', '', 5, 'Grundbedeutung: Geschichte (5 Striche).', '史:シ:geschichte'],
-  ['右', 'N5', 'basics', 'Rechts', 'ウ|ユウ', 'みぎ', 5, 'Grundbedeutung: Rechts (5 Striche).', '右:みぎ:rechts'],
-  ['号', 'N4', 'basics', 'Nummer|Ausgabe', 'ゴウ', '', 5, 'Grundbedeutung: Nummer (5 Striche).', '号:ゴウ:nummer'],
-  ['司', 'N4', 'society', 'Verwalten', 'シ', '', 5, 'Grundbedeutung: Verwalten (5 Striche).', '司:シ:verwalten'],
-  ['合', 'N4', 'actions', 'Passen|Zusammen', 'ゴウ', 'あ(う)', 6, 'Grundbedeutung: Passen (6 Striche).', '合:あう:passen'],
-  ['名', 'N5', 'people', 'Name', 'メイ|ミョウ', 'な', 6, 'Grundbedeutung: Name (6 Striche).', '名:な:name'],
-  ['吸', 'N4', 'actions', 'Atmen|Saugen', 'キュウ', 'す(う)', 6, 'Grundbedeutung: Atmen (6 Striche).', '吸:すう:atmen'],
-  ['呂', 'N4', 'society', 'Bad (in お風呂)', 'ロ', '', 7, 'Grundbedeutung: Bad (in お風呂) (7 Striche).', '呂:ロ:bad (in お風呂)'],
-  ['味', 'N4', 'nature', 'Geschmack', 'ミ', 'あじ', 8, 'Grundbedeutung: Geschmack (8 Striche).', '味:あじ:geschmack'],
-  ['呼', 'N4', 'actions', 'Rufen', 'コ', 'よ(ぶ)', 8, 'Grundbedeutung: Rufen (8 Striche).', '呼:よぶ:rufen'],
-  ['員', 'N4', 'people', 'Mitglied|Angestellter', 'イン', '', 10, 'Grundbedeutung: Mitglied (10 Striche).', '員:イン:mitglied'],
-  ['問', 'N5', 'actions', 'Frage', 'モン', 'と(う)', 11, 'Grundbedeutung: Frage (11 Striche).', '問:とう:frage'],
-  ['喫', 'N4', 'actions', 'Trinken|Rauchen', 'キツ', '', 12, 'Grundbedeutung: Trinken (12 Striche).', '喫:キツ:trinken'],
-  ['図', 'N4', 'society', 'Karte|Zeichnung', 'ズ|ト', 'はか(る)', 7, 'Grundbedeutung: Karte (7 Striche).', '図:はかる:karte'],
-  ['園', 'N4', 'nature', 'Park|Garten', 'エン', 'その', 13, 'Grundbedeutung: Park (13 Striche).', '園:その:park'],
-  ['地', 'N4', 'nature', 'Erde|Boden', 'チ|ジ', '', 6, 'Grundbedeutung: Erde (6 Striche).', '地:チ:erde'],
-  ['報', 'N4', 'society', 'Bericht|Meldung', 'ホウ', 'むく(いる)', 12, 'Grundbedeutung: Bericht (12 Striche).', '報:むくいる:bericht'],
-  ['場', 'N4', 'society', 'Ort|Platz', 'ジョウ', 'ば', 12, 'Grundbedeutung: Ort (12 Striche).', '場:ば:ort'],
-  ['塩', 'N4', 'nature', 'Salz', 'エン', 'しお', 13, 'Grundbedeutung: Salz (13 Striche).', '塩:しお:salz'],
-  ['増', 'N4', 'actions', 'Zunehmen', 'ゾウ', 'ふ(える)', 14, 'Grundbedeutung: Zunehmen (14 Striche).', '増:ふえる:zunehmen'],
-  ['壊', 'N4', 'actions', 'Zerbrechen', 'カイ', 'こわ(れる)', 16, 'Grundbedeutung: Zerbrechen (16 Striche).', '壊:こわれる:zerbrechen'],
-  ['士', 'N4', 'people', 'Fachmann|Samurai', 'シ', '', 3, 'Grundbedeutung: Fachmann (3 Striche).', '士:シ:fachmann'],
-  ['売', 'N4', 'actions', 'Verkaufen', 'バイ', 'う(る)', 7, 'Grundbedeutung: Verkaufen (7 Striche).', '売:うる:verkaufen'],
-  ['変', 'N4', 'actions', 'Ändern|Seltsam', 'ヘン', 'か(わる)', 9, 'Grundbedeutung: Ändern (9 Striche).', '変:かわる:ändern'],
-  ['多', 'N5', 'basics', 'Viele', 'タ', 'おお(い)', 6, 'Grundbedeutung: Viele (6 Striche).', '多:おおい:viele'],
-  ['夜', 'N5', 'time', 'Nacht', 'ヤ', 'よる|よ', 8, 'Grundbedeutung: Nacht (8 Striche).', '夜:よる:nacht'],
-  ['夫', 'N4', 'people', 'Ehemann', 'フ', 'おっと', 4, 'Grundbedeutung: Ehemann (4 Striche).', '夫:おっと:ehemann'],
-  ['失', 'N4', 'actions', 'Verlieren|Fehler', 'シツ', 'うしな(う)', 5, 'Grundbedeutung: Verlieren (5 Striche).', '失:うしなう:verlieren'],
-  ['好', 'N4', 'people', 'Mögen|Gut', 'コウ', 'す(き)', 6, 'Grundbedeutung: Mögen (6 Striche).', '好:すき:mögen'],
-  ['始', 'N4', 'actions', 'Beginnen', 'シ', 'はじ(める)', 8, 'Grundbedeutung: Beginnen (8 Striche).', '始:はじめる:beginnen'],
-  ['嫌', 'N4', 'people', 'Nicht mögen', 'ケン', 'きら(い)', 13, 'Grundbedeutung: Nicht mögen (13 Striche).', '嫌:きらい:nicht mögen'],
-  ['嬉', 'N4', 'people', 'Froh|Glücklich', 'キ', 'うれ(しい)', 15, 'Grundbedeutung: Froh (15 Striche).', '嬉:うれしい:froh'],
-  ['季', 'N4', 'time', 'Jahreszeit', 'キ', '', 8, 'Grundbedeutung: Jahreszeit (8 Striche).', '季:キ:jahreszeit'],
-  ['定', 'N4', 'society', 'Festlegen', 'テイ|ジョウ', 'さだ(める)', 8, 'Grundbedeutung: Festlegen (8 Striche).', '定:さだめる:festlegen'],
-  ['客', 'N4', 'people', 'Gast|Kunde', 'キャク', '', 9, 'Grundbedeutung: Gast (9 Striche).', '客:キャク:gast'],
-  ['室', 'N4', 'society', 'Zimmer|Raum', 'シツ', 'むろ', 9, 'Grundbedeutung: Zimmer (9 Striche).', '室:むろ:zimmer'],
-  ['宿', 'N4', 'society', 'Unterkunft', 'シュク', 'やど', 11, 'Grundbedeutung: Unterkunft (11 Striche).', '宿:やど:unterkunft'],
-  ['富', 'N4', 'society', 'Reichtum', 'フ|フウ', 'と(む)', 12, 'Grundbedeutung: Reichtum (12 Striche).', '富:とむ:reichtum'],
-  ['察', 'N4', 'society', 'Vermuten|Polizei', 'サツ', '', 14, 'Grundbedeutung: Vermuten (14 Striche).', '察:サツ:vermuten'],
-  ['寧', 'N4', 'people', 'Höflich|Sorgfältig', 'ネイ', '', 14, 'Grundbedeutung: Höflich (14 Striche).', '寧:ネイ:höflich'],
-  ['寿', 'N4', 'nature', 'Langes Leben|Sushi', 'ジュ', 'ことぶき', 7, 'Grundbedeutung: Langes Leben (7 Striche).', '寿:ことぶき:langes leben'],
-  ['将', 'N4', 'time', 'Zukunft|General', 'ショウ', '', 10, 'Grundbedeutung: Zukunft (10 Striche).', '将:ショウ:zukunft'],
-  ['少', 'N5', 'basics', 'Wenig', 'ショウ', 'すく(ない)|すこ(し)', 4, 'Grundbedeutung: Wenig (4 Striche).', '少:すくない:wenig'],
-  ['局', 'N4', 'society', 'Amt|Büro', 'キョク', '', 7, 'Grundbedeutung: Amt (7 Striche).', '局:キョク:amt'],
-  ['屋', 'N4', 'society', 'Laden|Dach|Zimmer', 'オク', 'や', 9, 'Grundbedeutung: Laden (9 Striche).', '屋:や:laden'],
-  ['工', 'N4', 'society', 'Handwerk|Fabrik', 'コウ|ク', '', 3, 'Grundbedeutung: Handwerk (3 Striche).', '工:コウ:handwerk'],
-  ['左', 'N5', 'basics', 'Links', 'サ', 'ひだり', 5, 'Grundbedeutung: Links (5 Striche).', '左:ひだり:links'],
-  ['差', 'N4', 'basics', 'Unterschied', 'サ', 'さ(す)', 10, 'Grundbedeutung: Unterschied (10 Striche).', '差:さす:unterschied'],
-  ['市', 'N4', 'society', 'Stadt|Markt', 'シ', 'いち', 5, 'Grundbedeutung: Stadt (5 Striche).', '市:いち:stadt'],
-  ['布', 'N4', 'society', 'Stoff|Tuch', 'フ', 'ぬの', 5, 'Grundbedeutung: Stoff (5 Striche).', '布:ぬの:stoff'],
-  ['帯', 'N4', 'society', 'Gürtel|Mobil', 'タイ', 'おび', 10, 'Grundbedeutung: Gürtel (10 Striche).', '帯:おび:gürtel'],
-  ['帽', 'N4', 'society', 'Hut|Mütze', 'ボウ', '', 12, 'Grundbedeutung: Hut (12 Striche).', '帽:ボウ:hut'],
-  ['広', 'N5', 'basics', 'Breit|Geräumig', 'コウ', 'ひろ(い)', 5, 'Grundbedeutung: Breit (5 Striche).', '広:ひろい:breit'],
-  ['度', 'N4', 'time', 'Mal|Grad', 'ド', 'たび', 9, 'Grundbedeutung: Mal (9 Striche).', '度:たび:mal'],
-  ['座', 'N4', 'actions', 'Sitzen', 'ザ', 'すわ(る)', 10, 'Grundbedeutung: Sitzen (10 Striche).', '座:すわる:sitzen'],
-  ['康', 'N4', 'people', 'Gesundheit', 'コウ', '', 11, 'Grundbedeutung: Gesundheit (11 Striche).', '康:コウ:gesundheit'],
-  ['建', 'N4', 'actions', 'Bauen', 'ケン', 'た(てる)', 9, 'Grundbedeutung: Bauen (9 Striche).', '建:たてる:bauen'],
-  ['弁', 'N4', 'society', 'Bento|Rede', 'ベン', '', 5, 'Grundbedeutung: Bento (5 Striche).', '弁:ベン:bento'],
-  ['引', 'N4', 'actions', 'Ziehen', 'イン', 'ひ(く)', 4, 'Grundbedeutung: Ziehen (4 Striche).', '引:ひく:ziehen'],
-  ['弱', 'N4', 'basics', 'Schwach', 'ジャク', 'よわ(い)', 10, 'Grundbedeutung: Schwach (10 Striche).', '弱:よわい:schwach'],
-  ['弾', 'N4', 'actions', 'Spielen (Instrument)', 'ダン', 'ひ(く)', 12, 'Grundbedeutung: Spielen (Instrument) (12 Striche).', '弾:ひく:spielen (instrument)'],
-  ['当', 'N4', 'actions', 'Treffen|Bento', 'トウ', 'あ(たる)', 6, 'Grundbedeutung: Treffen (6 Striche).', '当:あたる:treffen'],
-  ['彼', 'N4', 'people', 'Er', 'ヒ', 'かれ', 8, 'Grundbedeutung: Er (8 Striche).', '彼:かれ:er'],
-  ['得', 'N4', 'actions', 'Erhalten', 'トク', 'え(る)', 11, 'Grundbedeutung: Erhalten (11 Striche).', '得:える:erhalten'],
-  ['復', 'N4', 'actions', 'Wiederholen', 'フク', '', 12, 'Grundbedeutung: Wiederholen (12 Striche).', '復:フク:wiederholen'],
-  ['心', 'N4', 'people', 'Herz|Geist', 'シン', 'こころ', 4, 'Grundbedeutung: Herz (4 Striche).', '心:こころ:herz'],
-  ['必', 'N4', 'basics', 'Sicher|Unbedingt', 'ヒツ', 'かなら(ず)', 5, 'Grundbedeutung: Sicher (5 Striche).', '必:かならず:sicher'],
-  ['怖', 'N4', 'people', 'Gruselig|Angst', 'フ', 'こわ(い)', 8, 'Grundbedeutung: Gruselig (8 Striche).', '怖:こわい:gruselig'],
-  ['急', 'N4', 'actions', 'Eilen|Plötzlich', 'キュウ', 'いそ(ぐ)', 9, 'Grundbedeutung: Eilen (9 Striche).', '急:いそぐ:eilen'],
-  ['悪', 'N4', 'basics', 'Schlecht|Böse', 'アク', 'わる(い)', 11, 'Grundbedeutung: Schlecht (11 Striche).', '悪:わるい:schlecht'],
-  ['悲', 'N4', 'people', 'Traurig', 'ヒ', 'かな(しい)', 12, 'Grundbedeutung: Traurig (12 Striche).', '悲:かなしい:traurig'],
-  ['意', 'N4', 'people', 'Sinn|Absicht', 'イ', '', 13, 'Grundbedeutung: Sinn (13 Striche).', '意:イ:sinn'],
-  ['感', 'N4', 'people', 'Gefühl', 'カン', '', 13, 'Grundbedeutung: Gefühl (13 Striche).', '感:カン:gefühl'],
-  ['所', 'N4', 'society', 'Ort|Stelle', 'ショ', 'ところ', 8, 'Grundbedeutung: Ort (8 Striche).', '所:ところ:ort'],
-  ['手', 'N5', 'people', 'Hand', 'シュ', 'て', 4, 'Grundbedeutung: Hand (4 Striche).', '手:て:hand'],
-  ['払', 'N4', 'actions', 'Bezahlen', 'フツ', 'はら(う)', 5, 'Grundbedeutung: Bezahlen (5 Striche).', '払:はらう:bezahlen'],
-  ['押', 'N4', 'actions', 'Drücken', 'オウ', 'お(す)', 8, 'Grundbedeutung: Drücken (8 Striche).', '押:おす:drücken'],
-  ['招', 'N4', 'actions', 'Einladen', 'ショウ', 'まね(く)', 8, 'Grundbedeutung: Einladen (8 Striche).', '招:まねく:einladen'],
-  ['持', 'N4', 'actions', 'Halten|Tragen', 'ジ', 'も(つ)', 9, 'Grundbedeutung: Halten (9 Striche).', '持:もつ:halten'],
-  ['掃', 'N4', 'actions', 'Fegen|Putzen', 'ソウ', 'は(く)', 11, 'Grundbedeutung: Fegen (11 Striche).', '掃:はく:fegen'],
-  ['授', 'N4', 'actions', 'Unterricht geben', 'ジュ', 'さず(ける)', 11, 'Grundbedeutung: Unterricht geben (11 Striche).', '授:さずける:unterricht geben'],
-  ['探', 'N4', 'actions', 'Suchen', 'タン', 'さが(す)', 11, 'Grundbedeutung: Suchen (11 Striche).', '探:さがす:suchen'],
-  ['提', 'N4', 'actions', 'Einreichen', 'テイ', 'さ(げる)', 12, 'Grundbedeutung: Einreichen (12 Striche).', '提:さげる:einreichen'],
-  ['携', 'N4', 'society', 'Mitführen|Handy', 'ケイ', 'たずさ(える)', 13, 'Grundbedeutung: Mitführen (13 Striche).', '携:たずさえる:mitführen'],
-  ['撮', 'N4', 'actions', 'Fotografieren', 'サツ', 'と(る)', 15, 'Grundbedeutung: Fotografieren (15 Striche).', '撮:とる:fotografieren'],
-  ['故', 'N4', 'society', 'Grund|Unfall', 'コ', 'ゆえ', 9, 'Grundbedeutung: Grund (9 Striche).', '故:ゆえ:grund'],
-  ['散', 'N4', 'actions', 'Verstreuen|Spazieren', 'サン', 'ち(る)', 12, 'Grundbedeutung: Verstreuen (12 Striche).', '散:ちる:verstreuen'],
-  ['文', 'N5', 'society', 'Satz|Text|Kultur', 'ブン|モン', 'ふみ', 4, 'Grundbedeutung: Satz (4 Striche).', '文:ふみ:satz'],
-  ['方', 'N5', 'basics', 'Richtung|Art', 'ホウ', 'かた', 4, 'Grundbedeutung: Richtung (4 Striche).', '方:かた:richtung'],
-  ['明', 'N5', 'time', 'Hell|Klar|Morgen', 'メイ|ミョウ', 'あか(るい)', 8, 'Grundbedeutung: Hell (8 Striche).', '明:あかるい:hell'],
-  ['昨', 'N4', 'time', 'Gestern|Vorherig', 'サク', '', 9, 'Grundbedeutung: Gestern (9 Striche).', '昨:サク:gestern'],
-  ['晴', 'N4', 'nature', 'Sonnig|Klar', 'セイ', 'は(れる)', 12, 'Grundbedeutung: Sonnig (12 Striche).', '晴:はれる:sonnig'],
-  ['暇', 'N4', 'time', 'Freie Zeit', 'カ', 'ひま', 13, 'Grundbedeutung: Freie Zeit (13 Striche).', '暇:ひま:freie zeit'],
-  ['曜', 'N4', 'time', 'Wochentag', 'ヨウ', '', 18, 'Grundbedeutung: Wochentag (18 Striche).', '曜:ヨウ:wochentag'],
-  ['曲', 'N4', 'actions', 'Abbiegen|Melodie', 'キョク', 'ま(がる)', 6, 'Grundbedeutung: Abbiegen (6 Striche).', '曲:まがる:abbiegen'],
-  ['最', 'N4', 'basics', 'Am meisten', 'サイ', 'もっと(も)', 12, 'Grundbedeutung: Am meisten (12 Striche).', '最:もっとも:am meisten'],
-  ['有', 'N5', 'actions', 'Haben|Existieren', 'ユウ|ウ', 'あ(る)', 6, 'Grundbedeutung: Haben (6 Striche).', '有:ある:haben'],
-  ['服', 'N5', 'society', 'Kleidung', 'フク', '', 8, 'Grundbedeutung: Kleidung (8 Striche).', '服:フク:kleidung'],
-  ['未', 'N4', 'time', 'Noch nicht', 'ミ', '', 5, 'Grundbedeutung: Noch nicht (5 Striche).', '未:ミ:noch nicht'],
-  ['末', 'N4', 'time', 'Ende', 'マツ', 'すえ', 5, 'Grundbedeutung: Ende (5 Striche).', '末:すえ:ende'],
-  ['机', 'N4', 'society', 'Schreibtisch', 'キ', 'つくえ', 6, 'Grundbedeutung: Schreibtisch (6 Striche).', '机:つくえ:schreibtisch'],
-  ['束', 'N4', 'society', 'Bündel|Versprechen', 'ソク', 'たば', 7, 'Grundbedeutung: Bündel (7 Striche).', '束:たば:bündel'],
-  ['果', 'N4', 'nature', 'Frucht|Ergebnis', 'カ', 'は(たす)', 8, 'Grundbedeutung: Frucht (8 Striche).', '果:はたす:frucht'],
-  ['森', 'N4', 'nature', 'Wald', 'シン', 'もり', 12, 'Grundbedeutung: Wald (12 Striche).', '森:もり:wald'],
-  ['椅', 'N4', 'society', 'Stuhl', 'イ', '', 12, 'Grundbedeutung: Stuhl (12 Striche).', '椅:イ:stuhl'],
-  ['業', 'N4', 'society', 'Geschäft|Unterricht', 'ギョウ', 'わざ', 13, 'Grundbedeutung: Geschäft (13 Striche).', '業:わざ:geschäft'],
-  ['橋', 'N4', 'society', 'Brücke', 'キョウ', 'はし', 16, 'Grundbedeutung: Brücke (16 Striche).', '橋:はし:brücke'],
-  ['機', 'N4', 'society', 'Maschine|Chance', 'キ', 'はた', 16, 'Grundbedeutung: Maschine (16 Striche).', '機:はた:maschine'],
-  ['欲', 'N4', 'people', 'Wunsch|Wollen', 'ヨク', 'ほ(しい)', 11, 'Grundbedeutung: Wunsch (11 Striche).', '欲:ほしい:wunsch'],
-  ['止', 'N5', 'actions', 'Anhalten|Stoppen', 'シ', 'と(まる)', 4, 'Grundbedeutung: Anhalten (4 Striche).', '止:とまる:anhalten'],
-  ['正', 'N4', 'basics', 'Richtig|Korrekt', 'セイ|ショウ', 'ただ(しい)', 5, 'Grundbedeutung: Richtig (5 Striche).', '正:ただしい:richtig'],
-  ['歴', 'N4', 'time', 'Geschichte', 'レキ', '', 14, 'Grundbedeutung: Geschichte (14 Striche).', '歴:レキ:geschichte'],
-  ['池', 'N5', 'nature', 'Teich', 'チ', 'いけ', 6, 'Grundbedeutung: Teich (6 Striche).', '池:いけ:teich'],
-  ['決', 'N4', 'actions', 'Entscheiden', 'ケツ', 'き(める)', 7, 'Grundbedeutung: Entscheiden (7 Striche).', '決:きめる:entscheiden'],
-  ['治', 'N4', 'actions', 'Heilen|Regieren', 'チ|ジ', 'なお(る)', 8, 'Grundbedeutung: Heilen (8 Striche).', '治:なおる:heilen'],
-  ['泣', 'N4', 'actions', 'Weinen', 'キュウ', 'な(く)', 8, 'Grundbedeutung: Weinen (8 Striche).', '泣:なく:weinen'],
-  ['泳', 'N4', 'actions', 'Schwimmen', 'エイ', 'およ(ぐ)', 8, 'Grundbedeutung: Schwimmen (8 Striche).', '泳:およぐ:schwimmen'],
-  ['洗', 'N4', 'actions', 'Waschen', 'セン', 'あら(う)', 9, 'Grundbedeutung: Waschen (9 Striche).', '洗:あらう:waschen'],
-  ['活', 'N4', 'society', 'Aktiv|Leben', 'カツ', '', 9, 'Grundbedeutung: Aktiv (9 Striche).', '活:カツ:aktiv'],
-  ['浴', 'N4', 'actions', 'Baden', 'ヨク', 'あ(びる)', 10, 'Grundbedeutung: Baden (10 Striche).', '浴:あびる:baden'],
-  ['涼', 'N4', 'nature', 'Kühl|Angenehm', 'リョウ', 'すず(しい)', 11, 'Grundbedeutung: Kühl (11 Striche).', '涼:すずしい:kühl'],
-  ['減', 'N4', 'actions', 'Abnehmen', 'ゲン', 'へ(る)', 12, 'Grundbedeutung: Abnehmen (12 Striche).', '減:へる:abnehmen'],
-  ['港', 'N4', 'society', 'Hafen', 'コウ', 'みなと', 12, 'Grundbedeutung: Hafen (12 Striche).', '港:みなと:hafen'],
-  ['準', 'N4', 'actions', 'Vorbereitung|Standard', 'ジュン', '', 13, 'Grundbedeutung: Vorbereitung (13 Striche).', '準:ジュン:vorbereitung'],
-  ['濯', 'N4', 'actions', 'Wäsche waschen', 'タク', '', 17, 'Grundbedeutung: Wäsche waschen (17 Striche).', '濯:タク:wäsche waschen'],
-  ['点', 'N4', 'basics', 'Punkt|Note', 'テン', '', 9, 'Grundbedeutung: Punkt (9 Striche).', '点:テン:punkt'],
-  ['無', 'N4', 'basics', 'Nichts|Ohne', 'ム|ブ', 'な(い)', 12, 'Grundbedeutung: Nichts (12 Striche).', '無:ない:nichts'],
-  ['然', 'N4', 'basics', 'Natürlich|So', 'ゼン|ネン', '', 12, 'Grundbedeutung: Natürlich (12 Striche).', '然:ゼン:natürlich'],
-  ['熱', 'N4', 'nature', 'Heiß|Fieber', 'ネツ', 'あつ(い)', 15, 'Grundbedeutung: Heiß (15 Striche).', '熱:あつい:heiß'],
-  ['牛', 'N4', 'nature', 'Kuh|Rind', 'ギュウ', 'うし', 4, 'Grundbedeutung: Kuh (4 Striche).', '牛:うし:kuh'],
-  ['物', 'N4', 'basics', 'Ding|Sache', 'ブツ|モツ', 'もの', 8, 'Grundbedeutung: Ding (8 Striche).', '物:もの:ding'],
-  ['特', 'N4', 'basics', 'Besonders', 'トク', '', 10, 'Grundbedeutung: Besonders (10 Striche).', '特:トク:besonders'],
-  ['犬', 'N4', 'nature', 'Hund', 'ケン', 'いぬ', 4, 'Grundbedeutung: Hund (4 Striche).', '犬:いぬ:hund'],
-  ['狭', 'N4', 'basics', 'Eng|Schmal', 'キョウ', 'せま(い)', 9, 'Grundbedeutung: Eng (9 Striche).', '狭:せまい:eng'],
-  ['猫', 'N4', 'nature', 'Katze', 'ビョウ', 'ねこ', 11, 'Grundbedeutung: Katze (11 Striche).', '猫:ねこ:katze'],
-  ['玄', 'N4', 'society', 'Eingang (in 玄関)', 'ゲン', '', 5, 'Grundbedeutung: Eingang (in 玄関) (5 Striche).', '玄:ゲン:eingang (in 玄関)'],
-  ['珍', 'N4', 'basics', 'Selten', 'チン', 'めずら(しい)', 9, 'Grundbedeutung: Selten (9 Striche).', '珍:めずらしい:selten'],
-  ['球', 'N4', 'society', 'Ball|Kugel', 'キュウ', 'たま', 11, 'Grundbedeutung: Ball (11 Striche).', '球:たま:ball'],
-  ['甘', 'N4', 'nature', 'Süß', 'カン', 'あま(い)', 5, 'Grundbedeutung: Süß (5 Striche).', '甘:あまい:süß'],
-  ['田', 'N4', 'nature', 'Reisfeld', 'デン', 'た', 5, 'Grundbedeutung: Reisfeld (5 Striche).', '田:た:reisfeld'],
-  ['由', 'N4', 'basics', 'Grund|Freiheit', 'ユ|ユウ', 'よし', 5, 'Grundbedeutung: Grund (5 Striche).', '由:よし:grund'],
-  ['申', 'N4', 'actions', 'Sagen (bescheiden)', 'シン', 'もう(す)', 5, 'Grundbedeutung: Sagen (bescheiden) (5 Striche).', '申:もうす:sagen (bescheiden)'],
-  ['界', 'N4', 'society', 'Welt|Grenze', 'カイ', '', 9, 'Grundbedeutung: Welt (9 Striche).', '界:カイ:welt'],
-  ['番', 'N4', 'basics', 'Nummer|Reihe', 'バン', '', 12, 'Grundbedeutung: Nummer (12 Striche).', '番:バン:nummer'],
-  ['疲', 'N4', 'people', 'Müde', 'ヒ', 'つか(れる)', 10, 'Grundbedeutung: Müde (10 Striche).', '疲:つかれる:müde'],
-  ['登', 'N4', 'actions', 'Steigen|Klettern', 'トウ|ト', 'のぼ(る)', 12, 'Grundbedeutung: Steigen (12 Striche).', '登:のぼる:steigen'],
-  ['白', 'N5', 'basics', 'Weiß', 'ハク|ビャク', 'しろ(い)', 5, 'Grundbedeutung: Weiß (5 Striche).', '白:しろい:weiß'],
-  ['皿', 'N4', 'society', 'Teller', 'ベイ', 'さら', 5, 'Grundbedeutung: Teller (5 Striche).', '皿:さら:teller'],
-  ['盗', 'N4', 'actions', 'Stehlen', 'トウ', 'ぬす(む)', 11, 'Grundbedeutung: Stehlen (11 Striche).', '盗:ぬすむ:stehlen'],
-  ['目', 'N5', 'people', 'Auge', 'モク', 'め', 5, 'Grundbedeutung: Auge (5 Striche).', '目:め:auge'],
-  ['直', 'N4', 'actions', 'Reparieren|Direkt', 'チョク|ジキ', 'なお(す)', 8, 'Grundbedeutung: Reparieren (8 Striche).', '直:なおす:reparieren'],
-  ['眼', 'N4', 'people', 'Auge|Brille', 'ガン', 'め', 11, 'Grundbedeutung: Auge (11 Striche).', '眼:め:auge'],
-  ['短', 'N4', 'basics', 'Kurz', 'タン', 'みじか(い)', 12, 'Grundbedeutung: Kurz (12 Striche).', '短:みじかい:kurz'],
-  ['砂', 'N4', 'nature', 'Sand|Zucker', 'サ|シャ', 'すな', 9, 'Grundbedeutung: Sand (9 Striche).', '砂:すな:sand'],
-  ['確', 'N4', 'actions', 'Sicher|Bestätigen', 'カク', 'たし(か)', 15, 'Grundbedeutung: Sicher (15 Striche).', '確:たしか:sicher'],
-  ['礼', 'N4', 'society', 'Dank|Höflichkeit', 'レイ', '', 5, 'Grundbedeutung: Dank (5 Striche).', '礼:レイ:dank'],
-  ['窓', 'N4', 'society', 'Fenster', 'ソウ', 'まど', 11, 'Grundbedeutung: Fenster (11 Striche).', '窓:まど:fenster'],
-  ['競', 'N4', 'actions', 'Wettkampf', 'キョウ', 'きそ(う)', 20, 'Grundbedeutung: Wettkampf (20 Striche).', '競:きそう:wettkampf'],
-  ['笑', 'N4', 'actions', 'Lachen', 'ショウ', 'わら(う)', 10, 'Grundbedeutung: Lachen (10 Striche).', '笑:わらう:lachen'],
-  ['符', 'N4', 'society', 'Ticket|Zeichen', 'フ', '', 11, 'Grundbedeutung: Ticket (11 Striche).', '符:フ:ticket'],
-  ['筆', 'N4', 'society', 'Pinsel|Stift', 'ヒツ', 'ふで', 12, 'Grundbedeutung: Pinsel (12 Striche).', '筆:ふで:pinsel'],
-  ['答', 'N4', 'actions', 'Antwort', 'トウ', 'こた(える)', 12, 'Grundbedeutung: Antwort (12 Striche).', '答:こたえる:antwort'],
-  ['箱', 'N4', 'society', 'Kiste|Schachtel', 'ソウ', 'はこ', 15, 'Grundbedeutung: Kiste (15 Striche).', '箱:はこ:kiste'],
-  ['節', 'N4', 'time', 'Jahreszeit|Abschnitt', 'セツ', 'ふし', 13, 'Grundbedeutung: Jahreszeit (13 Striche).', '節:ふし:jahreszeit'],
-  ['簡', 'N4', 'basics', 'Einfach', 'カン', '', 18, 'Grundbedeutung: Einfach (18 Striche).', '簡:カン:einfach'],
-  ['糖', 'N4', 'nature', 'Zucker', 'トウ', '', 16, 'Grundbedeutung: Zucker (16 Striche).', '糖:トウ:zucker'],
-  ['約', 'N4', 'society', 'Versprechen|Ungefähr', 'ヤク', '', 9, 'Grundbedeutung: Versprechen (9 Striche).', '約:ヤク:versprechen'],
-  ['納', 'N4', 'society', 'Abgeben|Natto', 'ノウ', 'おさ(める)', 10, 'Grundbedeutung: Abgeben (10 Striche).', '納:おさめる:abgeben'],
-  ['紙', 'N4', 'society', 'Papier', 'シ', 'かみ', 10, 'Grundbedeutung: Papier (10 Striche).', '紙:かみ:papier'],
-  ['終', 'N4', 'actions', 'Ende|Beenden', 'シュウ', 'お(わる)', 11, 'Grundbedeutung: Ende (11 Striche).', '終:おわる:ende'],
-  ['経', 'N4', 'time', 'Erfahrung|Vergehen', 'ケイ', 'へ(る)', 11, 'Grundbedeutung: Erfahrung (11 Striche).', '経:へる:erfahrung'],
-  ['絡', 'N4', 'actions', 'Kontakt|Verbinden', 'ラク', 'から(む)', 12, 'Grundbedeutung: Kontakt (12 Striche).', '絡:からむ:kontakt'],
-  ['絵', 'N4', 'society', 'Bild|Zeichnung', 'カイ|エ', '', 12, 'Grundbedeutung: Bild (12 Striche).', '絵:カイ:bild'],
-  ['続', 'N4', 'actions', 'Fortsetzen', 'ゾク', 'つづ(ける)', 13, 'Grundbedeutung: Fortsetzen (13 Striche).', '続:つづける:fortsetzen'],
-  ['緒', 'N4', 'basics', 'Zusammen (in 一緒)', 'ショ', 'お', 14, 'Grundbedeutung: Zusammen (in 一緒) (14 Striche).', '緒:お:zusammen (in 一緒)'],
-  ['置', 'N4', 'actions', 'Hinlegen|Stellen', 'チ', 'お(く)', 13, 'Grundbedeutung: Hinlegen (13 Striche).', '置:おく:hinlegen'],
-  ['美', 'N4', 'basics', 'Schön', 'ビ', 'うつく(しい)', 9, 'Grundbedeutung: Schön (9 Striche).', '美:うつくしい:schön'],
-  ['耳', 'N5', 'people', 'Ohr', 'ジ', 'みみ', 6, 'Grundbedeutung: Ohr (6 Striche).', '耳:みみ:ohr'],
-  ['育', 'N4', 'actions', 'Erziehen|Wachsen', 'イク', 'そだ(てる)', 8, 'Grundbedeutung: Erziehen (8 Striche).', '育:そだてる:erziehen'],
-  ['脱', 'N4', 'actions', 'Ausziehen', 'ダツ', 'ぬ(ぐ)', 11, 'Grundbedeutung: Ausziehen (11 Striche).', '脱:ぬぐ:ausziehen'],
-  ['自', 'N5', 'people', 'Selbst', 'ジ|シ', 'みずか(ら)', 6, 'Grundbedeutung: Selbst (6 Striche).', '自:みずから:selbst'],
-  ['船', 'N4', 'society', 'Schiff|Boot', 'セン', 'ふね', 11, 'Grundbedeutung: Schiff (11 Striche).', '船:ふね:schiff'],
-  ['良', 'N4', 'basics', 'Gut', 'リョウ', 'よ(い)', 7, 'Grundbedeutung: Gut (7 Striche).', '良:よい:gut'],
-  ['若', 'N4', 'people', 'Jung', 'ジャク', 'わか(い)', 8, 'Grundbedeutung: Jung (8 Striche).', '若:わかい:jung'],
-  ['英', 'N4', 'society', 'Englisch|Herausragend', 'エイ', '', 8, 'Grundbedeutung: Englisch (8 Striche).', '英:エイ:englisch'],
-  ['荷', 'N4', 'society', 'Gepäck|Ladung', 'カ', 'に', 10, 'Grundbedeutung: Gepäck (10 Striche).', '荷:に:gepäck'],
-  ['菓', 'N4', 'nature', 'Süßigkeit', 'カ', '', 11, 'Grundbedeutung: Süßigkeit (11 Striche).', '菓:カ:süßigkeit'],
-  ['落', 'N4', 'actions', 'Fallen lassen', 'ラク', 'お(とす)', 12, 'Grundbedeutung: Fallen lassen (12 Striche).', '落:おとす:fallen lassen'],
-  ['葉', 'N4', 'nature', 'Blatt|Wort', 'ヨウ', 'は', 12, 'Grundbedeutung: Blatt (12 Striche).', '葉:は:blatt'],
-  ['術', 'N4', 'society', 'Kunst|Technik', 'ジュツ', '', 11, 'Grundbedeutung: Kunst (11 Striche).', '術:ジュツ:kunst'],
-  ['褒', 'N4', 'actions', 'Loben', 'ホウ', 'ほ(める)', 15, 'Grundbedeutung: Loben (15 Striche).', '褒:ほめる:loben'],
-  ['西', 'N5', 'nature', 'Westen', 'セイ|サイ', 'にし', 6, 'Grundbedeutung: Westen (6 Striche).', '西:にし:westen'],
-  ['要', 'N4', 'basics', 'Notwendig', 'ヨウ', 'い(る)', 9, 'Grundbedeutung: Notwendig (9 Striche).', '要:いる:notwendig'],
-  ['観', 'N4', 'actions', 'Betrachten|Sightseeing', 'カン', '', 18, 'Grundbedeutung: Betrachten (18 Striche).', '観:カン:betrachten'],
-  ['触', 'N4', 'actions', 'Berühren', 'ショク', 'さわ(る)', 13, 'Grundbedeutung: Berühren (13 Striche).', '触:さわる:berühren'],
-  ['言', 'N5', 'actions', 'Sagen|Wort', 'ゲン|ゴン', 'い(う)', 7, 'Grundbedeutung: Sagen (7 Striche).', '言:いう:sagen'],
-  ['計', 'N4', 'society', 'Uhr|Messen|Plan', 'ケイ', 'はか(る)', 9, 'Grundbedeutung: Uhr (9 Striche).', '計:はかる:uhr'],
-  ['訓', 'N4', 'society', 'Lesung|Lehre', 'クン', '', 10, 'Grundbedeutung: Lesung (10 Striche).', '訓:クン:lesung'],
-  ['誌', 'N4', 'society', 'Zeitschrift', 'シ', '', 14, 'Grundbedeutung: Zeitschrift (14 Striche).', '誌:シ:zeitschrift'],
-  ['認', 'N4', 'actions', 'Erkennen|Bestätigen', 'ニン', 'みと(める)', 14, 'Grundbedeutung: Erkennen (14 Striche).', '認:みとめる:erkennen'],
-  ['誕', 'N4', 'people', 'Geburt', 'タン', '', 15, 'Grundbedeutung: Geburt (15 Striche).', '誕:タン:geburt'],
-  ['誘', 'N4', 'actions', 'Einladen', 'ユウ', 'さそ(う)', 14, 'Grundbedeutung: Einladen (14 Striche).', '誘:さそう:einladen'],
-  ['説', 'N4', 'actions', 'Erklären|Theorie', 'セツ', 'と(く)', 14, 'Grundbedeutung: Erklären (14 Striche).', '説:とく:erklären'],
-  ['誰', 'N4', 'people', 'Wer', 'スイ', 'だれ', 15, 'Grundbedeutung: Wer (15 Striche).', '誰:だれ:wer'],
-  ['警', 'N4', 'society', 'Warnung|Polizei', 'ケイ', '', 19, 'Grundbedeutung: Warnung (19 Striche).', '警:ケイ:warnung'],
-  ['議', 'N4', 'society', 'Beratung|Konferenz', 'ギ', '', 20, 'Grundbedeutung: Beratung (20 Striche).', '議:ギ:beratung'],
-  ['豆', 'N4', 'nature', 'Bohne', 'トウ|ズ', 'まめ', 7, 'Grundbedeutung: Bohne (7 Striche).', '豆:まめ:bohne'],
-  ['財', 'N4', 'society', 'Geld|Vermögen', 'ザイ', '', 10, 'Grundbedeutung: Geld (10 Striche).', '財:ザイ:geld'],
-  ['貯', 'N4', 'actions', 'Sparen', 'チョ', '', 12, 'Grundbedeutung: Sparen (12 Striche).', '貯:チョ:sparen'],
-  ['貸', 'N4', 'actions', 'Verleihen', 'タイ', 'か(す)', 12, 'Grundbedeutung: Verleihen (12 Striche).', '貸:かす:verleihen'],
-  ['質', 'N4', 'society', 'Qualität|Frage', 'シツ', '', 15, 'Grundbedeutung: Qualität (15 Striche).', '質:シツ:qualität'],
-  ['赤', 'N5', 'basics', 'Rot', 'セキ', 'あか(い)', 7, 'Grundbedeutung: Rot (7 Striche).', '赤:あかい:rot'],
-  ['趣', 'N4', 'society', 'Hobby|Geschmack', 'シュ', '', 15, 'Grundbedeutung: Hobby (15 Striche).', '趣:シュ:hobby'],
-  ['足', 'N5', 'people', 'Fuß|Bein', 'ソク', 'あし', 7, 'Grundbedeutung: Fuß (7 Striche).', '足:あし:fuß'],
-  ['転', 'N4', 'actions', 'Rollen|Drehen', 'テン', 'ころ(ぶ)', 11, 'Grundbedeutung: Rollen (11 Striche).', '転:ころぶ:rollen'],
-  ['軽', 'N4', 'basics', 'Leicht', 'ケイ', 'かる(い)', 12, 'Grundbedeutung: Leicht (12 Striche).', '軽:かるい:leicht'],
-  ['輩', 'N4', 'people', 'Kamerad|Senior', 'ハイ', '', 15, 'Grundbedeutung: Kamerad (15 Striche).', '輩:ハイ:kamerad'],
-  ['辛', 'N4', 'nature', 'Scharf|Schwer', 'シン', 'から(い)', 7, 'Grundbedeutung: Scharf (7 Striche).', '辛:からい:scharf'],
-  ['辞', 'N4', 'society', 'Wörterbuch|Aufhören', 'ジ', 'や(める)', 13, 'Grundbedeutung: Wörterbuch (13 Striche).', '辞:やめる:wörterbuch'],
-  ['近', 'N4', 'basics', 'Nah', 'キン', 'ちか(い)', 7, 'Grundbedeutung: Nah (7 Striche).', '近:ちかい:nah'],
-  ['返', 'N4', 'actions', 'Zurückgeben', 'ヘン', 'かえ(す)', 7, 'Grundbedeutung: Zurückgeben (7 Striche).', '返:かえす:zurückgeben'],
-  ['送', 'N4', 'actions', 'Senden|Schicken', 'ソウ', 'おく(る)', 9, 'Grundbedeutung: Senden (9 Striche).', '送:おくる:senden'],
-  ['通', 'N4', 'actions', 'Durchgehen|Verkehr', 'ツウ', 'とお(る)', 10, 'Grundbedeutung: Durchgehen (10 Striche).', '通:とおる:durchgehen'],
-  ['速', 'N4', 'basics', 'Schnell', 'ソク', 'はや(い)', 10, 'Grundbedeutung: Schnell (10 Striche).', '速:はやい:schnell'],
-  ['連', 'N4', 'actions', 'Mitnehmen|Verbinden', 'レン', 'つ(れる)', 10, 'Grundbedeutung: Mitnehmen (10 Striche).', '連:つれる:mitnehmen'],
-  ['進', 'N4', 'actions', 'Voranschreiten', 'シン', 'すす(む)', 11, 'Grundbedeutung: Voranschreiten (11 Striche).', '進:すすむ:voranschreiten'],
-  ['遅', 'N4', 'time', 'Spät|Langsam', 'チ', 'おそ(い)|おく(れる)', 12, 'Grundbedeutung: Spät (12 Striche).', '遅:おそい:spät'],
-  ['遊', 'N4', 'actions', 'Spielen', 'ユウ', 'あそ(ぶ)', 12, 'Grundbedeutung: Spielen (12 Striche).', '遊:あそぶ:spielen'],
-  ['過', 'N4', 'time', 'Vergehen|Zu sehr', 'カ', 'す(ぎる)', 12, 'Grundbedeutung: Vergehen (12 Striche).', '過:すぎる:vergehen'],
-  ['道', 'N4', 'society', 'Weg|Straße', 'ドウ', 'みち', 12, 'Grundbedeutung: Weg (12 Striche).', '道:みち:weg'],
-  ['達', 'N4', 'people', 'Freund|Erreichen', 'タツ', '', 12, 'Grundbedeutung: Freund (12 Striche).', '達:タツ:freund'],
-  ['遠', 'N4', 'basics', 'Weit entfernt', 'エン', 'とお(い)', 13, 'Grundbedeutung: Weit entfernt (13 Striche).', '遠:とおい:weit entfernt'],
-  ['選', 'N4', 'actions', 'Auswählen', 'セン', 'えら(ぶ)', 15, 'Grundbedeutung: Auswählen (15 Striche).', '選:えらぶ:auswählen'],
-  ['邪', 'N4', 'nature', 'Erkältung (in 風邪)', 'ジャ', '', 8, 'Grundbedeutung: Erkältung (in 風邪) (8 Striche).', '邪:ジャ:erkältung (in 風邪)'],
-  ['部', 'N4', 'society', 'Abteilung|Zimmer', 'ブ', '', 11, 'Grundbedeutung: Abteilung (11 Striche).', '部:ブ:abteilung'],
-  ['郵', 'N4', 'society', 'Post', 'ユウ', '', 11, 'Grundbedeutung: Post (11 Striche).', '郵:ユウ:post'],
-  ['配', 'N4', 'actions', 'Verteilen|Sorge', 'ハイ', 'くば(る)', 10, 'Grundbedeutung: Verteilen (10 Striche).', '配:くばる:verteilen'],
-  ['酒', 'N4', 'nature', 'Alkohol|Sake', 'シュ', 'さけ', 10, 'Grundbedeutung: Alkohol (10 Striche).', '酒:さけ:alkohol'],
-  ['重', 'N4', 'basics', 'Schwer', 'ジュウ|チョウ', 'おも(い)', 9, 'Grundbedeutung: Schwer (9 Striche).', '重:おもい:schwer'],
-  ['鉄', 'N4', 'society', 'Eisen|U-Bahn', 'テツ', '', 13, 'Grundbedeutung: Eisen (13 Striche).', '鉄:テツ:eisen'],
-  ['鉛', 'N4', 'society', 'Blei|Bleistift', 'エン', 'なまり', 13, 'Grundbedeutung: Blei (13 Striche).', '鉛:なまり:blei'],
-  ['銀', 'N4', 'society', 'Silber|Bank', 'ギン', '', 14, 'Grundbedeutung: Silber (14 Striche).', '銀:ギン:silber'],
-  ['鍵', 'N4', 'society', 'Schlüssel', 'ケン', 'かぎ', 17, 'Grundbedeutung: Schlüssel (17 Striche).', '鍵:かぎ:schlüssel'],
-  ['鏡', 'N4', 'society', 'Spiegel|Brille', 'キョウ', 'かがみ', 19, 'Grundbedeutung: Spiegel (19 Striche).', '鏡:かがみ:spiegel'],
-  ['長', 'N5', 'basics', 'Lang|Chef', 'チョウ', 'なが(い)', 8, 'Grundbedeutung: Lang (8 Striche).', '長:ながい:lang'],
-  ['閉', 'N5', 'actions', 'Schließen', 'ヘイ', 'し(める)', 11, 'Grundbedeutung: Schließen (11 Striche).', '閉:しめる:schließen'],
-  ['開', 'N5', 'actions', 'Öffnen', 'カイ', 'あ(ける)|ひらく', 12, 'Grundbedeutung: Öffnen (12 Striche).', '開:あける:öffnen'],
-  ['関', 'N4', 'society', 'Eingang|Verbindung', 'カン', 'せき', 14, 'Grundbedeutung: Eingang (14 Striche).', '関:せき:eingang'],
-  ['阪', 'N4', 'society', 'Osaka (in 大阪)', 'ハン', 'さか', 7, 'Grundbedeutung: Osaka (in 大阪) (7 Striche).', '阪:さか:osaka (in 大阪)'],
-  ['除', 'N4', 'actions', 'Putzen|Entfernen', 'ジョ', 'のぞ(く)', 10, 'Grundbedeutung: Putzen (10 Striche).', '除:のぞく:putzen'],
-  ['険', 'N4', 'nature', 'Gefährlich|Steil', 'ケン', '', 11, 'Grundbedeutung: Gefährlich (11 Striche).', '険:ケン:gefährlich'],
-  ['隣', 'N4', 'society', 'Nachbar|Daneben', 'リン', 'となり', 16, 'Grundbedeutung: Nachbar (16 Striche).', '隣:となり:nachbar'],
-  ['集', 'N4', 'actions', 'Sammeln', 'シュウ', 'あつ(める)', 12, 'Grundbedeutung: Sammeln (12 Striche).', '集:あつめる:sammeln'],
-  ['雑', 'N4', 'society', 'Zeitschrift|Gemischt', 'ザツ', '', 14, 'Grundbedeutung: Zeitschrift (14 Striche).', '雑:ザツ:zeitschrift'],
-  ['雪', 'N4', 'nature', 'Schnee', 'セツ', 'ゆき', 11, 'Grundbedeutung: Schnee (11 Striche).', '雪:ゆき:schnee'],
-  ['雲', 'N4', 'nature', 'Wolke', 'ウン', 'くも', 12, 'Grundbedeutung: Wolke (12 Striche).', '雲:くも:wolke'],
-  ['青', 'N5', 'basics', 'Blau', 'セイ|ショウ', 'あお(い)', 8, 'Grundbedeutung: Blau (8 Striche).', '青:あおい:blau'],
-  ['面', 'N5', 'people', 'Gesicht|Seite', 'メン', 'おもて', 9, 'Grundbedeutung: Gesicht (9 Striche).', '面:おもて:gesicht'],
-  ['靴', 'N4', 'society', 'Schuhe', 'カ', 'くつ', 13, 'Grundbedeutung: Schuhe (13 Striche).', '靴:くつ:schuhe'],
-  ['頭', 'N5', 'people', 'Kopf', 'トウ|ズ', 'あたま', 16, 'Grundbedeutung: Kopf (16 Striche).', '頭:あたま:kopf'],
-  ['題', 'N4', 'society', 'Thema|Aufgabe', 'ダイ', '', 18, 'Grundbedeutung: Thema (18 Striche).', '題:ダイ:thema'],
-  ['類', 'N4', 'society', 'Art|Dokument', 'ルイ', '', 18, 'Grundbedeutung: Art (18 Striche).', '類:ルイ:art'],
-  ['飛', 'N5', 'actions', 'Fliegen', 'ヒ', 'と(ぶ)', 9, 'Grundbedeutung: Fliegen (9 Striche).', '飛:とぶ:fliegen'],
-  ['飯', 'N5', 'nature', 'Reis|Essen', 'ハン', 'めし', 12, 'Grundbedeutung: Reis (12 Striche).', '飯:めし:reis'],
-  ['館', 'N4', 'society', 'Gebäude|Halle', 'カン', '', 16, 'Grundbedeutung: Gebäude (16 Striche).', '館:カン:gebäude'],
-  ['鳥', 'N5', 'nature', 'Vogel', 'チョウ', 'とり', 11, 'Grundbedeutung: Vogel (11 Striche).', '鳥:とり:vogel'],
-  ['黒', 'N5', 'basics', 'Schwarz', 'コク', 'くろ(い)', 11, 'Grundbedeutung: Schwarz (11 Striche).', '黒:くろい:schwarz'],
-  ['鼻', 'N4', 'people', 'Nase', 'ビ', 'はな', 14, 'Grundbedeutung: Nase (14 Striche).', '鼻:はな:nase'],
-]);
