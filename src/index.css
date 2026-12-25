@@ -302,3 +302,80 @@ dialog.app-dialog::backdrop { background: rgba(15, 13, 11, 0.55); backdrop-filte
   font-family: var(--font-serif-jp); font-size: 2rem; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; transform: rotate(-6deg);
 }
+
+/* Unified blocking update modal (APK & OTA) */
+dialog.app-dialog.update-dialog {
+  width: min(92vw, 390px);
+  border-radius: 22px;
+}
+dialog.app-dialog.update-dialog::backdrop {
+  background: rgba(15, 13, 11, 0.68);
+  backdrop-filter: blur(5px);
+}
+.update-dialog-body {
+  padding: 28px 24px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.update-dialog-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.update-dialog-title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0;
+}
+.update-dialog-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.update-dialog-desc {
+  margin: 4px 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.update-dialog-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.update-dialog-btn {
+  width: 100%;
+}
+.update-dialog-btn-ghost {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+}
+@keyframes update-spin {
+  to { transform: rotate(360deg); }
+}
+.update-dialog .spin {
+  animation: update-spin 0.9s linear infinite;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}

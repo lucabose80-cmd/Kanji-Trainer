@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import {
   createUserWithEmailAndPassword,
@@ -17,7 +17,7 @@ import { SettingsDialog } from './components/SettingsDialog';
 import { UpdateBanner } from './components/UpdateBanner';
 import { auth, googleProvider } from './firebase';
 import { AppSettings, KanjiEntry, KanjiSessionCard, UserState } from './types/kanji';
-import { ApkUpdateInfo, checkForApkUpdate, dismissApkUpdate } from './utils/apkUpdateCheck';
+import { ApkUpdateInfo, checkForApkUpdate } from './utils/apkUpdateCheck';
 import {
   buildKanjiSession,
   getLearnedKanjiArray,
@@ -57,6 +57,8 @@ export function App() {
   const [otaUpdate, setOtaUpdate] = useState<OtaCheckResult | null>(null);
   const [apkUpdate, setApkUpdate] = useState<ApkUpdateInfo | null>(null);
   const [user, setUser] = useState<User | null>(null);
+  const dismissedApkSessionRef = useRef<string | null>(null);
+  const lastResumeCheckRef = useRef<number>(0);
 
   const learnedArray = useMemo(() => getLearnedKanjiArray(state.progress), [state.progress]);
 
@@ -109,22 +111,38 @@ export function App() {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  // OTA & App-Hub APK checks on Android
+  // OTA & App-Hub APK checks on Android startup & resume
   useEffect(() => {
     if (!isNativeAndroid()) return;
-    void initOfflineFirstOtaUpdater((res) => setOtaUpdate(res));
-    void checkForApkUpdate().then((info) => {
-      if (info) setApkUpdate(info);
+    let active = true;
+    void initOfflineFirstOtaUpdater((res) => {
+      if (active) setOtaUpdate(res);
+    });
+    void checkForApkUpdate({ force: true }).then((info) => {
+      if (active && info && dismissedApkSessionRef.current !== info.versionKey) {
+        setApkUpdate(info);
+      }
     });
     const listenerPromise = CapApp.addListener('appStateChange', ({ isActive }) => {
-      if (isActive) {
-        void notifyNativeAppResumed();
-        void checkForApkUpdate().then((info) => {
-          if (info) setApkUpdate(info);
+      if (!isActive) return;
+      void notifyNativeAppResumed();
+      const now = Date.now();
+      if (now - lastResumeCheckRef.current > 60_000) {
+        lastResumeCheckRef.current = now;
+        void checkOtaUpdate().then((res) => {
+          if (active && res.status === 'ready' && res.applyNow) {
+            setOtaUpdate(res);
+          }
+        });
+        void checkForApkUpdate({ force: true }).then((info) => {
+          if (active && info && dismissedApkSessionRef.current !== info.versionKey) {
+            setApkUpdate(info);
+          }
         });
       }
     });
     return () => {
+      active = false;
       void listenerPromise.then((l) => l.remove());
     };
   }, []);
@@ -147,6 +165,7 @@ export function App() {
 
   const handleCheckUpdates = async (): Promise<string> => {
     if (!isNativeAndroid()) return 'Im Browser aktualisiert sich die App automatisch über Vercel.';
+    dismissedApkSessionRef.current = null;
     const apk = await checkForApkUpdate({ force: true });
     if (apk) {
       setApkUpdate(apk);
@@ -186,9 +205,10 @@ export function App() {
           otaUpdate={otaUpdate}
           apkUpdate={apkUpdate}
           onDismissApk={() => {
-            if (apkUpdate) dismissApkUpdate(apkUpdate.versionKey);
+            if (apkUpdate) dismissedApkSessionRef.current = apkUpdate.versionKey;
             setApkUpdate(null);
           }}
+          onDismissOta={() => setOtaUpdate(null)}
         />
 
         {activeSession ? (
