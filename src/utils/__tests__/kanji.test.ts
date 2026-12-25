@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { buildKanjiSession, getLearnedKanjiArray, isKanjiLearned } from '../kanjiSession';
+import { evaluateMultiReading, evaluateWordReading } from '../readingEvaluator';
 import { convertRomajiToHiragana } from '../romajiToKana';
 
 describe('Kanji curriculum integrity', () => {
@@ -58,5 +59,34 @@ describe('kanjiSession & romaji', () => {
     expect(
       buildKanjiSession({ mode: 'category', categoryId: 'time', levelFilter: 'all', count: 5 }, {}).map((c) => c.char),
     ).toEqual(['日', '月', '年', '時', '間']);
+  });
+});
+
+describe('readingEvaluator', () => {
+  it('requires both Kun and On readings when present and tolerates okurigana stems', () => {
+    const ichi = KANJI_LIST.find((k) => k.char === '一')!;
+    expect(evaluateMultiReading(ichi, 'ひと', 'ichi').ok).toBe(true);
+    expect(evaluateMultiReading(ichi, 'hitotsu', 'イチ').ok).toBe(true);
+    const missingOn = evaluateMultiReading(ichi, 'ひとつ', 'wrong');
+    expect(missingOn.ok).toBe(false);
+    expect(missingOn.kunOk).toBe(true);
+    expect(missingOn.onOk).toBe(false);
+    expect(missingOn.msg).toContain('On-Lesung');
+
+    const missingKun = evaluateMultiReading(ichi, 'wrong', 'いち');
+    expect(missingKun.ok).toBe(false);
+    expect(missingKun.onOk).toBe(true);
+    expect(missingKun.kunOk).toBe(false);
+    expect(missingKun.msg).toContain('Kun-Lesung');
+
+    const onOnly = KANJI_LIST.find((k) => k.onyomi.length > 0 && k.kunyomi.length === 0)!;
+    expect(evaluateMultiReading(onOnly, '', onOnly.onyomi[0]).ok).toBe(true);
+  });
+
+  it('evaluates contextual word readings accurately', () => {
+    const ichi = KANJI_LIST.find((k) => k.char === '一')!;
+    const dayWord = ichi.words.find((w) => w.jp === '一日') ?? ichi.words[0];
+    expect(evaluateWordReading(dayWord, dayWord.reading).ok).toBe(true);
+    expect(evaluateWordReading(dayWord, 'ぜんぜんちがう').ok).toBe(false);
   });
 });

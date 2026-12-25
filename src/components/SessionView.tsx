@@ -3,13 +3,15 @@ import { useEffect, useState } from 'react';
 import { getKanjiByChar } from '../data';
 import { KanjiProgress, KanjiSessionCard } from '../types/kanji';
 import { isKanjiLearned } from '../utils/kanjiSession';
-import { finalizeRomaji, katakanaToHiragana } from '../utils/romajiToKana';
+import { evaluateMultiReading, evaluateWordReading } from '../utils/readingEvaluator';
+import { convertRomajiToHiragana } from '../utils/romajiToKana';
 import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
 
 const TYPE_LABELS = {
   meaning: 'Bedeutung',
-  reading: 'Lesung schreiben',
+  reading: 'On- & Kun-Lesung',
+  word_reading: 'Wort lesen',
   context: 'Kanji erkennen',
   draw: 'Zeichen üben',
 } as const;
@@ -24,10 +26,6 @@ interface SessionViewProps {
   onRestart: () => void;
 }
 
-function normalizeReading(r: string): string {
-  return katakanaToHiragana(finalizeRomaji(r.trim())).replace(/[()（）・\-\s]/g, '');
-}
-
 export function SessionView({
   cards,
   progressMap,
@@ -39,6 +37,11 @@ export function SessionView({
 }: SessionViewProps) {
   const [index, setIndex] = useState(0);
   const [readingInput, setReadingInput] = useState('');
+  const [kunInput, setKunInput] = useState('');
+  const [onInput, setOnInput] = useState('');
+  const [isComposingKun, setIsComposingKun] = useState(false);
+  const [isComposingOn, setIsComposingOn] = useState(false);
+  const [introducedChars, setIntroducedChars] = useState<Set<string>>(() => new Set());
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
@@ -50,6 +53,8 @@ export function SessionView({
 
   useEffect(() => {
     setReadingInput('');
+    setKunInput('');
+    setOnInput('');
     setSelectedChoice(null);
     setFeedback(null);
   }, [index]);
@@ -90,25 +95,120 @@ export function SessionView({
     finish(ok, ok ? 'Richtig!' : `Richtige Antwort: ${expected}`);
   };
 
+  const hasKun = kanji.kunyomi.length > 0;
+  const hasOn = kanji.onyomi.length > 0;
+  const targetWord =
+    card.type === 'word_reading'
+      ? kanji.words[card.wordIndex ?? 0] ?? kanji.words[0]
+      : undefined;
+
   const handleCheckReading = () => {
     if (feedback) return;
-    const user = normalizeReading(readingInput);
-    const candidates = [
-      ...kanji.onyomi,
-      ...kanji.kunyomi,
-      ...kanji.kunyomi.map((k) => k.replace(/\(.*?\)/g, '')),
-      ...kanji.words.map((w) => w.reading),
-    ]
-      .map(normalizeReading)
-      .filter(Boolean);
+    if (hasKun && hasOn) {
+      const res = evaluateMultiReading(kanji, kunInput, onInput);
+      finish(res.ok, res.msg);
+      return;
+    }
+    const res = evaluateMultiReading(
+      kanji,
+      hasKun ? readingInput : '',
+      hasOn ? readingInput : '',
+    );
+    finish(res.ok, res.msg);
+  };
 
-    const ok = candidates.includes(user);
-    const display = [...kanji.kunyomi, ...kanji.onyomi].slice(0, 3).join('・');
-    finish(ok, ok ? 'Sehr gut gelesen!' : `Lesungen: ${display}`);
+  const handleCheckWordReading = () => {
+    if (feedback || !targetWord) return;
+    const res = evaluateWordReading(targetWord, readingInput);
+    finish(res.ok, res.msg);
   };
 
   const learned = isKanjiLearned(progressMap[kanji.char]);
   const progressPct = Math.round(((index + (feedback ? 1 : 0)) / Math.max(1, cards.length)) * 100);
+  const kProg = progressMap[kanji.char];
+  const needsKanjiIntro =
+    !feedback &&
+    !introducedChars.has(kanji.char) &&
+    (kProg?.correctCount ?? 0) === 0 &&
+    (kProg?.wrongCount ?? 0) === 0 &&
+    !kProg?.manualLearned;
+
+  if (needsKanjiIntro) {
+    return (
+      <div className="stack">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <button type="button" className="icon-btn" onClick={onExit} aria-label="Session beenden">
+            <ArrowLeft size={18} />
+          </button>
+          <div className="progress-track" style={{ flex: 1 }}>
+            <div className="progress-fill" style={{ width: `${progressPct}%` }} />
+          </div>
+          <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {cards.length}</span>
+        </div>
+
+        <article className="card stack">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <span className={`badge ${kanji.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{kanji.level}</span>
+              <span className="badge" style={{ background: 'var(--surface-2)' }}>Neues Kanji</span>
+              <span className="badge" style={{ background: 'var(--surface-2)' }}>{kanji.strokes} Striche</span>
+            </div>
+          </div>
+
+          <div className="kanji-hero-char">{kanji.char}</div>
+          <h2 style={{ textAlign: 'center' }}>{kanji.meaningDe.join(' / ')}</h2>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10 }}>
+              <div className="eyebrow" style={{ marginBottom: 4 }}>Kun-Lesung (allein)</div>
+              <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.kunyomi.join('・') || '–'}</div>
+            </div>
+            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10 }}>
+              <div className="eyebrow" style={{ marginBottom: 4 }}>On-Lesung (Komposita)</div>
+              <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.onyomi.join('・') || '–'}</div>
+            </div>
+          </div>
+
+          <div style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
+            <strong>Erklärung / Merkhilfe:</strong> {kanji.mnemonicDe}
+          </div>
+
+          <div className="stack" style={{ gap: 6 }}>
+            <div className="eyebrow">Wichtige Wörter</div>
+            {kanji.words.slice(0, 3).map((w) => (
+              <div key={w.jp} style={{ background: 'var(--surface-2)', padding: '8px 12px', borderRadius: 10, display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                <span><strong>{w.jp}</strong> · {w.reading}</span>
+                <span className="muted">{w.de}</span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn-secondary"
+              style={{ flex: 1 }}
+              onClick={() => {
+                onToggleLearned(kanji.char, true);
+                setIntroducedChars((prev) => new Set(prev).add(kanji.char));
+                setIndex((i) => i + 1);
+              }}
+            >
+              Kann ich schon
+            </button>
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ flex: 2 }}
+              onClick={() => setIntroducedChars((prev) => new Set(prev).add(kanji.char))}
+            >
+              Gemerkt – jetzt abfragen!
+            </button>
+          </div>
+        </article>
+      </div>
+    );
+  }
 
   return (
     <div className="stack">
@@ -190,14 +290,132 @@ export function SessionView({
 
         {card.type === 'reading' && (
           <>
-            <h2 style={{ textAlign: 'center' }}>Gib eine On- oder Kun-Lesung ein</h2>
+            <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
+              Bedeutung: <strong>{kanji.meaningDe.join(' / ')}</strong>
+            </p>
+            {hasKun && hasOn ? (
+              <form
+                className="stack"
+                style={{ gap: 10 }}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!feedback && kunInput.trim() && onInput.trim()) handleCheckReading();
+                }}
+              >
+                <h2 style={{ textAlign: 'center' }}>Gib Kun- und On-Lesung ein</h2>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                    Kun-Lesung (allein / mit Endung)
+                  </span>
+                  <input
+                    id={`kun-${card.id}`}
+                    type="text"
+                    className="jp-input"
+                    value={kunInput}
+                    onChange={(e) =>
+                      setKunInput(
+                        romajiEnabled && !isComposingKun
+                          ? convertRomajiToHiragana(e.target.value)
+                          : e.target.value,
+                      )
+                    }
+                    onCompositionStart={() => setIsComposingKun(true)}
+                    onCompositionEnd={(e) => {
+                      setIsComposingKun(false);
+                      const val = e.currentTarget.value;
+                      setKunInput(romajiEnabled ? convertRomajiToHiragana(val) : val);
+                    }}
+                    placeholder="z. B. ひとつ oder Romaji …"
+                    disabled={!!feedback}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                  />
+                </label>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                    On-Lesung (in Wortverbindungen)
+                  </span>
+                  <input
+                    id={`on-${card.id}`}
+                    type="text"
+                    className="jp-input"
+                    value={onInput}
+                    onChange={(e) =>
+                      setOnInput(
+                        romajiEnabled && !isComposingOn
+                          ? convertRomajiToHiragana(e.target.value)
+                          : e.target.value,
+                      )
+                    }
+                    onCompositionStart={() => setIsComposingOn(true)}
+                    onCompositionEnd={(e) => {
+                      setIsComposingOn(false);
+                      const val = e.currentTarget.value;
+                      setOnInput(romajiEnabled ? convertRomajiToHiragana(val) : val);
+                    }}
+                    placeholder="z. B. いち oder Romaji …"
+                    disabled={!!feedback}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  disabled={!!feedback || !kunInput.trim() || !onInput.trim()}
+                >
+                  Prüfen
+                </button>
+              </form>
+            ) : (
+              <>
+                <h2 style={{ textAlign: 'center' }}>
+                  {hasOn
+                    ? 'Gib die On-Lesung ein (in Wortverbindungen)'
+                    : 'Gib die Kun-Lesung ein (allein)'}
+                </h2>
+                <JapaneseInput
+                  id={`read-${card.id}`}
+                  label="Kanji-Lesung"
+                  value={readingInput}
+                  onChange={setReadingInput}
+                  onSubmit={handleCheckReading}
+                  romajiEnabled={romajiEnabled}
+                  disabled={!!feedback}
+                />
+              </>
+            )}
+          </>
+        )}
+
+        {card.type === 'word_reading' && targetWord && (
+          <>
+            <div
+              className="kanji-hero-char"
+              style={
+                targetWord.jp.length > 2
+                  ? { fontSize: 'clamp(2.2rem, 8vw, 3.2rem)' }
+                  : undefined
+              }
+            >
+              {targetWord.jp}
+            </div>
+            <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
+              Bedeutung: „<strong>{targetWord.de}</strong>“
+            </p>
+            <h2 style={{ textAlign: 'center' }}>Wie liest man dieses Wort?</h2>
             <JapaneseInput
-              id={`read-${card.id}`}
-              label="Kanji-Lesung"
+              id={`wread-${card.id}`}
+              label="Wort-Lesung"
               value={readingInput}
               onChange={setReadingInput}
-              onSubmit={handleCheckReading}
+              onSubmit={handleCheckWordReading}
               romajiEnabled={romajiEnabled}
+              placeholder="Lesung des Wortes in Romaji oder Kana …"
               disabled={!!feedback}
             />
           </>

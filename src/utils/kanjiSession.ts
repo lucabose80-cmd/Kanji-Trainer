@@ -99,6 +99,7 @@ export function buildKanjiSession(
     return [
       { id: `${k.char}-m`, char: k.char, type: 'meaning', choices: buildChoices(k, allKanji, 'meaning') },
       { id: `${k.char}-r`, char: k.char, type: 'reading' },
+      { id: `${k.char}-wr`, char: k.char, type: 'word_reading', wordIndex: 0 },
       { id: `${k.char}-d`, char: k.char, type: 'draw' },
     ];
   }
@@ -135,7 +136,7 @@ export function buildKanjiSession(
     });
 
   const selected = [...weakOrDue, ...fresh, ...rest].slice(0, count);
-  const typesCycle: KanjiQuizType[] = ['meaning', 'reading', 'context', 'draw'];
+  const typesCycle: KanjiQuizType[] = ['meaning', 'reading', 'word_reading', 'context', 'draw'];
 
   return selected.map((k, idx) => {
     const type: KanjiQuizType =
@@ -144,6 +145,9 @@ export function buildKanjiSession(
       id: `${k.char}-${type}-${idx}`,
       char: k.char,
       type,
+      ...(type === 'word_reading'
+        ? { wordIndex: idx % Math.max(1, k.words.length) }
+        : {}),
       ...(type === 'meaning' || type === 'context'
         ? { choices: buildChoices(k, allKanji, type) }
         : {}),

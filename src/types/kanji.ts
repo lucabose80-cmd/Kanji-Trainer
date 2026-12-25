@@ -2,7 +2,7 @@ export type JlptLevel = 'N5' | 'N4';
 
 export type KanjiCategoryId = 'basics' | 'time' | 'nature' | 'people' | 'actions' | 'society';
 
-export type KanjiQuizType = 'meaning' | 'reading' | 'context' | 'draw';
+export type KanjiQuizType = 'meaning' | 'reading' | 'word_reading' | 'context' | 'draw';
 
 export interface KanjiWord {
   jp: string;
@@ -73,5 +73,6 @@ export interface KanjiSessionCard {
   id: string;
   char: string;
   type: KanjiQuizType;
+  wordIndex?: number;
   choices?: string[]; // Used by 'meaning' and 'context'
 }
