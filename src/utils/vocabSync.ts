@@ -1,5 +1,6 @@
 import { doc, onSnapshot, setDoc, Unsubscribe } from 'firebase/firestore';
 import { KANJI_LIST } from '../data';
+import { SHARED_VOCAB_LIST } from '../data/sharedVocab';
 import { db } from '../firebase';
 import { JlptLevel, VocabProgress } from '../types/kanji';
 
@@ -26,6 +27,17 @@ export const KANJI_VOCAB_LIST: KanjiVocabItem[] = (() => {
           sourceChar: entry.char,
         });
       }
+    }
+  }
+  for (const s of SHARED_VOCAB_LIST) {
+    if (!map.has(s.jp)) {
+      map.set(s.jp, {
+        jp: s.jp,
+        reading: s.reading,
+        de: s.de,
+        level: s.level,
+        sourceChar: 'CORE',
+      });
     }
   }
   return Array.from(map.values());

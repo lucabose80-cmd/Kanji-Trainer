@@ -1,4 +1,5 @@
 import { KanjiCategoryId, KanjiEntry } from '../types/kanji';
+import { KANJI_EXTRA } from './kanjiExtra';
 import { KANJI_N4 } from './kanjiN4';
 import { KANJI_N5 } from './kanjiN5';
 
@@ -17,7 +18,7 @@ export const KANJI_CATEGORIES: KanjiCategory[] = [
   { id: 'society', labelDe: 'Alltag & Gesellschaft', labelJp: '社会' },
 ];
 
-export const KANJI_LIST: KanjiEntry[] = [...KANJI_N5, ...KANJI_N4];
+export const KANJI_LIST: KanjiEntry[] = [...KANJI_N5, ...KANJI_N4, ...KANJI_EXTRA];
 
 export const KANJI_BY_CHAR = new Map<string, KanjiEntry>(
   KANJI_LIST.map((k) => [k.char, k]),
