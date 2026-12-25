@@ -278,6 +278,8 @@ export function App() {
             cards={activeSession.cards}
             progressMap={state.progress}
             romajiEnabled={state.settings.romajiConverterEnabled}
+            ttsSpeed={state.settings.ttsSpeed}
+            autoSpeak={state.settings.autoSpeak}
             onResult={(char, ok) => setState((prev) => recordKanjiResult(prev, char, ok))}
             onToggleLearned={handleToggleLearned}
             onExit={() => setActiveSession(null)}
@@ -297,6 +299,7 @@ export function App() {
         ) : (
           <VocabView
             vocabKnowledge={state.vocabKnowledge}
+            ttsSpeed={state.settings.ttsSpeed}
             onToggleKnown={(key, known) =>
               setState((prev) => ({
                 ...prev,
@@ -325,6 +328,7 @@ export function App() {
       <KanjiDetailDialog
         kanji={selectedKanji}
         learned={selectedKanji ? isKanjiLearned(state.progress[selectedKanji.char]) : false}
+        ttsSpeed={state.settings.ttsSpeed}
         onClose={() => setSelectedKanji(null)}
         onToggleLearned={handleToggleLearned}
         onPracticeSingle={(char) => startSession({ mode: 'single', levelFilter: 'all', singleChar: char })}

@@ -90,3 +90,22 @@ describe('readingEvaluator', () => {
     expect(evaluateWordReading(dayWord, 'ぜんぜんちがう').ok).toBe(false);
   });
 });
+
+import { createDefaultState } from '../storage';
+import { cleanTextForTts, formatReadingsForTts, getKanjiReadingsSpeakText } from '../tts';
+
+describe('tts', () => {
+  it('cleans okurigana parens and separators for Japanese TTS', () => {
+    expect(cleanTextForTts('ひと(つ)')).toBe('ひとつ');
+    expect(cleanTextForTts('イチ・イツ')).toBe('イチ、イツ');
+    expect(formatReadingsForTts(['ひと(つ)', 'よっ(つ)'])).toBe('ひとつ、よっつ');
+    const ichi = KANJI_LIST.find((k) => k.char === '一')!;
+    expect(getKanjiReadingsSpeakText(ichi)).toBe('ひとつ、イチ');
+  });
+
+  it('defaults TTS settings to normal speed and autoSpeak enabled', () => {
+    const state = createDefaultState();
+    expect(state.settings.ttsSpeed).toBe('normal');
+    expect(state.settings.autoSpeak).toBe(true);
+  });
+});

@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ensureFirebaseAppInitialized();
+        registerPlugin(NativeTtsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

@@ -63,7 +63,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_VERSION_CODE: ${{ github.run_number }}
-          ANDROID_VERSION_NAME: "1.0.${{ github.run_number }}"
+          ANDROID_VERSION_NAME: "1.1.${{ github.run_number }}"
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease
@@ -84,8 +84,9 @@ jobs:
           tag_name: android-latest
           name: Kanji-Trainer Android APK (Latest)
           body: |
-            Fest signierte Android-APK (`v1.0.${{ github.run_number }}`, versionCode ${{ github.run_number }}) — zukünftige Updates können direkt drüberinstalliert werden:
+            Fest signierte Android-APK (`v1.1.${{ github.run_number }}`, versionCode ${{ github.run_number }}) — zukünftige Updates können direkt drüberinstalliert werden:
             - **160 JLPT N5 & N4 Kanji** mit Bedeutung, On-/Kun-Lesung, Eselsbrücken & Beispielwörtern
+            - **Natives Android `ja-JP` TTS** — zuverlässige Sprachausgabe bei neuen Kanji, Lesungen, Beispielwörtern & Antworten
             - **Zeichen-Pad** zum freien Üben der Striche mit optionaler Vorlage
             - **Live-Kanji-Sync** zum Bunpou-Trainer über gemeinsames Firebase-Konto
             - **100 % Offline-Start + automatische OTA-Updates** über Vercel

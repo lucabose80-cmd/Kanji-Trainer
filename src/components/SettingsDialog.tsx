@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { APP_VERSION } from '../data/appMeta';
 import { AppSettings, ColorSchemePreference } from '../types/kanji';
 import { getSystemPrefersDark } from '../utils/theme';
+import { testJapaneseTts } from '../utils/tts';
 import { ModalDialog } from './ModalDialog';
 
 function formatAuthError(err: unknown): string {
@@ -76,6 +77,8 @@ export function SettingsDialog({
   onSignOut,
 }: SettingsDialogProps) {
   const [updateMsg, setUpdateMsg] = useState<string | null>(null);
+  const [ttsTestMsg, setTtsTestMsg] = useState<string | null>(null);
+  const [ttsTesting, setTtsTesting] = useState(false);
   const [authEmail, setAuthEmail] = useState('');
   const [authPass, setAuthPass] = useState('');
   const [authMsg, setAuthMsg] = useState<string | null>(null);
@@ -166,6 +169,68 @@ export function SettingsDialog({
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="setting-row">
+          <div>
+            <strong>Sprachtempo (ja-JP)</strong>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>Standard für Sprachausgabe</div>
+          </div>
+          <div className="segmented">
+            <button
+              type="button"
+              className={settings.ttsSpeed === 'slow' ? 'active' : ''}
+              onClick={() => onUpdateSettings({ ttsSpeed: 'slow' })}
+            >
+              Langsam
+            </button>
+            <button
+              type="button"
+              className={settings.ttsSpeed === 'normal' ? 'active' : ''}
+              onClick={() => onUpdateSettings({ ttsSpeed: 'normal' })}
+            >
+              Normal
+            </button>
+          </div>
+        </div>
+
+        <div className="setting-row">
+          <div>
+            <strong>Automatisch vorlesen</strong>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>
+              Neue Kanji, Wörter &amp; richtige Antworten vorlesen
+            </div>
+          </div>
+          <button
+            type="button"
+            className="pill-toggle"
+            aria-pressed={settings.autoSpeak}
+            onClick={() => onUpdateSettings({ autoSpeak: !settings.autoSpeak })}
+          >
+            {settings.autoSpeak ? 'An' : 'Aus'}
+          </button>
+        </div>
+
+        <div className="stack" style={{ gap: 6, marginTop: 8 }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={ttsTesting}
+            onClick={async () => {
+              setTtsTesting(true);
+              setTtsTestMsg(null);
+              const res = await testJapaneseTts(settings.ttsSpeed);
+              setTtsTestMsg(res.message);
+              setTtsTesting(false);
+            }}
+          >
+            {ttsTesting ? 'Teste Sprachausgabe…' : 'Sprachausgabe testen (ja-JP)'}
+          </button>
+          {ttsTestMsg && (
+            <div className="muted" style={{ fontSize: '0.8rem', lineHeight: 1.4 }}>
+              {ttsTestMsg}
+            </div>
+          )}
         </div>
       </div>
 

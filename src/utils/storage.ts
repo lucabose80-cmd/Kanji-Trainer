@@ -32,7 +32,21 @@ export function createDefaultState(): UserState {
       dailyGoal: 10,
       levelFilter: 'all',
       colorScheme: 'system',
+      ttsSpeed: 'normal',
+      autoSpeak: true,
     },
+  };
+}
+
+function sanitizeSettings(
+  defaults: UserState['settings'],
+  incoming?: Partial<UserState['settings']>,
+): UserState['settings'] {
+  return {
+    ...defaults,
+    ...(incoming ?? {}),
+    ttsSpeed: incoming?.ttsSpeed === 'slow' || incoming?.ttsSpeed === 'normal' ? incoming.ttsSpeed : 'normal',
+    autoSpeak: typeof incoming?.autoSpeak === 'boolean' ? incoming.autoSpeak : true,
   };
 }
 
@@ -62,7 +76,7 @@ export function loadUserState(): UserState {
       progress: parsed.progress ?? {},
       vocabKnowledge: parsed.vocabKnowledge ?? {},
       todayStats: parsed.todayStats ?? defaults.todayStats,
-      settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
+      settings: sanitizeSettings(defaults.settings, parsed.settings),
     });
   } catch {
     return createDefaultState();
@@ -90,7 +104,7 @@ export function importUserStateJson(json: string): UserState {
   return normalizeRollover({
     ...defaults,
     ...parsed,
-    settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
+    settings: sanitizeSettings(defaults.settings, parsed.settings),
   });
 }
 

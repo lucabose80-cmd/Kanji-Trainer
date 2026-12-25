@@ -1,11 +1,15 @@
 import { CheckCircle2 } from 'lucide-react';
-import { KanjiEntry } from '../types/kanji';
+import { useEffect } from 'react';
+import { KanjiEntry, TtsSpeed } from '../types/kanji';
+import { formatReadingsForTts, stopSpeaking } from '../utils/tts';
 import { DrawingPad } from './DrawingPad';
 import { ModalDialog } from './ModalDialog';
+import { SpeakButton } from './SpeakButton';
 
 interface KanjiDetailDialogProps {
   kanji: KanjiEntry | null;
   learned: boolean;
+  ttsSpeed: TtsSpeed;
   onClose: () => void;
   onToggleLearned: (char: string, next: boolean) => void;
   onPracticeSingle: (char: string) => void;
@@ -14,12 +18,24 @@ interface KanjiDetailDialogProps {
 export function KanjiDetailDialog({
   kanji,
   learned,
+  ttsSpeed,
   onClose,
   onToggleLearned,
   onPracticeSingle,
 }: KanjiDetailDialogProps) {
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const handleClose = () => {
+    stopSpeaking();
+    onClose();
+  };
+
   return (
-    <ModalDialog open={!!kanji} onClose={onClose} title={kanji ? `${kanji.char} · ${kanji.meaningDe.join(', ')}` : ''}>
+    <ModalDialog open={!!kanji} onClose={handleClose} title={kanji ? `${kanji.char} · ${kanji.meaningDe.join(', ')}` : ''}>
       {kanji && (
         <>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
@@ -40,17 +56,27 @@ export function KanjiDetailDialog({
           <div className="kanji-hero-char">{kanji.char}</div>
 
           <div className="stats-row" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            <div className="stat-tile">
-              <div className="stat-label">On’yomi</div>
-              <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 700, marginTop: 4 }}>
-                {kanji.onyomi.length > 0 ? kanji.onyomi.join('・') : '–'}
+            <div className="stat-tile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="stat-label">On’yomi</div>
+                <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 700, marginTop: 4 }}>
+                  {kanji.onyomi.length > 0 ? kanji.onyomi.join('・') : '–'}
+                </div>
               </div>
+              {kanji.onyomi.length > 0 && (
+                <SpeakButton text={formatReadingsForTts(kanji.onyomi)} speed={ttsSpeed} compact />
+              )}
             </div>
-            <div className="stat-tile">
-              <div className="stat-label">Kun’yomi</div>
-              <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 700, marginTop: 4 }}>
-                {kanji.kunyomi.length > 0 ? kanji.kunyomi.join('・') : '–'}
+            <div className="stat-tile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="stat-label">Kun’yomi</div>
+                <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 700, marginTop: 4 }}>
+                  {kanji.kunyomi.length > 0 ? kanji.kunyomi.join('・') : '–'}
+                </div>
               </div>
+              {kanji.kunyomi.length > 0 && (
+                <SpeakButton text={formatReadingsForTts(kanji.kunyomi)} speed={ttsSpeed} compact />
+              )}
             </div>
           </div>
 
@@ -61,9 +87,12 @@ export function KanjiDetailDialog({
           <div className="stack" style={{ gap: 6 }}>
             <div className="eyebrow">Beispielwörter</div>
             {kanji.words.map((w) => (
-              <div key={w.jp} className="word-row">
+              <div key={w.jp} className="word-row" style={{ alignItems: 'center', gap: 8 }}>
                 <span className="word-jp">{w.jp} <span className="muted">({w.reading})</span></span>
-                <span>{w.de}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span>{w.de}</span>
+                  <SpeakButton text={w.reading || w.jp} speed={ttsSpeed} compact />
+                </div>
               </div>
             ))}
           </div>
@@ -77,7 +106,7 @@ export function KanjiDetailDialog({
             type="button"
             className="btn-primary"
             onClick={() => {
-              onClose();
+              handleClose();
               onPracticeSingle(kanji.char);
             }}
           >

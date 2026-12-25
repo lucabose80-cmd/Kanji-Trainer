@@ -1,17 +1,19 @@
 import { CheckCircle2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { VocabProgress } from '../types/kanji';
+import { TtsSpeed, VocabProgress } from '../types/kanji';
 import { getVocabProgress, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
+import { SpeakButton } from './SpeakButton';
 
 type StatusFilter = 'all' | 'known' | 'learning' | 'new';
 
 interface VocabViewProps {
   vocabKnowledge: Record<string, VocabProgress>;
+  ttsSpeed: TtsSpeed;
   onToggleKnown: (key: string, known: boolean) => void;
   synced: boolean;
 }
 
-export function VocabView({ vocabKnowledge, onToggleKnown, synced }: VocabViewProps) {
+export function VocabView({ vocabKnowledge, ttsSpeed, onToggleKnown, synced }: VocabViewProps) {
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [levelFilter, setLevelFilter] = useState<'all' | 'N5' | 'N4'>('all');
   const [query, setQuery] = useState('');
@@ -130,14 +132,17 @@ export function VocabView({ vocabKnowledge, onToggleKnown, synced }: VocabViewPr
               </div>
               <span className="muted" style={{ fontSize: '0.84rem' }}>{row.de}</span>
             </div>
-            <button
-              type="button"
-              className="pill-toggle"
-              aria-pressed={row.status === 'known'}
-              onClick={() => onToggleKnown(row.key, row.status !== 'known')}
-            >
-              <CheckCircle2 size={14} /> {row.status === 'known' ? 'Bekannt' : 'Kann ich'}
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+              <SpeakButton text={row.reading || row.key} speed={ttsSpeed} compact />
+              <button
+                type="button"
+                className="pill-toggle"
+                aria-pressed={row.status === 'known'}
+                onClick={() => onToggleKnown(row.key, row.status !== 'known')}
+              >
+                <CheckCircle2 size={14} /> {row.status === 'known' ? 'Bekannt' : 'Kann ich'}
+              </button>
+            </div>
           </div>
         ))}
       </div>

@@ -1,12 +1,20 @@
 import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getKanjiByChar } from '../data';
-import { KanjiProgress, KanjiSessionCard } from '../types/kanji';
+import { KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
 import { isKanjiLearned } from '../utils/kanjiSession';
 import { evaluateMultiReading, evaluateWordReading } from '../utils/readingEvaluator';
 import { convertRomajiToHiragana } from '../utils/romajiToKana';
+import {
+  formatReadingsForTts,
+  getKanjiReadingsSpeakText,
+  speakJapanese,
+  stopSpeaking,
+  unlockWebTts,
+} from '../utils/tts';
 import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
+import { SpeakButton } from './SpeakButton';
 
 const TYPE_LABELS = {
   meaning: 'Bedeutung',
@@ -20,6 +28,8 @@ interface SessionViewProps {
   cards: KanjiSessionCard[];
   progressMap: Record<string, KanjiProgress>;
   romajiEnabled: boolean;
+  ttsSpeed: TtsSpeed;
+  autoSpeak: boolean;
   onResult: (char: string, isCorrect: boolean) => void;
   onToggleLearned: (char: string, learned: boolean) => void;
   onExit: () => void;
@@ -30,6 +40,8 @@ export function SessionView({
   cards,
   progressMap,
   romajiEnabled,
+  ttsSpeed,
+  autoSpeak,
   onResult,
   onToggleLearned,
   onExit,
@@ -46,10 +58,30 @@ export function SessionView({
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
+  const lastAutoSpokenKeyRef = useRef<string | null>(null);
 
   const card = cards[index];
   const kanji = card ? getKanjiByChar(card.char) : undefined;
   const isFinished = index >= cards.length;
+  const kProg = kanji ? progressMap[kanji.char] : undefined;
+  const needsKanjiIntro =
+    !!kanji &&
+    !feedback &&
+    !introducedChars.has(kanji.char) &&
+    (kProg?.correctCount ?? 0) === 0 &&
+    (kProg?.wrongCount ?? 0) === 0 &&
+    !kProg?.manualLearned;
+  const targetWord =
+    card?.type === 'word_reading' && kanji
+      ? kanji.words[card.wordIndex ?? 0] ?? kanji.words[0]
+      : undefined;
+
+  useEffect(() => {
+    unlockWebTts();
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   useEffect(() => {
     setReadingInput('');
@@ -58,6 +90,27 @@ export function SessionView({
     setSelectedChoice(null);
     setFeedback(null);
   }, [index]);
+
+  useEffect(() => {
+    if (isFinished || !autoSpeak || !needsKanjiIntro || !kanji) return;
+    const key = `intro:${kanji.char}:${index}`;
+    if (lastAutoSpokenKeyRef.current === key) return;
+    const text = getKanjiReadingsSpeakText(kanji);
+    if (text) {
+      lastAutoSpokenKeyRef.current = key;
+      speakJapanese(text, ttsSpeed);
+    }
+  }, [autoSpeak, index, isFinished, kanji, needsKanjiIntro, ttsSpeed]);
+
+  const handleExit = () => {
+    stopSpeaking();
+    onExit();
+  };
+
+  const handleRestart = () => {
+    stopSpeaking();
+    onRestart();
+  };
 
   if (isFinished) {
     const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
@@ -69,10 +122,10 @@ export function SessionView({
           {correctCount} von {answeredCount} richtig ({pct}%). Gelernte Kanji werden automatisch synchronisiert.
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <button type="button" className="btn-secondary" onClick={onRestart}>
+          <button type="button" className="btn-secondary" onClick={handleRestart}>
             <RotateCcw size={16} /> Noch eine Runde
           </button>
-          <button type="button" className="btn-primary" onClick={onExit}>Zur Startseite</button>
+          <button type="button" className="btn-primary" onClick={handleExit}>Zur Startseite</button>
         </div>
       </div>
     );
@@ -80,11 +133,19 @@ export function SessionView({
 
   if (!card || !kanji) return null;
 
+  const feedbackSpeakText =
+    card.type === 'word_reading' && targetWord
+      ? targetWord.reading || targetWord.jp
+      : getKanjiReadingsSpeakText(kanji);
+
   const finish = (ok: boolean, msg: string) => {
     setFeedback({ ok, msg });
     setAnsweredCount((c) => c + 1);
     if (ok) setCorrectCount((c) => c + 1);
     onResult(kanji.char, ok);
+    if (autoSpeak && feedbackSpeakText) {
+      speakJapanese(feedbackSpeakText, ttsSpeed);
+    }
   };
 
   const handleChoice = (choice: string) => {
@@ -97,10 +158,6 @@ export function SessionView({
 
   const hasKun = kanji.kunyomi.length > 0;
   const hasOn = kanji.onyomi.length > 0;
-  const targetWord =
-    card.type === 'word_reading'
-      ? kanji.words[card.wordIndex ?? 0] ?? kanji.words[0]
-      : undefined;
 
   const handleCheckReading = () => {
     if (feedback) return;
@@ -125,19 +182,37 @@ export function SessionView({
 
   const learned = isKanjiLearned(progressMap[kanji.char]);
   const progressPct = Math.round(((index + (feedback ? 1 : 0)) / Math.max(1, cards.length)) * 100);
-  const kProg = progressMap[kanji.char];
-  const needsKanjiIntro =
-    !feedback &&
-    !introducedChars.has(kanji.char) &&
-    (kProg?.correctCount ?? 0) === 0 &&
-    (kProg?.wrongCount ?? 0) === 0 &&
-    !kProg?.manualLearned;
+
+  const handleNext = () => {
+    stopSpeaking();
+    const nextIndex = index + 1;
+    const upcomingCard = cards[nextIndex];
+    const upcomingKanji = upcomingCard ? getKanjiByChar(upcomingCard.char) : undefined;
+    setIndex(nextIndex);
+    if (!upcomingKanji || !autoSpeak) return;
+
+    const upcomingProg = progressMap[upcomingKanji.char];
+    const upcomingNeedsIntro =
+      !introducedChars.has(upcomingKanji.char) &&
+      (upcomingProg?.correctCount ?? 0) === 0 &&
+      (upcomingProg?.wrongCount ?? 0) === 0 &&
+      !upcomingProg?.manualLearned;
+
+    if (upcomingNeedsIntro) {
+      const text = getKanjiReadingsSpeakText(upcomingKanji);
+      if (text) {
+        lastAutoSpokenKeyRef.current = `intro:${upcomingKanji.char}:${nextIndex}`;
+        speakJapanese(text, ttsSpeed);
+      }
+    }
+  };
 
   if (needsKanjiIntro) {
+    const introSpeakText = getKanjiReadingsSpeakText(kanji);
     return (
       <div className="stack">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button type="button" className="icon-btn" onClick={onExit} aria-label="Session beenden">
+          <button type="button" className="icon-btn" onClick={handleExit} aria-label="Session beenden">
             <ArrowLeft size={18} />
           </button>
           <div className="progress-track" style={{ flex: 1 }}>
@@ -157,15 +232,31 @@ export function SessionView({
 
           <div className="kanji-hero-char">{kanji.char}</div>
           <h2 style={{ textAlign: 'center' }}>{kanji.meaningDe.join(' / ')}</h2>
+          {introSpeakText && (
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
+              <SpeakButton text={introSpeakText} speed="normal" label="Anhören" />
+              <SpeakButton text={introSpeakText} speed="slow" label="Langsam" />
+            </div>
+          )}
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10 }}>
-              <div className="eyebrow" style={{ marginBottom: 4 }}>Kun-Lesung (allein)</div>
-              <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.kunyomi.join('・') || '–'}</div>
+            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="eyebrow" style={{ marginBottom: 4 }}>Kun-Lesung (allein)</div>
+                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.kunyomi.join('・') || '–'}</div>
+              </div>
+              {kanji.kunyomi.length > 0 && (
+                <SpeakButton text={formatReadingsForTts(kanji.kunyomi)} speed={ttsSpeed} compact />
+              )}
             </div>
-            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10 }}>
-              <div className="eyebrow" style={{ marginBottom: 4 }}>On-Lesung (Komposita)</div>
-              <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.onyomi.join('・') || '–'}</div>
+            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="eyebrow" style={{ marginBottom: 4 }}>On-Lesung (Komposita)</div>
+                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.onyomi.join('・') || '–'}</div>
+              </div>
+              {kanji.onyomi.length > 0 && (
+                <SpeakButton text={formatReadingsForTts(kanji.onyomi)} speed={ttsSpeed} compact />
+              )}
             </div>
           </div>
 
@@ -176,9 +267,12 @@ export function SessionView({
           <div className="stack" style={{ gap: 6 }}>
             <div className="eyebrow">Wichtige Wörter</div>
             {kanji.words.slice(0, 3).map((w) => (
-              <div key={w.jp} style={{ background: 'var(--surface-2)', padding: '8px 12px', borderRadius: 10, display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+              <div key={w.jp} style={{ background: 'var(--surface-2)', padding: '8px 12px', borderRadius: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span><strong>{w.jp}</strong> · {w.reading}</span>
-                <span className="muted">{w.de}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span className="muted">{w.de}</span>
+                  <SpeakButton text={w.reading || w.jp} speed={ttsSpeed} compact />
+                </div>
               </div>
             ))}
           </div>
@@ -191,7 +285,7 @@ export function SessionView({
               onClick={() => {
                 onToggleLearned(kanji.char, true);
                 setIntroducedChars((prev) => new Set(prev).add(kanji.char));
-                setIndex((i) => i + 1);
+                handleNext();
               }}
             >
               Kann ich schon
@@ -200,7 +294,10 @@ export function SessionView({
               type="button"
               className="btn-primary"
               style={{ flex: 2 }}
-              onClick={() => setIntroducedChars((prev) => new Set(prev).add(kanji.char))}
+              onClick={() => {
+                stopSpeaking();
+                setIntroducedChars((prev) => new Set(prev).add(kanji.char));
+              }}
             >
               Gemerkt – jetzt abfragen!
             </button>
@@ -213,7 +310,7 @@ export function SessionView({
   return (
     <div className="stack">
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <button type="button" className="icon-btn" onClick={onExit} aria-label="Session beenden">
+        <button type="button" className="icon-btn" onClick={handleExit} aria-label="Session beenden">
           <ArrowLeft size={18} />
         </button>
         <div className="progress-track" style={{ flex: 1 }}>
@@ -450,9 +547,17 @@ export function SessionView({
               <strong>{kanji.char}</strong> · {kanji.meaningDe.join(', ')} · On: {kanji.onyomi.join('・') || '–'} · Kun: {kanji.kunyomi.join('・') || '–'}
             </div>
             <div className="muted" style={{ color: 'var(--ink)', fontSize: '0.85rem' }}>{kanji.mnemonicDe}</div>
-            <button type="button" className="btn-primary" onClick={() => setIndex((i) => i + 1)}>
-              Weiter
-            </button>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              {feedbackSpeakText && (
+                <>
+                  <SpeakButton text={feedbackSpeakText} speed="normal" label="Anhören" />
+                  <SpeakButton text={feedbackSpeakText} speed="slow" label="Langsam" />
+                </>
+              )}
+              <button type="button" className="btn-primary" onClick={handleNext}>
+                Weiter
+              </button>
+            </div>
           </div>
         )}
       </article>
