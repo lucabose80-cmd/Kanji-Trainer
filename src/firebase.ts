@@ -8,9 +8,25 @@ import {
   persistentSingleTabManager,
 } from 'firebase/firestore';
 
+const isNativePlatform = (() => {
+  try {
+    return Capacitor.isNativePlatform();
+  } catch {
+    return false;
+  }
+})();
+
+const resolvedAuthDomain =
+  import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ||
+  (typeof window !== 'undefined' &&
+  !isNativePlatform &&
+  window.location.hostname.endsWith('.vercel.app')
+    ? window.location.host
+    : 'nihongo-trainer-lb80.firebaseapp.com');
+
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyBR17coMzX62oXwQJqUQ7OKo6oenefLfCk',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'nihongo-trainer-lb80.firebaseapp.com',
+  authDomain: resolvedAuthDomain,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'nihongo-trainer-lb80',
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'nihongo-trainer-lb80.firebasestorage.app',
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '1053152483437',
@@ -21,14 +37,6 @@ const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
-
-const isNativePlatform = (() => {
-  try {
-    return Capacitor.isNativePlatform();
-  } catch {
-    return false;
-  }
-})();
 
 export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({

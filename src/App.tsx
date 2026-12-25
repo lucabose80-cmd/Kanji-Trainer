@@ -2,9 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   User,
 } from 'firebase/auth';
@@ -89,6 +91,7 @@ export function App() {
   // Listen for Firebase Auth and sync both knownKanji & knownVocab
   // Listen for Firebase Auth and merge remote knownKanji + ensure daily sync code on sign-in
   useEffect(() => {
+    void getRedirectResult(auth).catch(() => undefined);
     let unsubVocab: (() => void) | null = null;
     const unsub = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
@@ -387,7 +390,19 @@ export function App() {
           else await signInWithEmailAndPassword(auth, email, pass);
         }}
         onSignInGoogle={async () => {
-          await signInWithPopup(auth, googleProvider);
+          try {
+            await signInWithPopup(auth, googleProvider);
+          } catch (err) {
+            const code = (err as { code?: string })?.code ?? '';
+            if (
+              code === 'auth/popup-blocked' ||
+              code === 'auth/operation-not-supported-in-this-environment'
+            ) {
+              await signInWithRedirect(auth, googleProvider);
+              return;
+            }
+            throw err;
+          }
         }}
         onSignOut={async () => {
           await signOut(auth);

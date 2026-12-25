@@ -19,7 +19,11 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|icons/|ota-manifest\\.json|ota-bundle\\.zip|manifest\\.webmanifest|sw\\.js|favicon\\.png|apple-touch-icon\\.png).*)",
+      "source": "/__/auth/:path*",
+      "destination": "https://nihongo-trainer-lb80.firebaseapp.com/__/auth/:path*"
+    },
+    {
+      "source": "/((?!__/|assets/|icons/|ota-manifest\\.json|ota-bundle\\.zip|manifest\\.webmanifest|sw\\.js|favicon\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]
