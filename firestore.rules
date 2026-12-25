@@ -4,7 +4,7 @@ rules_version = '2';
 // Assumed Data Model
 // ===============================================================
 //
-// Shared Firebase project for Bunpou-Trainer and Kanji-Trainer.
+// Shared Firebase project for Bunpou-Trainer, Kanji-Trainer, and Italiano-Trainer.
 //
 // Document: users/{uid}/shared/knownKanji
 // Description: Synced list of known kanji shared between both apps.
@@ -31,10 +31,11 @@ rules_version = '2';
 //   - ownerUid: string (required, 1..128 chars, immutable) - owning Firebase Auth UID
 //   - kanji: map (optional) - daily progress entry for Kanji-Trainer
 //   - bunpou: map (optional) - daily progress entry for Bunpou-Trainer
+//   - italiano: map (optional) - daily progress entry for Italiano-Trainer
 //   - updatedAt: string (required, max 40 chars) - ISO 8601 timestamp string
 //
 // Collection: users/{uid}/apps/{appId}
-// Document ID: appId in ['bunpou-trainer', 'kanji-trainer']
+// Document ID: appId in ['bunpou-trainer', 'kanji-trainer', 'italiano-trainer']
 // Description: Optional owner-only app state backup documents.
 // Fields:
 //   - Flexible backup payload (max 20 top-level keys)
@@ -73,14 +74,19 @@ service cloud.firestore {
       return list is list && list.size() <= maxSize;
     }
 
-    // Validate that an appId is one of the two supported apps
+    // Validate that an appId is one of the supported apps
     function isValidAppId(appId) {
-      return appId in ['bunpou-trainer', 'kanji-trainer'];
+      return appId in ['bunpou-trainer', 'kanji-trainer', 'italiano-trainer'];
     }
 
     // Validate capability-token syncCode format
     function isValidSyncCode(syncCode) {
       return syncCode is string && syncCode.matches('^[A-Za-z0-9_-]{16,64}$');
+    }
+
+    // Validate daily reset hour (0..23)
+    function isValidResetHour(h) {
+      return h is int && h >= 0 && h <= 23;
     }
 
     // ===============================================================
@@ -107,9 +113,11 @@ service cloud.firestore {
     }
 
     function isValidSyncConfig(data) {
-      return hasOnlyAllowedFields(['syncCode', 'updatedAt']) &&
+      return hasOnlyAllowedFields(['syncCode', 'resetHour', 'resetHourUpdatedAt', 'updatedAt']) &&
              hasRequiredFields(['syncCode', 'updatedAt']) &&
              isValidSyncCode(data.syncCode) &&
+             (!('resetHour' in data) || isValidResetHour(data.resetHour)) &&
+             (!('resetHourUpdatedAt' in data) || (data.resetHourUpdatedAt is string && data.resetHourUpdatedAt.size() <= 40)) &&
              data.updatedAt is string &&
              data.updatedAt.size() <= 40;
     }
@@ -128,12 +136,15 @@ service cloud.firestore {
     }
 
     function isValidDailySync(data) {
-      return data.keys().hasOnly(['ownerUid', 'kanji', 'bunpou', 'updatedAt']) &&
+      return data.keys().hasOnly(['ownerUid', 'kanji', 'bunpou', 'italiano', 'resetHour', 'resetHourUpdatedAt', 'updatedAt']) &&
              data.keys().hasAll(['ownerUid', 'updatedAt']) &&
              data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128 &&
              data.updatedAt is string && data.updatedAt.size() <= 40 &&
              (!('kanji' in data) || isValidDailyAppProgress(data.kanji)) &&
-             (!('bunpou' in data) || isValidDailyAppProgress(data.bunpou));
+             (!('bunpou' in data) || isValidDailyAppProgress(data.bunpou)) &&
+             (!('italiano' in data) || isValidDailyAppProgress(data.italiano)) &&
+             (!('resetHour' in data) || isValidResetHour(data.resetHour)) &&
+             (!('resetHourUpdatedAt' in data) || (data.resetHourUpdatedAt is string && data.resetHourUpdatedAt.size() <= 40));
     }
 
     function isValidAppBackup(data) {

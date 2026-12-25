@@ -1,18 +1,26 @@
 import { UserState } from '../types/kanji';
+import { getShiftedDate, loadDailyResetHour } from './resetHour';
 
 export const STORAGE_KEY = 'kanji_trainer_state_v1';
 
-export function getTodayKey(date = new Date()): string {
+function formatLocalDate(date: Date): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 
-export function getYesterdayKey(): string {
-  const d = new Date();
+export function getTodayKey(
+  date: Date = new Date(),
+  resetHour: number = loadDailyResetHour(),
+): string {
+  return formatLocalDate(getShiftedDate(date, resetHour));
+}
+
+export function getYesterdayKey(resetHour: number = loadDailyResetHour()): string {
+  const d = getShiftedDate(new Date(), resetHour);
   d.setDate(d.getDate() - 1);
-  return getTodayKey(d);
+  return formatLocalDate(d);
 }
 
 export function createDefaultState(): UserState {
@@ -50,7 +58,7 @@ function sanitizeSettings(
   };
 }
 
-function normalizeRollover(state: UserState): UserState {
+export function normalizeRollover(state: UserState): UserState {
   const today = getTodayKey();
   const yesterday = getYesterdayKey();
   const nextToday =

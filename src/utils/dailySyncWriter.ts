@@ -1,10 +1,35 @@
-import { deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
+import { getApps, initializeApp } from 'firebase/app';
+import { deleteDoc, doc, getDoc, getFirestore, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
+import {
+  loadDailyResetHour,
+  loadDailyResetHourUpdatedAt,
+  normalizeResetHour,
+} from './resetHour';
 
 export const SYNC_CODE_CACHE_KEY = 'nihongo_daily_sync_code';
 export const SYNC_CODE_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+
+const AUFGABENLISTE_FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyAlC4cf1RU4HdlMTn4wQOBlrMhLM1ZD4qE',
+  authDomain: 'thabit-tracker.firebaseapp.com',
+  projectId: 'thabit-tracker',
+  storageBucket: 'thabit-tracker.firebasestorage.app',
+  messagingSenderId: '178691558776',
+  appId: '1:178691558776:web:f261d90853d653f52a4c8d',
+};
+
+let aufgabenlisteDbInstance: ReturnType<typeof getFirestore> | null = null;
+
+function getAufgabenlisteDb() {
+  if (aufgabenlisteDbInstance) return aufgabenlisteDbInstance;
+  const existing = getApps().find((a) => a.name === 'aufgabenliste-sync');
+  const app = existing || initializeApp(AUFGABENLISTE_FIREBASE_CONFIG, 'aufgabenliste-sync');
+  aufgabenlisteDbInstance = getFirestore(app);
+  return aufgabenlisteDbInstance;
+}
 
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -118,6 +143,115 @@ export async function rotateDailySyncCode(
   return nextCode;
 }
 
+export async function pushResetHourToNihongo(
+  uid: string,
+  syncCode: string | null,
+  resetHour: number,
+  resetHourUpdatedAt: string,
+): Promise<void> {
+  const cleanHour = normalizeResetHour(resetHour);
+  if (!uid || cleanHour === null || !resetHourUpdatedAt) return;
+  const nowIso = new Date().toISOString();
+
+  const validCode = syncCode && SYNC_CODE_RE.test(syncCode) ? syncCode : null;
+  const configPayload: Record<string, unknown> = {
+    resetHour: cleanHour,
+    resetHourUpdatedAt,
+    updatedAt: nowIso,
+  };
+  if (validCode) {
+    configPayload.syncCode = validCode;
+  }
+
+  await setDoc(
+    doc(db, 'users', uid, 'shared', 'syncConfig'),
+    configPayload,
+    { merge: true },
+  ).catch((err) => {
+    console.warn('ResetHour syncConfig write deferred:', err);
+  });
+
+  if (validCode) {
+    await setDoc(
+      doc(db, 'dailySync', validCode),
+      {
+        ownerUid: uid,
+        resetHour: cleanHour,
+        resetHourUpdatedAt,
+        updatedAt: nowIso,
+      },
+      { merge: true },
+    ).catch((err) => {
+      console.warn('ResetHour dailySync write deferred:', err);
+    });
+  }
+}
+
+export function subscribeSharedResetHour(
+  uid: string,
+  syncCode: string | null,
+  onRemoteResetHour: (hour: number, updatedAt: string, source: 'nihongo' | 'aufgabenliste') => void,
+): () => void {
+  const unsubs: Array<() => void> = [];
+
+  if (uid) {
+    const configRef = doc(db, 'users', uid, 'shared', 'syncConfig');
+    unsubs.push(
+      onSnapshot(
+        configRef,
+        (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          const hour = normalizeResetHour(data?.resetHour);
+          const updatedAt = typeof data?.resetHourUpdatedAt === 'string' ? data.resetHourUpdatedAt : '';
+          if (hour !== null && updatedAt) {
+            onRemoteResetHour(hour, updatedAt, 'nihongo');
+          }
+        },
+        (err) => {
+          console.warn('syncConfig resetHour listener error:', err);
+        },
+      ),
+    );
+  }
+
+  if (syncCode && SYNC_CODE_RE.test(syncCode)) {
+    try {
+      const aDb = getAufgabenlisteDb();
+      const settingsRef = doc(aDb, 'dailySyncSettings', syncCode);
+      unsubs.push(
+        onSnapshot(
+          settingsRef,
+          (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            const hour = normalizeResetHour(data?.resetHour);
+            const updatedAt = typeof data?.resetHourUpdatedAt === 'string' ? data.resetHourUpdatedAt : '';
+            if (hour !== null && updatedAt) {
+              onRemoteResetHour(hour, updatedAt, 'aufgabenliste');
+            }
+          },
+          (err) => {
+            console.warn('Aufgabenliste resetHour listener error:', err);
+          },
+        ),
+      );
+    } catch (err) {
+      console.warn('Aufgabenliste secondary app init error:', err);
+    }
+  }
+
+  return () => {
+    for (const unsub of unsubs) {
+      try {
+        unsub();
+      } catch {
+        // ignore cleanup errors
+      }
+    }
+  };
+}
+
 export async function pushDailySyncNow(
   uid: string,
   syncCode: string,
@@ -133,23 +267,27 @@ export async function pushDailySyncNow(
   const streakDays = clampInt(stats.streakDays, 0, 100000);
   const updatedAt = new Date().toISOString();
 
-  await setDoc(
-    doc(db, 'dailySync', syncCode),
-    {
-      ownerUid: uid,
-      [appKey]: {
-        date: stats.date,
-        answered,
-        correct,
-        goal,
-        completed: answered >= goal,
-        streakDays,
-        updatedAt,
-      },
+  const payload: Record<string, unknown> = {
+    ownerUid: uid,
+    [appKey]: {
+      date: stats.date,
+      answered,
+      correct,
+      goal,
+      completed: answered >= goal,
+      streakDays,
       updatedAt,
     },
-    { merge: true },
-  );
+    updatedAt,
+  };
+
+  const resetUpdatedAt = loadDailyResetHourUpdatedAt();
+  if (resetUpdatedAt) {
+    payload.resetHour = loadDailyResetHour();
+    payload.resetHourUpdatedAt = resetUpdatedAt;
+  }
+
+  await setDoc(doc(db, 'dailySync', syncCode), payload, { merge: true });
 }
 
 export function scheduleDailySyncPush(

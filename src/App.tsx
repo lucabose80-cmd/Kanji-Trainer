@@ -36,8 +36,16 @@ import {
   loadCachedSyncCode,
   pushDailySyncNow,
   rotateDailySyncCode,
+  pushResetHourToNihongo,
   scheduleDailySyncPush,
+  subscribeSharedResetHour,
 } from './utils/dailySyncWriter';
+import {
+  loadDailyResetHour,
+  loadDailyResetHourUpdatedAt,
+  saveDailyResetHourLocal,
+} from './utils/resetHour';
+import { getTodayKey, normalizeRollover } from './utils/storage';
 import {
   checkOtaUpdate,
   initOfflineFirstOtaUpdater,
@@ -73,6 +81,21 @@ export function App() {
   const [apkUpdate, setApkUpdate] = useState<ApkUpdateInfo | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [dailySyncCode, setDailySyncCode] = useState<string | null>(() => loadCachedSyncCode());
+  const [resetHour, setResetHour] = useState<number>(() => loadDailyResetHour());
+
+  useEffect(() => {
+    if (!user?.uid) return undefined;
+    return subscribeSharedResetHour(user.uid, dailySyncCode, (hour, updatedAt, source) => {
+      if (updatedAt > loadDailyResetHourUpdatedAt()) {
+        saveDailyResetHourLocal(hour, updatedAt);
+        setResetHour(hour);
+        setState((prev) => normalizeRollover(prev));
+        if (source === 'aufgabenliste') {
+          void pushResetHourToNihongo(user.uid, dailySyncCode, hour, updatedAt);
+        }
+      }
+    });
+  }, [user?.uid, dailySyncCode]);
   const dismissedApkSessionRef = useRef<string | null>(null);
   const lastResumeCheckRef = useRef<number>(0);
 
@@ -360,6 +383,21 @@ export function App() {
         learnedCount={learnedArray.length}
         lastSyncedAt={state.lastSyncedAt}
         dailySyncCode={dailySyncCode}
+        resetHour={resetHour}
+        onChangeResetHour={(nextHour) => {
+          const nowIso = new Date().toISOString();
+          saveDailyResetHourLocal(nextHour, nowIso);
+          setResetHour(nextHour);
+          setState((prev) => {
+            if (prev.todayStats.answered === 0) {
+              return { ...prev, todayStats: { ...prev.todayStats, date: getTodayKey() } };
+            }
+            return prev;
+          });
+          if (user) {
+            void pushResetHourToNihongo(user.uid, dailySyncCode, nextHour, nowIso);
+          }
+        }}
         onRotateDailySyncCode={async () => {
           if (!user) return;
           const nextCode = await rotateDailySyncCode(user.uid, dailySyncCode);
