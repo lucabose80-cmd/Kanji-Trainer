@@ -6,7 +6,11 @@ import crypto from 'node:crypto';
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const BUNDLE_NAME = 'ota-bundle.zip';
 const MANIFEST_NAME = 'ota-manifest.json';
-const BASE_URL = process.env.OTA_BASE_URL || 'https://kanji-trainer.vercel.app';
+const BASE_URL =
+  process.env.OTA_BASE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://kanji-trainer.vercel.app');
 
 const crcTable = new Uint32Array(256);
 for (let n = 0; n < 256; n += 1) {
