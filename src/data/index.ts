@@ -18,7 +18,10 @@ export const KANJI_CATEGORIES: KanjiCategory[] = [
   { id: 'society', labelDe: 'Alltag & Gesellschaft', labelJp: '社会' },
 ];
 
-export const KANJI_LIST: KanjiEntry[] = [...KANJI_N5, ...KANJI_N4, ...KANJI_EXTRA];
+const extraN5 = KANJI_EXTRA.filter((k) => k.level === 'N5').sort((a, b) => a.strokes - b.strokes);
+const extraN4 = KANJI_EXTRA.filter((k) => k.level === 'N4').sort((a, b) => a.strokes - b.strokes);
+
+export const KANJI_LIST: KanjiEntry[] = [...KANJI_N5, ...extraN5, ...KANJI_N4, ...extraN4];
 
 export const KANJI_BY_CHAR = new Map<string, KanjiEntry>(
   KANJI_LIST.map((k) => [k.char, k]),

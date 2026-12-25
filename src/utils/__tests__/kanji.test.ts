@@ -47,4 +47,16 @@ describe('kanjiSession & romaji', () => {
     expect(session.length).toBe(8);
     expect(convertRomajiToHiragana('nihongo')).toBe('にほんご');
   });
+
+  it('starts strictly in logical curriculum order on empty progress', () => {
+    expect(
+      buildKanjiSession({ mode: 'daily', levelFilter: 'all', count: 8 }, {}).map((c) => c.char),
+    ).toEqual(['一', '二', '三', '四', '五', '六', '七', '八']);
+    expect(
+      buildKanjiSession({ mode: 'category', categoryId: 'basics', levelFilter: 'all', count: 8 }, {}).map((c) => c.char),
+    ).toEqual(['一', '二', '三', '四', '五', '六', '七', '八']);
+    expect(
+      buildKanjiSession({ mode: 'category', categoryId: 'time', levelFilter: 'all', count: 5 }, {}).map((c) => c.char),
+    ).toEqual(['日', '月', '年', '時', '間']);
+  });
 });

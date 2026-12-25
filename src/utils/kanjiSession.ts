@@ -103,24 +103,36 @@ export function buildKanjiSession(
     ];
   }
 
-  const weakOrDue = shuffle(
-    pool.filter((k) => {
+  const weakOrDue = pool
+    .filter((k) => {
       const p = getKanjiProgress(progressMap, k.char);
       return isKanjiWeak(p) || isKanjiDue(p, now);
-    }),
-  );
-  const fresh = shuffle(
-    pool.filter((k) => {
-      const p = getKanjiProgress(progressMap, k.char);
-      return p.correctCount === 0 && p.wrongCount === 0 && !p.manualLearned;
-    }),
-  );
-  const rest = shuffle(
-    pool.filter((k) => {
+    })
+    .sort((a, b) => {
+      const pa = getKanjiProgress(progressMap, a.char);
+      const pb = getKanjiProgress(progressMap, b.char);
+      if (pa.srsStage !== pb.srsStage) return pa.srsStage - pb.srsStage;
+      const ta = pa.nextDueAt ? new Date(pa.nextDueAt).getTime() : 0;
+      const tb = pb.nextDueAt ? new Date(pb.nextDueAt).getTime() : 0;
+      return ta - tb;
+    });
+  const fresh = pool.filter((k) => {
+    const p = getKanjiProgress(progressMap, k.char);
+    return p.correctCount === 0 && p.wrongCount === 0 && !p.manualLearned;
+  });
+  const rest = pool
+    .filter((k) => {
       const p = getKanjiProgress(progressMap, k.char);
       return !isKanjiWeak(p) && !isKanjiDue(p, now) && (p.correctCount > 0 || p.wrongCount > 0 || p.manualLearned);
-    }),
-  );
+    })
+    .sort((a, b) => {
+      const pa = getKanjiProgress(progressMap, a.char);
+      const pb = getKanjiProgress(progressMap, b.char);
+      const ta = pa.lastPracticedAt ? new Date(pa.lastPracticedAt).getTime() : 0;
+      const tb = pb.lastPracticedAt ? new Date(pb.lastPracticedAt).getTime() : 0;
+      if (ta !== tb) return ta - tb;
+      return pa.srsStage - pb.srsStage;
+    });
 
   const selected = [...weakOrDue, ...fresh, ...rest].slice(0, count);
   const typesCycle: KanjiQuizType[] = ['meaning', 'reading', 'context', 'draw'];
