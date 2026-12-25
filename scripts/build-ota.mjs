@@ -10,7 +10,7 @@ const BASE_URL =
   process.env.OTA_BASE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://kanji-trainer.vercel.app');
+    : 'https://kanji-trainer-fawn.vercel.app');
 
 const crcTable = new Uint32Array(256);
 for (let n = 0; n < 256; n += 1) {
