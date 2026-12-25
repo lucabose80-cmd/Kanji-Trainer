@@ -32,6 +32,13 @@ import {
   scheduleKnownKanjiSync,
 } from './utils/knownKanjiWriter';
 import {
+  ensureDailySyncCode,
+  loadCachedSyncCode,
+  pushDailySyncNow,
+  rotateDailySyncCode,
+  scheduleDailySyncPush,
+} from './utils/dailySyncWriter';
+import {
   checkOtaUpdate,
   initOfflineFirstOtaUpdater,
   isNativeAndroid,
@@ -65,6 +72,7 @@ export function App() {
   const [otaUpdate, setOtaUpdate] = useState<OtaCheckResult | null>(null);
   const [apkUpdate, setApkUpdate] = useState<ApkUpdateInfo | null>(null);
   const [user, setUser] = useState<User | null>(null);
+  const [dailySyncCode, setDailySyncCode] = useState<string | null>(() => loadCachedSyncCode());
   const dismissedApkSessionRef = useRef<string | null>(null);
   const lastResumeCheckRef = useRef<number>(0);
 
@@ -79,6 +87,7 @@ export function App() {
   }, [state.settings.colorScheme]);
 
   // Listen for Firebase Auth and sync both knownKanji & knownVocab
+  // Listen for Firebase Auth and merge remote knownKanji + ensure daily sync code on sign-in
   useEffect(() => {
     let unsubVocab: (() => void) | null = null;
     const unsub = onAuthStateChanged(auth, (nextUser) => {
@@ -106,6 +115,11 @@ export function App() {
             vocabKnowledge: mergeRemoteKnownVocab(prev.vocabKnowledge, payload),
           }));
         });
+        void ensureDailySyncCode(nextUser.uid)
+          .then((code) => setDailySyncCode(code))
+          .catch((err) => console.warn('Daily sync code init deferred:', err));
+      } else {
+        setDailySyncCode(null);
       }
     });
     return () => {
@@ -124,6 +138,24 @@ export function App() {
   useEffect(() => {
     scheduleKnownVocabSync(user?.uid ?? null, state.vocabKnowledge);
   }, [user?.uid, state.vocabKnowledge]);
+  // Debounced push of today's progress to dailySync/{syncCode} for Aufgabenliste
+  useEffect(() => {
+    scheduleDailySyncPush(user?.uid ?? null, dailySyncCode, 'kanji', {
+      date: state.todayStats.date,
+      answered: state.todayStats.answered,
+      correct: state.todayStats.correct,
+      goal: state.settings.dailyGoal,
+      streakDays: state.streakDays,
+    });
+  }, [
+    user?.uid,
+    dailySyncCode,
+    state.todayStats.date,
+    state.todayStats.answered,
+    state.todayStats.correct,
+    state.settings.dailyGoal,
+    state.streakDays,
+  ]);
 
   // Sync theme across tabs
   useEffect(() => {
@@ -322,10 +354,32 @@ export function App() {
         user={user}
         learnedCount={learnedArray.length}
         lastSyncedAt={state.lastSyncedAt}
+        dailySyncCode={dailySyncCode}
+        onRotateDailySyncCode={async () => {
+          if (!user) return;
+          const nextCode = await rotateDailySyncCode(user.uid, dailySyncCode);
+          setDailySyncCode(nextCode);
+          await pushDailySyncNow(user.uid, nextCode, 'kanji', {
+            date: state.todayStats.date,
+            answered: state.todayStats.answered,
+            correct: state.todayStats.correct,
+            goal: state.settings.dailyGoal,
+            streakDays: state.streakDays,
+          });
+        }}
         onSyncNow={async () => {
           if (!user) return;
           const ts = await pushKnownKanjiNow(user.uid, learnedArray);
           await pushKnownVocabNow(user.uid, state.vocabKnowledge);
+          if (dailySyncCode) {
+            await pushDailySyncNow(user.uid, dailySyncCode, 'kanji', {
+              date: state.todayStats.date,
+              answered: state.todayStats.answered,
+              correct: state.todayStats.correct,
+              goal: state.settings.dailyGoal,
+              streakDays: state.streakDays,
+            });
+          }
           setState((prev) => ({ ...prev, lastSyncedAt: ts }));
         }}
         onSignInEmail={async (email, pass, isReg) => {

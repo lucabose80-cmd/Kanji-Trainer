@@ -17,6 +17,8 @@ interface SettingsDialogProps {
   user: User | null;
   learnedCount: number;
   lastSyncedAt: string | null;
+  dailySyncCode: string | null;
+  onRotateDailySyncCode: () => Promise<void>;
   onSyncNow: () => Promise<void>;
   onSignInEmail: (email: string, pass: string, isRegister: boolean) => Promise<void>;
   onSignInGoogle: () => Promise<void>;
@@ -35,6 +37,8 @@ export function SettingsDialog({
   user,
   learnedCount,
   lastSyncedAt,
+  dailySyncCode,
+  onRotateDailySyncCode,
   onSyncNow,
   onSignInEmail,
   onSignInGoogle,
@@ -44,6 +48,7 @@ export function SettingsDialog({
   const [authEmail, setAuthEmail] = useState('');
   const [authPass, setAuthPass] = useState('');
   const [authMsg, setAuthMsg] = useState<string | null>(null);
+  const [copiedSync, setCopiedSync] = useState(false);
   const [busy, setBusy] = useState(false);
   const systemDark = getSystemPrefersDark();
 
@@ -193,6 +198,48 @@ export function SettingsDialog({
             </div>
           )}
           {authMsg && <div className="muted" style={{ fontSize: '0.8rem' }}>{authMsg}</div>}
+          {user && (
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <strong style={{ fontSize: '0.82rem' }}>Aufgabenliste-Sync-Code</strong>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ minHeight: 30, padding: '0 10px', fontSize: '0.76rem' }}
+                    disabled={!dailySyncCode}
+                    onClick={() => {
+                      if (!dailySyncCode) return;
+                      void navigator.clipboard?.writeText(dailySyncCode).then(() => {
+                        setCopiedSync(true);
+                        setTimeout(() => setCopiedSync(false), 2000);
+                      });
+                    }}
+                  >
+                    {copiedSync ? 'Kopiert ✓' : 'Kopieren'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    style={{ minHeight: 30, padding: '0 8px', fontSize: '0.76rem' }}
+                    onClick={() => {
+                      if (window.confirm('Neuen Sync-Code erzeugen? Der alte Code in der Aufgabenliste muss dann aktualisiert werden.')) {
+                        void onRotateDailySyncCode();
+                      }
+                    }}
+                  >
+                    Neu
+                  </button>
+                </div>
+              </div>
+              <code style={{ fontSize: '0.76rem', wordBreak: 'break-all', opacity: 0.9 }}>
+                {dailySyncCode || 'Wird erstellt…'}
+              </code>
+              <span className="muted" style={{ fontSize: '0.74rem' }}>
+                Einmalig in Aufgabenliste → Einstellungen einfügen (gilt automatisch für Kanji- &amp; Bunpou-Trainer gemeinsam).
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
