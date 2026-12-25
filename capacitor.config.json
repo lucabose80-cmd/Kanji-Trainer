@@ -8,6 +8,10 @@
   "plugins": {
     "CapacitorUpdater": {
       "autoUpdate": false
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
     }
   }
 }

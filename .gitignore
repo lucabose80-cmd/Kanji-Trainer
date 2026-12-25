@@ -1,6 +1,7 @@
 node_modules
 dist
 android/app/release.keystore
+android/app/google-services.json
 android/app/build
 android/.gradle
 .DS_Store
