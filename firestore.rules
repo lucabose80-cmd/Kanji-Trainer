@@ -102,6 +102,10 @@ service cloud.firestore {
              hasRequiredFields(['known', 'learning', 'updatedAt']) &&
              isValidList(data.known, 3000) &&
              isValidList(data.learning, 3000) &&
+             data.updatedAt is string &&
+             data.updatedAt.size() <= 40;
+    }
+
     function isValidSyncConfig(data) {
       return hasOnlyAllowedFields(['syncCode', 'updatedAt']) &&
              hasRequiredFields(['syncCode', 'updatedAt']) &&
