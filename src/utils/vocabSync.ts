@@ -1,0 +1,175 @@
+import { doc, onSnapshot, setDoc, Unsubscribe } from 'firebase/firestore';
+import { KANJI_LIST } from '../data';
+import { db } from '../firebase';
+import { JlptLevel, VocabProgress } from '../types/kanji';
+
+export const KNOWN_VOCAB_CACHE_KEY = 'known_vocab_cache';
+
+export interface KanjiVocabItem {
+  jp: string;
+  reading: string;
+  de: string;
+  level: JlptLevel;
+  sourceChar: string;
+}
+
+export const KANJI_VOCAB_LIST: KanjiVocabItem[] = (() => {
+  const map = new Map<string, KanjiVocabItem>();
+  for (const entry of KANJI_LIST) {
+    for (const w of entry.words) {
+      if (!map.has(w.jp)) {
+        map.set(w.jp, {
+          jp: w.jp,
+          reading: w.reading,
+          de: w.de,
+          level: entry.level,
+          sourceChar: entry.char,
+        });
+      }
+    }
+  }
+  return Array.from(map.values());
+})();
+
+export interface KnownVocabPayload {
+  known: string[];
+  learning: string[];
+  updatedAt: string;
+}
+
+let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+export function getVocabProgress(
+  map: Record<string, VocabProgress>,
+  key: string,
+): VocabProgress {
+  return (
+    map[key] ?? {
+      exposures: 0,
+      lookups: 0,
+      known: false,
+      lastSeenAt: null,
+    }
+  );
+}
+
+export function isVocabKnown(map: Record<string, VocabProgress>, key: string): boolean {
+  const entry = map[key];
+  if (!entry) return false;
+  return entry.known || (entry.exposures >= 3 && entry.lookups === 0);
+}
+
+export function countKnownVocab(map: Record<string, VocabProgress>): number {
+  return Object.keys(map).filter((k) => isVocabKnown(map, k)).length;
+}
+
+export function setVocabKnownManual(
+  map: Record<string, VocabProgress>,
+  key: string,
+  known: boolean,
+): Record<string, VocabProgress> {
+  const prev = getVocabProgress(map, key);
+  return {
+    ...map,
+    [key]: {
+      ...prev,
+      known,
+      lookups: known ? 0 : prev.lookups,
+      exposures: known ? Math.max(prev.exposures, 3) : 0,
+      lastSeenAt: new Date().toISOString(),
+    },
+  };
+}
+
+export function extractKnownAndLearningLists(
+  vocabKnowledge: Record<string, VocabProgress>,
+): { known: string[]; learning: string[] } {
+  const known = new Set<string>();
+  const learning = new Set<string>();
+  for (const [key, entry] of Object.entries(vocabKnowledge)) {
+    if (isVocabKnown(vocabKnowledge, key)) known.add(key);
+    else if (entry.exposures > 0 || entry.lookups > 0) learning.add(key);
+  }
+  return { known: Array.from(known).sort(), learning: Array.from(learning).sort() };
+}
+
+export function mergeRemoteKnownVocab(
+  local: Record<string, VocabProgress>,
+  remote: KnownVocabPayload,
+): Record<string, VocabProgress> {
+  const next = { ...local };
+  const now = remote.updatedAt || new Date().toISOString();
+  for (const key of remote.known) {
+    const prev = next[key];
+    next[key] = {
+      exposures: Math.max(prev?.exposures ?? 0, 3),
+      lookups: 0,
+      known: true,
+      lastSeenAt: prev?.lastSeenAt ?? now,
+    };
+  }
+  for (const key of remote.learning) {
+    if (next[key]?.known) continue;
+    const prev = next[key];
+    next[key] = {
+      exposures: Math.max(prev?.exposures ?? 0, 1),
+      lookups: prev?.lookups ?? 0,
+      known: false,
+      lastSeenAt: prev?.lastSeenAt ?? now,
+    };
+  }
+  return next;
+}
+
+export function subscribeKnownVocab(
+  uid: string,
+  onChange: (payload: KnownVocabPayload) => void,
+): Unsubscribe {
+  return onSnapshot(doc(db, 'users', uid, 'shared', 'knownVocab'), (snap) => {
+    if (!snap.exists()) return;
+    const data = snap.data();
+    onChange({
+      known: Array.isArray(data.known) ? data.known.filter((x): x is string => typeof x === 'string') : [],
+      learning: Array.isArray(data.learning) ? data.learning.filter((x): x is string => typeof x === 'string') : [],
+      updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : new Date().toISOString(),
+    });
+  });
+}
+
+export async function pushKnownVocabNow(
+  uid: string,
+  vocabKnowledge: Record<string, VocabProgress>,
+): Promise<string> {
+  const { known, learning } = extractKnownAndLearningLists(vocabKnowledge);
+  const updatedAt = new Date().toISOString();
+  const payload: KnownVocabPayload = { known, learning, updatedAt };
+  try {
+    localStorage.setItem(KNOWN_VOCAB_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // ignore
+  }
+  await setDoc(doc(db, 'users', uid, 'shared', 'knownVocab'), payload, { merge: true });
+  return updatedAt;
+}
+
+export function scheduleKnownVocabSync(
+  uid: string | null,
+  vocabKnowledge: Record<string, VocabProgress>,
+): void {
+  const { known, learning } = extractKnownAndLearningLists(vocabKnowledge);
+  try {
+    localStorage.setItem(
+      KNOWN_VOCAB_CACHE_KEY,
+      JSON.stringify({ known, learning, updatedAt: new Date().toISOString() }),
+    );
+  } catch {
+    // ignore
+  }
+  if (!uid) return;
+  if (debounceTimer) clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    void pushKnownVocabNow(uid, vocabKnowledge).catch((err) =>
+      console.warn('Kanji vocab sync deferred:', err),
+    );
+  }, 800);
+}

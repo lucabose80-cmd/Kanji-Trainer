@@ -39,8 +39,18 @@ export interface DailyStats {
 
 export type ColorSchemePreference = 'system' | 'light' | 'dark';
 
+export type VocabHelpMode = 'dynamic' | 'always' | 'off';
+
+export interface VocabProgress {
+  exposures: number;
+  lookups: number;
+  known: boolean;
+  lastSeenAt: string | null;
+}
+
 export interface AppSettings {
   romajiConverterEnabled: boolean;
+  vocabHelpMode: VocabHelpMode;
   dailyGoal: number;
   levelFilter: 'all' | JlptLevel;
   colorScheme: ColorSchemePreference;
@@ -49,6 +59,7 @@ export interface AppSettings {
 export interface UserState {
   version: number;
   progress: Record<string, KanjiProgress>;
+  vocabKnowledge: Record<string, VocabProgress>;
   streakDays: number;
   lastActiveDate: string | null;
   todayStats: DailyStats;

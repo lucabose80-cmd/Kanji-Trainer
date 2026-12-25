@@ -19,6 +19,7 @@ export function createDefaultState(): UserState {
   return {
     version: 1,
     progress: {},
+    vocabKnowledge: {},
     streakDays: 0,
     lastActiveDate: null,
     todayStats: { date: getTodayKey(), answered: 0, correct: 0 },
@@ -27,6 +28,7 @@ export function createDefaultState(): UserState {
     lastSyncedAt: null,
     settings: {
       romajiConverterEnabled: true,
+      vocabHelpMode: 'dynamic',
       dailyGoal: 10,
       levelFilter: 'all',
       colorScheme: 'system',
@@ -58,6 +60,7 @@ export function loadUserState(): UserState {
       ...defaults,
       ...parsed,
       progress: parsed.progress ?? {},
+      vocabKnowledge: parsed.vocabKnowledge ?? {},
       todayStats: parsed.todayStats ?? defaults.todayStats,
       settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
     });

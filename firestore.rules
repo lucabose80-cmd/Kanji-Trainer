@@ -13,6 +13,13 @@ rules_version = '2';
 //   - minLevel: string (required, enum: 'learned' | 'familiar' | 'mastered') - minimum mastery threshold
 //   - updatedAt: string (required, max 40 chars) - ISO 8601 timestamp string
 //
+// Document: users/{uid}/shared/knownVocab
+// Description: Synced lists of known and learning vocabulary shared between both apps.
+// Fields:
+//   - known: list (required, max 3000 items) - known vocabulary entries
+//   - learning: list (required, max 3000 items) - vocabulary entries currently being learned
+//   - updatedAt: string (required, max 40 chars) - ISO 8601 timestamp string
+//
 // Collection: users/{uid}/apps/{appId}
 // Document ID: appId in ['bunpou-trainer', 'kanji-trainer']
 // Description: Optional owner-only app state backup documents.
@@ -72,6 +79,15 @@ service cloud.firestore {
              data.updatedAt.size() <= 40;
     }
 
+    function isValidKnownVocab(data) {
+      return hasOnlyAllowedFields(['known', 'learning', 'updatedAt']) &&
+             hasRequiredFields(['known', 'learning', 'updatedAt']) &&
+             isValidList(data.known, 3000) &&
+             isValidList(data.learning, 3000) &&
+             data.updatedAt is string &&
+             data.updatedAt.size() <= 40;
+    }
+
     function isValidAppBackup(data) {
       return data.keys().size() <= 20;
     }
@@ -84,6 +100,13 @@ service cloud.firestore {
     match /users/{uid}/shared/knownKanji {
       allow read: if isOwner(uid);
       allow create, update: if isOwner(uid) && isValidKnownKanji(request.resource.data);
+      allow delete: if isOwner(uid);
+    }
+
+    // Shared known-vocab sync document
+    match /users/{uid}/shared/knownVocab {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidKnownVocab(request.resource.data);
       allow delete: if isOwner(uid);
     }
 
