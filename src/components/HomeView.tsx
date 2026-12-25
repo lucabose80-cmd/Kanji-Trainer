@@ -1,0 +1,104 @@
+import { CheckCircle2, Flame, PenTool, Play, Target } from 'lucide-react';
+import { KANJI_CATEGORIES, KANJI_LIST } from '../data';
+import { JlptLevel, KanjiCategoryId, UserState } from '../types/kanji';
+import { getLearnedKanjiArray } from '../utils/kanjiSession';
+
+interface HomeViewProps {
+  state: UserState;
+  onChangeLevel: (lvl: 'all' | JlptLevel) => void;
+  onStartDaily: () => void;
+  onStartDraw: () => void;
+  onStartWeak: () => void;
+  onStartCategory: (id: KanjiCategoryId) => void;
+}
+
+export function HomeView({
+  state,
+  onChangeLevel,
+  onStartDaily,
+  onStartDraw,
+  onStartWeak,
+  onStartCategory,
+}: HomeViewProps) {
+  const { levelFilter, dailyGoal } = state.settings;
+  const learnedCount = getLearnedKanjiArray(state.progress).length;
+  const goalPct = Math.min(100, Math.round((state.todayStats.answered / Math.max(1, dailyGoal)) * 100));
+
+  return (
+    <div className="stack">
+      <section className="card stack">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <span className="eyebrow">JLPT N5 &amp; N4 · Zeichen &amp; Sync</span>
+          <div className="segmented" role="group" aria-label="Level filtern">
+            {(['all', 'N5', 'N4'] as const).map((lvl) => (
+              <button key={lvl} type="button" className={levelFilter === lvl ? 'active' : ''} onClick={() => onChangeLevel(lvl)}>
+                {lvl === 'all' ? 'Alle' : lvl}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h1>Kanji lesen, schreiben &amp; merken</h1>
+          <p className="muted" style={{ marginTop: 6 }}>
+            Gelernte Kanji werden automatisch mit deinem Bunpou-Trainer synchronisiert.
+          </p>
+        </div>
+
+        <div className="stats-row">
+          <div className="stat-tile">
+            <div className="stat-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Flame size={18} color="var(--hanko)" /> {state.streakDays}
+            </div>
+            <div className="stat-label">Streak (Tage)</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-value">{state.todayStats.answered}/{dailyGoal}</div>
+            <div className="stat-label">Heute geübt</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <CheckCircle2 size={18} color="var(--matcha)" /> {learnedCount}/{KANJI_LIST.length}
+            </div>
+            <div className="stat-label">Gelernt</div>
+          </div>
+        </div>
+
+        <div className="progress-track">
+          <div className="progress-fill" style={{ width: `${goalPct}%` }} />
+        </div>
+
+        <button type="button" className="btn-primary" onClick={onStartDaily}>
+          <Play size={18} /> Tages-Session starten ({dailyGoal} Kanji)
+        </button>
+      </section>
+
+      <section className="quick-actions">
+        <button type="button" className="quick-card" onClick={onStartDraw}>
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <PenTool size={16} color="var(--accent)" /> Zeichen-Übung
+          </strong>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>Striche frei auf dem Pad üben</span>
+        </button>
+        <button type="button" className="quick-card" onClick={onStartWeak}>
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Target size={16} color="var(--hanko)" /> Schwächen-Drill
+          </strong>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>Fällige &amp; schwierige Kanji</span>
+        </button>
+      </section>
+
+      <section className="stack" style={{ gap: 10 }}>
+        <h2>Nach Thema üben</h2>
+        <div className="cat-grid">
+          {KANJI_CATEGORIES.map((cat) => (
+            <button key={cat.id} type="button" className="cat-card" onClick={() => onStartCategory(cat.id)}>
+              <span className="cat-jp">{cat.labelJp}</span>
+              <strong>{cat.labelDe}</strong>
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

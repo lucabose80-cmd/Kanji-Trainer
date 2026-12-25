@@ -1,0 +1,231 @@
+import { User } from 'firebase/auth';
+import { useState } from 'react';
+import { APP_VERSION } from '../data/appMeta';
+import { AppSettings, ColorSchemePreference } from '../types/kanji';
+import { getSystemPrefersDark } from '../utils/theme';
+import { ModalDialog } from './ModalDialog';
+
+interface SettingsDialogProps {
+  open: boolean;
+  onClose: () => void;
+  settings: AppSettings;
+  onUpdateSettings: (patch: Partial<AppSettings>) => void;
+  onExportBackup: () => void;
+  onImportBackup: (json: string) => void;
+  onResetProgress: () => void;
+  onCheckUpdates: () => Promise<string>;
+  user: User | null;
+  learnedCount: number;
+  lastSyncedAt: string | null;
+  onSyncNow: () => Promise<void>;
+  onSignInEmail: (email: string, pass: string, isRegister: boolean) => Promise<void>;
+  onSignInGoogle: () => Promise<void>;
+  onSignOut: () => Promise<void>;
+}
+
+export function SettingsDialog({
+  open,
+  onClose,
+  settings,
+  onUpdateSettings,
+  onExportBackup,
+  onImportBackup,
+  onResetProgress,
+  onCheckUpdates,
+  user,
+  learnedCount,
+  lastSyncedAt,
+  onSyncNow,
+  onSignInEmail,
+  onSignInGoogle,
+  onSignOut,
+}: SettingsDialogProps) {
+  const [updateMsg, setUpdateMsg] = useState<string | null>(null);
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPass, setAuthPass] = useState('');
+  const [authMsg, setAuthMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const systemDark = getSystemPrefersDark();
+
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      onImportBackup(await file.text());
+      setUpdateMsg('Backup importiert.');
+    } catch {
+      setUpdateMsg('Backup konnte nicht gelesen werden.');
+    }
+    e.target.value = '';
+  };
+
+  const handleAuth = async (isRegister: boolean) => {
+    if (!authEmail.trim() || !authPass.trim()) {
+      setAuthMsg('Bitte E-Mail und Passwort eingeben.');
+      return;
+    }
+    setBusy(true);
+    setAuthMsg(null);
+    try {
+      await onSignInEmail(authEmail.trim(), authPass, isRegister);
+      setAuthPass('');
+      setAuthMsg(isRegister ? 'Konto erstellt und synchronisiert.' : 'Angemeldet.');
+    } catch (err) {
+      setAuthMsg(err instanceof Error ? err.message : 'Anmeldung fehlgeschlagen.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <ModalDialog open={open} onClose={onClose} title="Einstellungen">
+      <div>
+        <div className="setting-row">
+          <div>
+            <strong>Romaji → Hiragana</strong>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>Bei Lesungs-Abfragen</div>
+          </div>
+          <button
+            type="button"
+            className="pill-toggle"
+            aria-pressed={settings.romajiConverterEnabled}
+            onClick={() => onUpdateSettings({ romajiConverterEnabled: !settings.romajiConverterEnabled })}
+          >
+            {settings.romajiConverterEnabled ? 'An' : 'Aus'}
+          </button>
+        </div>
+
+        <div className="setting-row" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <strong>Erscheinungsbild</strong>
+          <div className="segmented" style={{ width: '100%' }}>
+            {(
+              [
+                { id: 'system', label: `System (${systemDark ? 'Dunkel' : 'Hell'})` },
+                { id: 'light', label: 'Hell' },
+                { id: 'dark', label: 'Dunkel' },
+              ] as { id: ColorSchemePreference; label: string }[]
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                style={{ flex: 1 }}
+                className={settings.colorScheme === opt.id ? 'active' : ''}
+                onClick={() => onUpdateSettings({ colorScheme: opt.id })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="setting-row">
+          <div>
+            <strong>Tagesziel</strong>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>Kanji pro Session</div>
+          </div>
+          <div className="segmented">
+            {[6, 10, 15, 20].map((goal) => (
+              <button key={goal} type="button" className={settings.dailyGoal === goal ? 'active' : ''} onClick={() => onUpdateSettings({ dailyGoal: goal })}>
+                {goal}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="stack" style={{ gap: 8 }}>
+        <div className="eyebrow">Kanji-Sync (Bunpou-Trainer)</div>
+        <div className="auth-box">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+            <span className="sync-pill">{learnedCount} gelernte Kanji</span>
+            {lastSyncedAt && (
+              <span className="muted" style={{ fontSize: '0.75rem' }}>
+                Sync: {new Date(lastSyncedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+              </span>
+            )}
+          </div>
+
+          {user ? (
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span className="muted" style={{ fontSize: '0.84rem' }}>{user.email}</span>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ minHeight: 36, fontSize: '0.8rem', padding: '0 12px' }}
+                  onClick={() => {
+                    setAuthMsg('Synchronisiere …');
+                    void onSyncNow()
+                      .then(() => setAuthMsg('Mit Bunpou-Trainer synchronisiert!'))
+                      .catch((e) => setAuthMsg(e instanceof Error ? e.message : 'Sync fehlgeschlagen.'));
+                  }}
+                >
+                  Jetzt syncen
+                </button>
+                <button type="button" className="btn-secondary" style={{ minHeight: 36, fontSize: '0.8rem' }} onClick={() => void onSignOut()}>
+                  Abmelden
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="stack" style={{ gap: 8 }}>
+              <input type="email" className="auth-input" placeholder="E-Mail" value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} />
+              <input type="password" className="auth-input" placeholder="Passwort" value={authPass} onChange={(e) => setAuthPass(e.target.value)} />
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button type="button" className="btn-primary" style={{ minHeight: 38, flex: 1 }} disabled={busy} onClick={() => void handleAuth(false)}>Anmelden</button>
+                <button type="button" className="btn-secondary" style={{ minHeight: 38, flex: 1 }} disabled={busy} onClick={() => void handleAuth(true)}>Registrieren</button>
+              </div>
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ minHeight: 38 }}
+                disabled={busy}
+                onClick={() => {
+                  setBusy(true);
+                  onSignInGoogle()
+                    .then(() => setAuthMsg('Mit Google verbunden.'))
+                    .catch((e) => setAuthMsg(e instanceof Error ? e.message : 'Login fehlgeschlagen.'))
+                    .finally(() => setBusy(false));
+                }}
+              >
+                Mit Google anmelden
+              </button>
+            </div>
+          )}
+          {authMsg && <div className="muted" style={{ fontSize: '0.8rem' }}>{authMsg}</div>}
+        </div>
+      </div>
+
+      <div className="stack" style={{ gap: 8 }}>
+        <div className="eyebrow">App &amp; Updates</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span className="muted">Version {APP_VERSION}</span>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ minHeight: 36, fontSize: '0.82rem' }}
+            onClick={async () => {
+              setUpdateMsg('Prüfe …');
+              setUpdateMsg(await onCheckUpdates());
+            }}
+          >
+            Auf Updates prüfen
+          </button>
+        </div>
+        {updateMsg && <div className="muted" style={{ fontSize: '0.82rem' }}>{updateMsg}</div>}
+      </div>
+
+      <div className="stack" style={{ gap: 8 }}>
+        <div className="eyebrow">Backup</div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn-secondary" onClick={onExportBackup}>Exportieren</button>
+          <label className="btn-secondary" style={{ cursor: 'pointer' }}>
+            Importieren
+            <input type="file" accept="application/json" className="visually-hidden" onChange={handleImport} />
+          </label>
+          <button type="button" className="btn-ghost" style={{ color: 'var(--hanko)' }} onClick={onResetProgress}>Zurücksetzen</button>
+        </div>
+      </div>
+    </ModalDialog>
+  );
+}

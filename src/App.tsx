@@ -1,0 +1,282 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { App as CapApp } from '@capacitor/app';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  User,
+} from 'firebase/auth';
+import { BookOpen, Home, Settings } from 'lucide-react';
+import { HomeView } from './components/HomeView';
+import { KanjiDetailDialog } from './components/KanjiDetailDialog';
+import { LibraryView } from './components/LibraryView';
+import { SessionView } from './components/SessionView';
+import { SettingsDialog } from './components/SettingsDialog';
+import { UpdateBanner } from './components/UpdateBanner';
+import { auth, googleProvider } from './firebase';
+import { AppSettings, KanjiEntry, KanjiSessionCard, UserState } from './types/kanji';
+import { ApkUpdateInfo, checkForApkUpdate, dismissApkUpdate } from './utils/apkUpdateCheck';
+import {
+  buildKanjiSession,
+  getLearnedKanjiArray,
+  isKanjiLearned,
+  recordKanjiResult,
+  toggleKanjiLearned,
+} from './utils/kanjiSession';
+import {
+  fetchRemoteKnownKanji,
+  pushKnownKanjiNow,
+  scheduleKnownKanjiSync,
+} from './utils/knownKanjiWriter';
+import {
+  checkOtaUpdate,
+  initOfflineFirstOtaUpdater,
+  isNativeAndroid,
+  notifyNativeAppResumed,
+  OtaCheckResult,
+} from './utils/nativeUpdater';
+import {
+  exportUserStateJson,
+  importUserStateJson,
+  loadUserState,
+  resetUserState,
+  saveUserState,
+} from './utils/storage';
+import { applyColorScheme, COLOR_SCHEME_STORAGE_KEY } from './utils/theme';
+
+type Tab = 'home' | 'library';
+
+export function App() {
+  const [state, setState] = useState<UserState>(() => loadUserState());
+  const [tab, setTab] = useState<Tab>('home');
+  const [activeSession, setActiveSession] = useState<{ cards: KanjiSessionCard[]; startConfig: Parameters<typeof buildKanjiSession>[0] } | null>(null);
+  const [selectedKanji, setSelectedKanji] = useState<KanjiEntry | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [otaUpdate, setOtaUpdate] = useState<OtaCheckResult | null>(null);
+  const [apkUpdate, setApkUpdate] = useState<ApkUpdateInfo | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+
+  const learnedArray = useMemo(() => getLearnedKanjiArray(state.progress), [state.progress]);
+
+  useEffect(() => {
+    saveUserState(state);
+  }, [state]);
+
+  useEffect(() => {
+    applyColorScheme(state.settings.colorScheme);
+  }, [state.settings.colorScheme]);
+
+  // Listen for Firebase Auth and merge remote knownKanji on sign-in
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
+      if (nextUser) {
+        void fetchRemoteKnownKanji(nextUser.uid).then((remoteKanji) => {
+          if (remoteKanji.length === 0) return;
+          setState((prev) => {
+            let next = prev;
+            for (const ch of remoteKanji) {
+              if (!isKanjiLearned(next.progress[ch])) {
+                next = toggleKanjiLearned(next, ch, true);
+              }
+            }
+            return next;
+          });
+        });
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  // Debounced sync to shared users/{uid}/shared/knownKanji whenever learned kanji change
+  useEffect(() => {
+    scheduleKnownKanjiSync(user?.uid ?? null, learnedArray, (ts) => {
+      setState((prev) => (prev.lastSyncedAt === ts ? prev : { ...prev, lastSyncedAt: ts }));
+    });
+  }, [user?.uid, learnedArray]);
+
+  // Sync theme across tabs
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === COLOR_SCHEME_STORAGE_KEY) {
+        const next = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'system';
+        setState((prev) => ({ ...prev, settings: { ...prev.settings, colorScheme: next } }));
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  // OTA & App-Hub APK checks on Android
+  useEffect(() => {
+    if (!isNativeAndroid()) return;
+    void initOfflineFirstOtaUpdater((res) => setOtaUpdate(res));
+    void checkForApkUpdate().then((info) => {
+      if (info) setApkUpdate(info);
+    });
+    const listenerPromise = CapApp.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) {
+        void notifyNativeAppResumed();
+        void checkForApkUpdate().then((info) => {
+          if (info) setApkUpdate(info);
+        });
+      }
+    });
+    return () => {
+      void listenerPromise.then((l) => l.remove());
+    };
+  }, []);
+
+  const updateSettings = useCallback((patch: Partial<AppSettings>) => {
+    setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
+  }, []);
+
+  const startSession = useCallback(
+    (startConfig: Parameters<typeof buildKanjiSession>[0]) => {
+      const cards = buildKanjiSession(startConfig, state.progress);
+      setActiveSession({ cards, startConfig });
+    },
+    [state.progress],
+  );
+
+  const handleToggleLearned = useCallback((char: string, learned: boolean) => {
+    setState((prev) => toggleKanjiLearned(prev, char, learned));
+  }, []);
+
+  const handleCheckUpdates = async (): Promise<string> => {
+    if (!isNativeAndroid()) return 'Im Browser aktualisiert sich die App automatisch über Vercel.';
+    const apk = await checkForApkUpdate({ force: true });
+    if (apk) {
+      setApkUpdate(apk);
+      return `Neue APK verfügbar (${apk.latestVersion || 'Update'}).`;
+    }
+    const ota = await checkOtaUpdate();
+    if (ota.status === 'ready') setOtaUpdate(ota);
+    return ota.message;
+  };
+
+  return (
+    <div className="app-shell">
+      <header className="app-header">
+        <button type="button" className="brand-btn" onClick={() => { setActiveSession(null); setTab('home'); }}>
+          <span className="hanko-logo" aria-hidden="true">漢</span>
+          <span className="brand-name">Kanji-Trainer</span>
+        </button>
+
+        <nav className="header-nav-desktop" aria-label="Hauptnavigation">
+          <button type="button" className={`nav-item ${!activeSession && tab === 'home' ? 'active' : ''}`} onClick={() => { setActiveSession(null); setTab('home'); }}>
+            <Home size={17} /> Start
+          </button>
+          <button type="button" className={`nav-item ${!activeSession && tab === 'library' ? 'active' : ''}`} onClick={() => { setActiveSession(null); setTab('library'); }}>
+            <BookOpen size={17} /> Kanji
+          </button>
+        </nav>
+
+        <div className="header-actions">
+          <button type="button" className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label="Einstellungen öffnen">
+            <Settings size={18} />
+          </button>
+        </div>
+      </header>
+
+      <main className="app-main">
+        <UpdateBanner
+          otaUpdate={otaUpdate}
+          apkUpdate={apkUpdate}
+          onDismissApk={() => {
+            if (apkUpdate) dismissApkUpdate(apkUpdate.versionKey);
+            setApkUpdate(null);
+          }}
+        />
+
+        {activeSession ? (
+          <SessionView
+            cards={activeSession.cards}
+            progressMap={state.progress}
+            romajiEnabled={state.settings.romajiConverterEnabled}
+            onResult={(char, ok) => setState((prev) => recordKanjiResult(prev, char, ok))}
+            onToggleLearned={handleToggleLearned}
+            onExit={() => setActiveSession(null)}
+            onRestart={() => startSession(activeSession.startConfig)}
+          />
+        ) : tab === 'home' ? (
+          <HomeView
+            state={state}
+            onChangeLevel={(lvl) => updateSettings({ levelFilter: lvl })}
+            onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal })}
+            onStartDraw={() => startSession({ mode: 'draw', levelFilter: state.settings.levelFilter, count: 6 })}
+            onStartWeak={() => startSession({ mode: 'weak', levelFilter: state.settings.levelFilter, count: 8 })}
+            onStartCategory={(categoryId) => startSession({ mode: 'category', levelFilter: state.settings.levelFilter, categoryId, count: 8 })}
+          />
+        ) : (
+          <LibraryView state={state} onSelectKanji={setSelectedKanji} />
+        )}
+      </main>
+
+      {!activeSession && (
+        <nav className="bottom-nav" aria-label="Navigation">
+          <button type="button" className={`nav-item ${tab === 'home' ? 'active' : ''}`} onClick={() => setTab('home')}>
+            <Home size={20} /><span>Start</span>
+          </button>
+          <button type="button" className={`nav-item ${tab === 'library' ? 'active' : ''}`} onClick={() => setTab('library')}>
+            <BookOpen size={20} /><span>Kanji</span>
+          </button>
+        </nav>
+      )}
+
+      <KanjiDetailDialog
+        kanji={selectedKanji}
+        learned={selectedKanji ? isKanjiLearned(state.progress[selectedKanji.char]) : false}
+        onClose={() => setSelectedKanji(null)}
+        onToggleLearned={handleToggleLearned}
+        onPracticeSingle={(char) => startSession({ mode: 'single', levelFilter: 'all', singleChar: char })}
+      />
+
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        settings={state.settings}
+        onUpdateSettings={updateSettings}
+        onExportBackup={() => {
+          const blob = new Blob([exportUserStateJson(state)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `kanji-trainer-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        }}
+        onImportBackup={(json) => setState(importUserStateJson(json))}
+        onResetProgress={() => {
+          if (window.confirm('Gesamten Kanji-Fortschritt wirklich zurücksetzen?')) {
+            setState(resetUserState());
+            setSettingsOpen(false);
+          }
+        }}
+        onCheckUpdates={handleCheckUpdates}
+        user={user}
+        learnedCount={learnedArray.length}
+        lastSyncedAt={state.lastSyncedAt}
+        onSyncNow={async () => {
+          if (!user) return;
+          const ts = await pushKnownKanjiNow(user.uid, learnedArray);
+          setState((prev) => ({ ...prev, lastSyncedAt: ts }));
+        }}
+        onSignInEmail={async (email, pass, isReg) => {
+          if (isReg) await createUserWithEmailAndPassword(auth, email, pass);
+          else await signInWithEmailAndPassword(auth, email, pass);
+        }}
+        onSignInGoogle={async () => {
+          await signInWithPopup(auth, googleProvider);
+        }}
+        onSignOut={async () => {
+          await signOut(auth);
+        }}
+      />
+    </div>
+  );
+}
+
+export default App;

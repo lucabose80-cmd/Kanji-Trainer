@@ -1,0 +1,13 @@
+{
+  "appId": "de.lucabose.kanjitrainer",
+  "appName": "Kanji-Trainer",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#161412"
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false
+    }
+  }
+}

@@ -1,0 +1,102 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Shared Firebase project for Bunpou-Trainer and Kanji-Trainer.
+//
+// Document: users/{uid}/shared/knownKanji
+// Description: Synced list of known kanji shared between both apps.
+// Fields:
+//   - kanji: list (required, max 3000 items) - known kanji characters
+//   - minLevel: string (required, enum: 'learned' | 'familiar' | 'mastered') - minimum mastery threshold
+//   - updatedAt: string (required, max 40 chars) - ISO 8601 timestamp string
+//
+// Collection: users/{uid}/apps/{appId}
+// Document ID: appId in ['bunpou-trainer', 'kanji-trainer']
+// Description: Optional owner-only app state backup documents.
+// Fields:
+//   - Flexible backup payload (max 20 top-level keys)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path scoped by uid
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Check if the document contains all required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Check if the document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that a list value is a list and within max size
+    function isValidList(list, maxSize) {
+      return list is list && list.size() <= maxSize;
+    }
+
+    // Validate that an appId is one of the two supported apps
+    function isValidAppId(appId) {
+      return appId in ['bunpou-trainer', 'kanji-trainer'];
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidKnownKanji(data) {
+      return hasOnlyAllowedFields(['kanji', 'minLevel', 'updatedAt']) &&
+             hasRequiredFields(['kanji', 'minLevel', 'updatedAt']) &&
+             isValidList(data.kanji, 3000) &&
+             data.minLevel is string &&
+             data.minLevel in ['learned', 'familiar', 'mastered'] &&
+             data.updatedAt is string &&
+             data.updatedAt.size() <= 40;
+    }
+
+    function isValidAppBackup(data) {
+      return data.keys().size() <= 20;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Shared known-kanji sync document
+    match /users/{uid}/shared/knownKanji {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidKnownKanji(request.resource.data);
+      allow delete: if isOwner(uid);
+    }
+
+    // Optional owner-only app state backup documents
+    match /users/{uid}/apps/{appId} {
+      allow read: if isOwner(uid) && isValidAppId(appId);
+      allow create, update: if isOwner(uid) && isValidAppId(appId) && isValidAppBackup(request.resource.data);
+      allow delete: if isOwner(uid) && isValidAppId(appId);
+    }
+
+    // Default deny-all for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

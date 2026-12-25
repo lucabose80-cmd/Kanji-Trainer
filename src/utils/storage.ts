@@ -1,0 +1,98 @@
+import { UserState } from '../types/kanji';
+
+export const STORAGE_KEY = 'kanji_trainer_state_v1';
+
+export function getTodayKey(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function getYesterdayKey(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return getTodayKey(d);
+}
+
+export function createDefaultState(): UserState {
+  return {
+    version: 1,
+    progress: {},
+    streakDays: 0,
+    lastActiveDate: null,
+    todayStats: { date: getTodayKey(), answered: 0, correct: 0 },
+    totalAnswered: 0,
+    totalCorrect: 0,
+    lastSyncedAt: null,
+    settings: {
+      romajiConverterEnabled: true,
+      dailyGoal: 10,
+      levelFilter: 'all',
+      colorScheme: 'system',
+    },
+  };
+}
+
+function normalizeRollover(state: UserState): UserState {
+  const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  const nextToday =
+    state.todayStats?.date === today
+      ? state.todayStats
+      : { date: today, answered: 0, correct: 0 };
+  let nextStreak = state.streakDays ?? 0;
+  if (state.lastActiveDate && state.lastActiveDate !== today && state.lastActiveDate !== yesterday) {
+    nextStreak = 0;
+  }
+  return { ...state, todayStats: nextToday, streakDays: nextStreak };
+}
+
+export function loadUserState(): UserState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw) as Partial<UserState>;
+    const defaults = createDefaultState();
+    return normalizeRollover({
+      ...defaults,
+      ...parsed,
+      progress: parsed.progress ?? {},
+      todayStats: parsed.todayStats ?? defaults.todayStats,
+      settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
+    });
+  } catch {
+    return createDefaultState();
+  }
+}
+
+export function saveUserState(state: UserState): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore
+  }
+}
+
+export function exportUserStateJson(state: UserState): string {
+  return JSON.stringify(state, null, 2);
+}
+
+export function importUserStateJson(json: string): UserState {
+  const parsed = JSON.parse(json) as Partial<UserState>;
+  if (!parsed || typeof parsed !== 'object' || typeof parsed.progress !== 'object') {
+    throw new Error('Ungültige Backup-Datei.');
+  }
+  const defaults = createDefaultState();
+  return normalizeRollover({
+    ...defaults,
+    ...parsed,
+    settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
+  });
+}
+
+export function resetUserState(): UserState {
+  const fresh = createDefaultState();
+  saveUserState(fresh);
+  return fresh;
+}

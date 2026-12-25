@@ -1,0 +1,203 @@
+import { KANJI_LIST } from '../data';
+import {
+  JlptLevel,
+  KanjiCategoryId,
+  KanjiEntry,
+  KanjiProgress,
+  KanjiQuizType,
+  KanjiSessionCard,
+  UserState,
+} from '../types/kanji';
+import { getTodayKey, getYesterdayKey } from './storage';
+
+const HOUR_MS = 60 * 60 * 1000;
+const INTERVAL_HOURS = [4, 12, 24, 72, 168, 336];
+
+function shuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function getKanjiProgress(
+  map: Record<string, KanjiProgress>,
+  char: string,
+): KanjiProgress {
+  return (
+    map[char] ?? {
+      srsStage: 0,
+      manualLearned: false,
+      correctCount: 0,
+      wrongCount: 0,
+      lastPracticedAt: null,
+      nextDueAt: null,
+    }
+  );
+}
+
+/**
+ * Shared learning threshold for Bunpou-Trainer sync:
+ * A Kanji counts as learned if manually checked OR SRS stage >= 3.
+ */
+export function isKanjiLearned(p?: KanjiProgress): boolean {
+  if (!p) return false;
+  return p.manualLearned || p.srsStage >= 3;
+}
+
+export function getLearnedKanjiArray(map: Record<string, KanjiProgress>): string[] {
+  return Object.entries(map)
+    .filter(([, prog]) => isKanjiLearned(prog))
+    .map(([char]) => char)
+    .sort();
+}
+
+export function isKanjiDue(p: KanjiProgress, now = Date.now()): boolean {
+  if (!p.nextDueAt) return false;
+  return new Date(p.nextDueAt).getTime() <= now;
+}
+
+export function isKanjiWeak(p: KanjiProgress): boolean {
+  return p.wrongCount > 0 && p.srsStage <= 2;
+}
+
+function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 'context'): string[] {
+  const others = shuffle(pool.filter((k) => k.char !== target.char)).slice(0, 3);
+  const items = [target, ...others].map((k) =>
+    kind === 'meaning' ? k.meaningDe[0] : k.char,
+  );
+  return shuffle(items);
+}
+
+export function buildKanjiSession(
+  config: {
+    mode: 'daily' | 'draw' | 'weak' | 'category' | 'single';
+    levelFilter: 'all' | JlptLevel;
+    categoryId?: KanjiCategoryId;
+    singleChar?: string;
+    count?: number;
+  },
+  progressMap: Record<string, KanjiProgress>,
+  allKanji = KANJI_LIST,
+): KanjiSessionCard[] {
+  const count = config.count ?? 8;
+  const now = Date.now();
+
+  const pool = allKanji.filter((k) => {
+    if (config.singleChar) return k.char === config.singleChar;
+    if (config.categoryId && k.category !== config.categoryId) return false;
+    if (config.levelFilter !== 'all' && k.level !== config.levelFilter) return false;
+    return true;
+  });
+
+  if (pool.length === 0) return [];
+
+  if (config.mode === 'single' && config.singleChar) {
+    const k = pool[0];
+    return [
+      { id: `${k.char}-m`, char: k.char, type: 'meaning', choices: buildChoices(k, allKanji, 'meaning') },
+      { id: `${k.char}-r`, char: k.char, type: 'reading' },
+      { id: `${k.char}-d`, char: k.char, type: 'draw' },
+    ];
+  }
+
+  const weakOrDue = shuffle(
+    pool.filter((k) => {
+      const p = getKanjiProgress(progressMap, k.char);
+      return isKanjiWeak(p) || isKanjiDue(p, now);
+    }),
+  );
+  const fresh = shuffle(
+    pool.filter((k) => {
+      const p = getKanjiProgress(progressMap, k.char);
+      return p.correctCount === 0 && p.wrongCount === 0 && !p.manualLearned;
+    }),
+  );
+  const rest = shuffle(
+    pool.filter((k) => {
+      const p = getKanjiProgress(progressMap, k.char);
+      return !isKanjiWeak(p) && !isKanjiDue(p, now) && (p.correctCount > 0 || p.wrongCount > 0 || p.manualLearned);
+    }),
+  );
+
+  const selected = [...weakOrDue, ...fresh, ...rest].slice(0, count);
+  const typesCycle: KanjiQuizType[] = ['meaning', 'reading', 'context', 'draw'];
+
+  return selected.map((k, idx) => {
+    const type: KanjiQuizType =
+      config.mode === 'draw' ? 'draw' : typesCycle[idx % typesCycle.length];
+    return {
+      id: `${k.char}-${type}-${idx}`,
+      char: k.char,
+      type,
+      ...(type === 'meaning' || type === 'context'
+        ? { choices: buildChoices(k, allKanji, type) }
+        : {}),
+    };
+  });
+}
+
+export function recordKanjiResult(
+  state: UserState,
+  char: string,
+  isCorrect: boolean,
+): UserState {
+  const prev = getKanjiProgress(state.progress, char);
+  const now = Date.now();
+  const nextStage = isCorrect
+    ? Math.min(5, prev.srsStage + 1)
+    : Math.max(0, prev.srsStage - 1);
+  const intervalHours = isCorrect ? INTERVAL_HOURS[nextStage] ?? 168 : 2;
+
+  const updated: KanjiProgress = {
+    ...prev,
+    srsStage: nextStage,
+    correctCount: prev.correctCount + (isCorrect ? 1 : 0),
+    wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
+    lastPracticedAt: new Date(now).toISOString(),
+    nextDueAt: new Date(now + intervalHours * HOUR_MS).toISOString(),
+  };
+
+  const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  const todayStats =
+    state.todayStats.date === today
+      ? {
+          date: today,
+          answered: state.todayStats.answered + 1,
+          correct: state.todayStats.correct + (isCorrect ? 1 : 0),
+        }
+      : { date: today, answered: 1, correct: isCorrect ? 1 : 0 };
+
+  let streakDays = state.streakDays;
+  if (state.lastActiveDate !== today) {
+    streakDays = state.lastActiveDate === yesterday ? streakDays + 1 : 1;
+  }
+
+  return {
+    ...state,
+    progress: { ...state.progress, [char]: updated },
+    streakDays,
+    lastActiveDate: today,
+    todayStats,
+    totalAnswered: state.totalAnswered + 1,
+    totalCorrect: state.totalCorrect + (isCorrect ? 1 : 0),
+  };
+}
+
+export function toggleKanjiLearned(state: UserState, char: string, learned: boolean): UserState {
+  const prev = getKanjiProgress(state.progress, char);
+  return {
+    ...state,
+    progress: {
+      ...state.progress,
+      [char]: {
+        ...prev,
+        manualLearned: learned,
+        srsStage: learned ? Math.max(prev.srsStage, 3) : Math.min(prev.srsStage, 2),
+      },
+    },
+  };
+}
