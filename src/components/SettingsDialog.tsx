@@ -1,9 +1,40 @@
+import { Capacitor } from '@capacitor/core';
 import { User } from 'firebase/auth';
 import { useState } from 'react';
 import { APP_VERSION } from '../data/appMeta';
 import { AppSettings, ColorSchemePreference } from '../types/kanji';
 import { getSystemPrefersDark } from '../utils/theme';
 import { ModalDialog } from './ModalDialog';
+
+function formatAuthError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+  const code = (err as { code?: string })?.code ?? raw;
+  if (code.includes('invalid-credential') || code.includes('user-not-found') || code.includes('wrong-password')) {
+    return 'E-Mail oder Passwort ungültig. Noch kein Konto? Tippe zuerst auf „Registrieren“.';
+  }
+  if (code.includes('email-already-in-use')) {
+    return 'Diese E-Mail ist bereits registriert – bitte auf „Anmelden“ tippen.';
+  }
+  if (code.includes('weak-password')) {
+    return 'Passwort muss mindestens 6 Zeichen lang sein.';
+  }
+  if (code.includes('invalid-email')) {
+    return 'Bitte eine gültige E-Mail-Adresse eingeben.';
+  }
+  if (code.includes('unauthorized-domain')) {
+    return 'Diese Domain ist in Firebase Auth noch nicht freigeschaltet.';
+  }
+  if (code.includes('operation-not-allowed')) {
+    return 'Diese Anmeldeart ist in Firebase noch nicht aktiviert.';
+  }
+  if (code.includes('popup-blocked')) {
+    return 'Anmelde-Popup wurde blockiert – bitte erlauben oder E-Mail & Passwort nutzen.';
+  }
+  if (code.includes('popup-closed-by-user')) {
+    return 'Anmeldung abgebrochen.';
+  }
+  return err instanceof Error ? err.message : 'Anmeldung fehlgeschlagen.';
+}
 
 interface SettingsDialogProps {
   open: boolean;
@@ -76,7 +107,7 @@ export function SettingsDialog({
       setAuthPass('');
       setAuthMsg(isRegister ? 'Konto erstellt und synchronisiert.' : 'Angemeldet.');
     } catch (err) {
-      setAuthMsg(err instanceof Error ? err.message : 'Anmeldung fehlgeschlagen.');
+      setAuthMsg(formatAuthError(err));
     } finally {
       setBusy(false);
     }
@@ -189,12 +220,17 @@ export function SettingsDialog({
                   setBusy(true);
                   onSignInGoogle()
                     .then(() => setAuthMsg('Mit Google verbunden.'))
-                    .catch((e) => setAuthMsg(e instanceof Error ? e.message : 'Login fehlgeschlagen.'))
+                    .catch((e) => setAuthMsg(formatAuthError(e)))
                     .finally(() => setBusy(false));
                 }}
               >
                 Mit Google anmelden
               </button>
+              {Capacitor.isNativePlatform() && (
+                <div className="muted" style={{ fontSize: '0.75rem' }}>
+                  In der Android-App blockiert Google manchmal WebView-Popups – dort funktioniert E-Mail &amp; Passwort am zuverlässigsten (1:1 Sync mit dem Web).
+                </div>
+              )}
             </div>
           )}
           {authMsg && <div className="muted" style={{ fontSize: '0.8rem' }}>{authMsg}</div>}
