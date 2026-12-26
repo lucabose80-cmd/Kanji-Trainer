@@ -68,11 +68,53 @@ export function getVocabProgress(
 export function isVocabKnown(map: Record<string, VocabProgress>, key: string): boolean {
   const entry = map[key];
   if (!entry) return false;
-  return entry.known || (entry.exposures >= 3 && entry.lookups === 0);
+  return entry.known || entry.exposures >= 3;
 }
 
 export function countKnownVocab(map: Record<string, VocabProgress>): number {
   return Object.keys(map).filter((k) => isVocabKnown(map, k)).length;
+}
+
+export function recordVocabLookup(
+  map: Record<string, VocabProgress>,
+  key: string,
+): Record<string, VocabProgress> {
+  const clean = key.trim();
+  if (!clean) return map;
+  const prev = getVocabProgress(map, clean);
+  return {
+    ...map,
+    [clean]: {
+      exposures: 0,
+      lookups: prev.lookups + 1,
+      known: false,
+      lastSeenAt: new Date().toISOString(),
+    },
+  };
+}
+
+export function recordVocabUnassistedExposure(
+  map: Record<string, VocabProgress>,
+  keys: string[],
+): Record<string, VocabProgress> {
+  if (keys.length === 0) return map;
+  const now = new Date().toISOString();
+  const next = { ...map };
+  for (const raw of keys) {
+    const clean = raw.trim();
+    if (!clean) continue;
+    const prev = getVocabProgress(next, clean);
+    const exposures = prev.exposures + 1;
+    const promoted = prev.known || exposures >= 3;
+    next[clean] = {
+      ...prev,
+      exposures,
+      lookups: promoted ? 0 : prev.lookups,
+      known: promoted,
+      lastSeenAt: now,
+    };
+  }
+  return next;
 }
 
 export function setVocabKnownManual(

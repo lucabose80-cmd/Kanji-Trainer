@@ -105,14 +105,14 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
     title: '友[とも]だちと買[か]い物[もの]',
     genreDe: 'Einkaufen',
     textJp:
-      '日曜日[にちようび]に友[とも]だちと大[おお]きい店[みせ]へ行[い]きました。私[わたし]は新[あたら]しい本[ほん]を二冊[にさつ]買[か]いました。友[とも]だちは白[しろ]いシャツを買[か]って、二千円[にせんえん]払[はら]いました。',
+      '日曜日[にちようび]に友[とも]だちと大[おお]きい店[みせ]へ行[い]きました。私[わたし]は新[あたら]しい本[ほん]を二冊[にさつ]買[か]いました。白[しろ]いシャツは二千円[にせんえん]でした。',
     summaryDe: 'Einkaufsbummel mit einem Freund am Sonntag.',
     focusKanji: ['日', '友', '大', '店', '新', '本', '白', '円'],
     glossary: [
       { jp: '日曜日', reading: 'にちようび', de: 'Sonntag' },
       { jp: '店', reading: 'みせ', de: 'Geschäft / Laden' },
       { jp: '二冊', reading: 'にさつ', de: 'zwei (Bücher)' },
-      { jp: '払いました', reading: 'はらいました', de: 'hat bezahlt' },
+      { jp: '二千円', reading: 'にせんえん', de: '2.000 Yen' },
     ],
     questions: [
       {
@@ -124,17 +124,17 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
       },
       {
         id: 'krq-n5-3b',
-        questionDe: 'Welche Farbe hat das Hemd des Freundes?',
+        questionDe: 'Welche Farbe hat das Hemd?',
         choices: ['Schwarz', 'Blau', 'Weiß'],
         answer: 'Weiß',
         explanationDe: '„白いシャツ“ = ein weißes Hemd.',
       },
       {
         id: 'krq-n5-3c',
-        questionDe: 'Wie viel hat der Freund bezahlt?',
+        questionDe: 'Wie viel kostete das Hemd?',
         choices: ['1.000 Yen', '2.000 Yen', '3.000 Yen'],
         answer: '2.000 Yen',
-        explanationDe: '„二千円“ = 2.000 Yen.',
+        explanationDe: '„二千円でした“ = kostete 2.000 Yen.',
       },
     ],
   },
@@ -221,7 +221,7 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
     title: '北[きた]と南[みなみ]の地図[ちず]',
     genreDe: 'Orientierung',
     textJp:
-      '東京駅[とうきょうえき]の東[ひがし]には大[おお]きいホテルがあります。西[にし]には高[たか]いビルがたくさんあります。北[きた]の道[みち]を五分[ごふん]歩[ある]くと、私[わたし]の会社[かいしゃ]です。',
+      '東京駅[とうきょうえき]の東[ひがし]には大[おお]きいホテルがあります。西[にし]には高[たか]いビルがたくさんあります。駅[えき]から北[きた]へ五分[ごふん]歩[ある]きます。そこに私[わたし]の会社[かいしゃ]があります。',
     summaryDe: 'Wegbeschreibung rund um den Bahnhof Tokio.',
     focusKanji: ['東', '西', '北', '高', '道', '分', '歩', '社'],
     glossary: [
