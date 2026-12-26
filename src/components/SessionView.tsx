@@ -3,7 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { getKanjiByChar } from '../data';
 import { KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
 import { isKanjiLearned } from '../utils/kanjiSession';
-import { evaluateMultiReading, evaluateWordReading } from '../utils/readingEvaluator';
+import {
+  evaluateAllReadings,
+  evaluateMultiReading,
+  evaluateWordReading,
+  getAllKanjiReadings,
+} from '../utils/readingEvaluator';
 import { convertRomajiToHiragana } from '../utils/romajiToKana';
 import {
   formatReadingsForTts,
@@ -18,6 +23,7 @@ import { SpeakButton } from './SpeakButton';
 
 const TYPE_LABELS = {
   meaning: 'Bedeutung',
+  all_readings: 'Alle Lesungen',
   reading: 'On- & Kun-Lesung',
   word_reading: 'Wort lesen',
   context: 'Kanji erkennen',
@@ -59,6 +65,7 @@ export function SessionView({
   const [isComposingOn, setIsComposingOn] = useState(false);
   const [introducedChars, setIntroducedChars] = useState<Set<string>>(() => new Set());
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [selectedReadings, setSelectedReadings] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
@@ -92,6 +99,7 @@ export function SessionView({
     setKunInput('');
     setOnInput('');
     setSelectedChoice(null);
+    setSelectedReadings([]);
     setFeedback(null);
   }, [index]);
 
@@ -140,7 +148,9 @@ export function SessionView({
   const feedbackSpeakText =
     card.type === 'word_reading' && targetWord
       ? targetWord.reading || targetWord.jp
-      : getKanjiReadingsSpeakText(kanji);
+      : card.type === 'all_readings'
+        ? formatReadingsForTts(getAllKanjiReadings(kanji))
+        : getKanjiReadingsSpeakText(kanji);
 
   const finish = (ok: boolean, msg: string) => {
     setFeedback({ ok, msg });
@@ -158,6 +168,12 @@ export function SessionView({
     const expected = card.type === 'meaning' ? kanji.meaningDe[0] : kanji.char;
     const ok = choice === expected;
     finish(ok, ok ? 'Richtig!' : `Richtige Antwort: ${expected}`);
+  };
+
+  const handleCheckAllReadings = () => {
+    if (feedback || selectedReadings.length === 0) return;
+    const res = evaluateAllReadings(kanji, selectedReadings);
+    finish(res.ok, res.msg);
   };
 
   const hasKun = kanji.kunyomi.length > 0;
@@ -341,8 +357,67 @@ export function SessionView({
           </button>
         </div>
 
-        {(card.type === 'meaning' || card.type === 'reading') && (
+        {(card.type === 'meaning' || card.type === 'reading' || card.type === 'all_readings') && (
           <div className="kanji-hero-char">{kanji.char}</div>
+        )}
+
+        {card.type === 'all_readings' && card.choices && (
+          <>
+            <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
+              Bedeutung: <strong>{kanji.meaningDe.join(' / ')}</strong>
+            </p>
+            <h2 style={{ textAlign: 'center' }}>Wähle alle relevanten Lesungen aus</h2>
+            <p className="muted" style={{ textAlign: 'center', marginTop: -6, fontSize: '0.82rem' }}>
+              Kun-Lesungen in Hiragana · On-Lesungen in Katakana
+            </p>
+            <div className="choices-grid">
+              {card.choices.map((r) => {
+                const expectedSet = new Set(getAllKanjiReadings(kanji));
+                const isSelected = selectedReadings.includes(r);
+                const isExpected = expectedSet.has(r);
+                let cls = 'choice-btn reading-choice';
+                let dim = false;
+                if (!feedback) {
+                  if (isSelected) cls += ' selected';
+                } else if (isExpected && isSelected) {
+                  cls += ' correct';
+                } else if (isExpected && !isSelected) {
+                  cls += ' missed';
+                } else if (!isExpected && isSelected) {
+                  cls += ' wrong';
+                } else {
+                  dim = true;
+                }
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    className={cls}
+                    style={dim ? { opacity: 0.55 } : undefined}
+                    aria-pressed={isSelected}
+                    disabled={!!feedback}
+                    onClick={() =>
+                      setSelectedReadings((prev) =>
+                        prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r],
+                      )
+                    }
+                  >
+                    {r}
+                  </button>
+                );
+              })}
+            </div>
+            {!feedback && (
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={selectedReadings.length === 0}
+                onClick={handleCheckAllReadings}
+              >
+                Prüfen
+              </button>
+            )}
+          </>
         )}
 
         {card.type === 'meaning' && card.choices && (

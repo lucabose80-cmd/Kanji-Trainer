@@ -8,6 +8,7 @@ import {
   KanjiSessionCard,
   UserState,
 } from '../types/kanji';
+import { getAllKanjiReadings, normalizeReading } from './readingEvaluator';
 import { getTodayKey, getYesterdayKey } from './storage';
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -71,6 +72,33 @@ function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 
   return shuffle(items);
 }
 
+function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[] {
+  const correct = getAllKanjiReadings(target);
+  const takenNorm = new Set(correct.map(normalizeReading));
+  const targetSize = Math.max(6, Math.min(8, correct.length + 4));
+  const distractors: string[] = [];
+
+  const others = shuffle(pool.filter((k) => k.char !== target.char));
+  let pickKun = true;
+  for (const k of others) {
+    if (correct.length + distractors.length >= targetSize) break;
+    const candidates = pickKun
+      ? [...k.kunyomi, ...k.onyomi]
+      : [...k.onyomi, ...k.kunyomi];
+    pickKun = !pickKun;
+    for (const r of candidates) {
+      if (correct.length + distractors.length >= targetSize) break;
+      const norm = normalizeReading(r);
+      if (!norm || takenNorm.has(norm)) continue;
+      takenNorm.add(norm);
+      distractors.push(r);
+      break;
+    }
+  }
+
+  return shuffle([...correct, ...distractors]);
+}
+
 export function buildKanjiSession(
   config: {
     mode: 'daily' | 'draw' | 'weak' | 'category' | 'single';
@@ -98,6 +126,7 @@ export function buildKanjiSession(
     const k = pool[0];
     return [
       { id: `${k.char}-m`, char: k.char, type: 'meaning', choices: buildChoices(k, allKanji, 'meaning') },
+      { id: `${k.char}-ar`, char: k.char, type: 'all_readings', choices: buildAllReadingChoices(k, allKanji) },
       { id: `${k.char}-r`, char: k.char, type: 'reading' },
       { id: `${k.char}-wr`, char: k.char, type: 'word_reading', wordIndex: 0 },
       { id: `${k.char}-d`, char: k.char, type: 'draw' },
@@ -140,18 +169,23 @@ export function buildKanjiSession(
 
   const selected = [...weakOrDue, ...fresh, ...rest].slice(0, count);
 
-  const pickQuizTypeForStage = (srsStage: number, idx: number): KanjiQuizType => {
+  const pickQuizTypeForStage = (k: KanjiEntry, srsStage: number, idx: number): KanjiQuizType => {
     if (config.mode === 'draw') return 'draw';
     if (srsStage <= 0) return idx % 2 === 0 ? 'meaning' : 'context';
-    if (srsStage === 1) return idx % 2 === 0 ? 'context' : 'word_reading';
-    if (srsStage === 2) return idx % 2 === 0 ? 'word_reading' : 'reading';
+    if (srsStage === 1) {
+      if (getAllKanjiReadings(k).length >= 3 && idx % 2 === 0) return 'all_readings';
+      return (['all_readings', 'context', 'word_reading'] as const)[idx % 3];
+    }
+    if (srsStage === 2) {
+      return (['all_readings', 'word_reading', 'reading'] as const)[idx % 3];
+    }
     const hardCycle: KanjiQuizType[] = ['reading', 'word_reading', 'draw'];
     return hardCycle[idx % hardCycle.length];
   };
 
   return selected.map((k, idx) => {
     const prog = getKanjiProgress(progressMap, k.char);
-    const type: KanjiQuizType = pickQuizTypeForStage(prog.srsStage, idx);
+    const type: KanjiQuizType = pickQuizTypeForStage(k, prog.srsStage, idx);
     return {
       id: `${k.char}-${type}-${idx}`,
       char: k.char,
@@ -161,6 +195,9 @@ export function buildKanjiSession(
         : {}),
       ...(type === 'meaning' || type === 'context'
         ? { choices: buildChoices(k, allKanji, type) }
+        : {}),
+      ...(type === 'all_readings'
+        ? { choices: buildAllReadingChoices(k, allKanji) }
         : {}),
     };
   });

@@ -263,6 +263,9 @@ h2 { font-size: 1.2rem; line-height: 1.28; }
   font-size: 0.96rem; font-weight: 600; cursor: pointer;
 }
 .choice-btn.kanji-choice { font-family: var(--font-serif-jp); font-size: 1.8rem; min-height: 70px; }
+.choice-btn.reading-choice { font-family: var(--font-jp); font-size: 1.05rem; }
+.choice-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.choice-btn.missed { border-color: var(--matcha); border-style: dashed; color: var(--matcha); }
 .choice-btn.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
 .choice-btn.wrong { border-color: var(--hanko); background: var(--hanko-soft); color: var(--hanko); }
 

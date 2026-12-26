@@ -137,7 +137,39 @@ describe('SRS ordering & progressive difficulty', () => {
     const card2 = session.find((c) => c.char === '月')!;
     const card3 = session.find((c) => c.char === '火')!;
     expect(['meaning', 'context']).toContain(card0.type);
-    expect(['word_reading', 'reading']).toContain(card2.type);
+    expect(['all_readings', 'word_reading', 'reading']).toContain(card2.type);
     expect(['reading', 'word_reading', 'draw']).toContain(card3.type);
+  });
+});
+
+import { evaluateAllReadings, getAllKanjiReadings, normalizeReading } from '../readingEvaluator';
+
+describe('all_readings quiz', () => {
+  it('evaluates all relevant Kun and On readings including 3-4 reading Kanji', () => {
+    const hi = KANJI_LIST.find((k) => k.char === '日')!;
+    const expected = getAllKanjiReadings(hi);
+    expect(expected.length).toBe(4);
+    expect(evaluateAllReadings(hi, expected).ok).toBe(true);
+    const missingOne = evaluateAllReadings(hi, expected.slice(0, 3));
+    expect(missingOne.ok).toBe(false);
+    expect(missingOne.missing).toEqual([expected[3]]);
+    const extraOne = evaluateAllReadings(hi, [...expected, 'さん']);
+    expect(extraOne.ok).toBe(false);
+    expect(extraOne.extra).toEqual(['さん']);
+  });
+
+  it('builds unique distractor choices containing every reading of the target Kanji', () => {
+    const single = buildKanjiSession({ mode: 'single', levelFilter: 'all', singleChar: '日' }, {});
+    const card = single.find((c) => c.type === 'all_readings')!;
+    expect(card).toBeDefined();
+    expect(card.choices).toBeDefined();
+    const hi = KANJI_LIST.find((k) => k.char === '日')!;
+    const expected = getAllKanjiReadings(hi);
+    for (const r of expected) {
+      expect(card.choices).toContain(r);
+    }
+    expect(card.choices!.length).toBeGreaterThanOrEqual(6);
+    const norms = card.choices!.map(normalizeReading);
+    expect(new Set(norms).size).toBe(norms.length);
   });
 });

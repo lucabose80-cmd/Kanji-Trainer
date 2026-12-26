@@ -85,3 +85,50 @@ export function evaluateWordReading(
       : `Richtige Lesung: ${word.jp} = ${word.reading} (${word.de})`,
   };
 }
+
+export function getAllKanjiReadings(kanji: KanjiEntry): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const r of [...kanji.kunyomi, ...kanji.onyomi]) {
+    if (r && !seen.has(r)) {
+      seen.add(r);
+      out.push(r);
+    }
+  }
+  return out;
+}
+
+export function evaluateAllReadings(
+  kanji: KanjiEntry,
+  selected: string[],
+): { ok: boolean; missing: string[]; extra: string[]; msg: string } {
+  const expected = getAllKanjiReadings(kanji);
+  const expectedSet = new Set(expected);
+  const selectedSet = new Set(selected);
+
+  const missing = expected.filter((r) => !selectedSet.has(r));
+  const extra = selected.filter((r) => !expectedSet.has(r));
+  const ok = missing.length === 0 && extra.length === 0;
+
+  if (ok) {
+    return {
+      ok: true,
+      missing,
+      extra,
+      msg:
+        expected.length === 1
+          ? 'Richtig! Alle relevanten Lesungen erkannt.'
+          : `Perfekt! Alle ${expected.length} relevanten Lesungen erkannt.`,
+    };
+  }
+
+  const parts: string[] = [];
+  if (missing.length > 0) parts.push(`Fehlt: ${missing.join('・')}`);
+  if (extra.length > 0) parts.push(`Falsch: ${extra.join('・')}`);
+  return {
+    ok: false,
+    missing,
+    extra,
+    msg: parts.join(' · '),
+  };
+}
