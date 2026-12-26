@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { BookOpenCheck, CheckCircle2, ChevronRight, Eye, EyeOff, RotateCcw } from 'lucide-react';
-import { KANJI_READING_BANK } from '../data/readingBank';
+import { BookOpenCheck, CheckCircle2, ChevronRight, Eye, EyeOff, RotateCcw, Sparkles } from 'lucide-react';
+import { KANJI_READING_BANK, KanjiReadingPassage } from '../data/readingBank';
 import { JlptLevel, KanjiProgress, ReadingPassageProgress } from '../types/kanji';
 import { isKanjiLearned } from '../utils/kanjiSession';
 import { triggerHaptic } from '../utils/haptics';
+import { generateKanjiReading } from '../utils/readingGenerator';
 import { SpeakButton } from './SpeakButton';
 
 interface ReadingTrainerViewProps {
@@ -72,6 +73,8 @@ export function ReadingTrainerView({
 }: ReadingTrainerViewProps) {
   const [level, setLevel] = useState<'all' | JlptLevel>(defaultLevel);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [generatedPassage, setGeneratedPassage] = useState<KanjiReadingPassage | null>(null);
+  const [genSeed, setGenSeed] = useState(1);
   const [step, setStep] = useState<Step>('read');
   const [showGlossary, setShowGlossary] = useState(false);
   const [showTextInQuiz, setShowTextInQuiz] = useState(false);
@@ -90,11 +93,12 @@ export function ReadingTrainerView({
     0,
     pool.findIndex((p) => p.id === selectedId),
   );
-  const passage = pool[currentIdx] ?? pool[0];
+  const passage = generatedPassage ?? pool[currentIdx] ?? pool[0];
   const plainText = useMemo(() => stripFurigana(passage.textJp), [passage.textJp]);
   const saved = readingProgress[passage.id];
 
   const resetForPassage = (id: string) => {
+    setGeneratedPassage(null);
     setSelectedId(id);
     setStep('read');
     setAnswers({});
@@ -102,7 +106,21 @@ export function ReadingTrainerView({
     setShowTextInQuiz(false);
   };
 
+  const generateFresh = () => {
+    const target: JlptLevel = level === 'all' ? (genSeed % 2 === 0 ? 'N5' : 'N4') : level;
+    setGeneratedPassage(generateKanjiReading(target, Date.now() + genSeed));
+    setGenSeed((s) => s + 1);
+    setStep('read');
+    setAnswers({});
+    setShowGlossary(false);
+    setShowTextInQuiz(false);
+  };
+
   const handleNext = () => {
+    if (generatedPassage) {
+      generateFresh();
+      return;
+    }
     const next = pool[(currentIdx + 1) % pool.length];
     if (next) resetForPassage(next.id);
   };
@@ -135,9 +153,14 @@ export function ReadingTrainerView({
   return (
     <div className="stack">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <div>
-          <span className="eyebrow">Lesen &amp; Verstehen</span>
-          <h1 style={{ margin: '2px 0 0', fontSize: '1.45rem' }}>Mini-Texte</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div>
+            <span className="eyebrow">Lesen &amp; Verstehen</span>
+            <h1 style={{ margin: '2px 0 0', fontSize: '1.45rem' }}>Mini-Texte</h1>
+          </div>
+          <button type="button" className="btn-secondary" style={{ padding: '6px 11px', fontSize: '0.78rem' }} onClick={generateFresh}>
+            <Sparkles size={13} /> Neu generieren
+          </button>
         </div>
         <div className="segmented" role="group" aria-label="Level filtern">
           {(['all', 'N5', 'N4'] as const).map((lvl) => (
@@ -147,6 +170,7 @@ export function ReadingTrainerView({
               className={level === lvl ? 'active' : ''}
               onClick={() => {
                 setLevel(lvl);
+                setGeneratedPassage(null);
                 setSelectedId(null);
                 setStep('read');
                 setAnswers({});
