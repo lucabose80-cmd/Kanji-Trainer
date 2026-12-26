@@ -50,6 +50,18 @@ export interface VocabProgress {
   lastSeenAt: string | null;
 }
 
+export interface HistoryDayStats {
+  answered: number;
+  correct: number;
+}
+
+export interface ReadingPassageProgress {
+  bestScore: number;
+  total: number;
+  passed: boolean;
+  completedAt: string;
+}
+
 export interface AppSettings {
   romajiConverterEnabled: boolean;
   vocabHelpMode: VocabHelpMode;
@@ -58,6 +70,7 @@ export interface AppSettings {
   colorScheme: ColorSchemePreference;
   ttsSpeed: TtsSpeed;
   autoSpeak: boolean;
+  hapticsEnabled: boolean;
 }
 
 export interface UserState {
@@ -68,9 +81,13 @@ export interface UserState {
   streakDays: number;
   lastActiveDate: string | null;
   todayStats: DailyStats;
+  history: Record<string, HistoryDayStats>;
   totalAnswered: number;
   totalCorrect: number;
+  passedChecks: JlptLevel[];
+  readingProgress: Record<string, ReadingPassageProgress>;
   lastSyncedAt: string | null;
+  updatedAt: string;
   settings: AppSettings;
 }
 

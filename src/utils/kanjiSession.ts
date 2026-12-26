@@ -64,6 +64,19 @@ export function isKanjiWeak(p: KanjiProgress): boolean {
   return p.wrongCount > 0 && p.srsStage <= 2;
 }
 
+export function getDueKanjiCount(
+  allKanji: KanjiEntry[],
+  progressMap: Record<string, KanjiProgress>,
+  levelFilter: 'all' | 'N5' | 'N4',
+  now = Date.now(),
+): number {
+  return allKanji.filter((k) => {
+    if (levelFilter !== 'all' && k.level !== levelFilter) return false;
+    const p = progressMap[k.char];
+    return Boolean(p && isKanjiDue(p, now));
+  }).length;
+}
+
 function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 'context'): string[] {
   const others = shuffle(pool.filter((k) => k.char !== target.char)).slice(0, 3);
   const items = [target, ...others].map((k) =>
@@ -240,14 +253,25 @@ export function recordKanjiResult(
     streakDays = state.lastActiveDate === yesterday ? streakDays + 1 : 1;
   }
 
+  const prevHist = state.history?.[today] ?? { answered: 0, correct: 0 };
+  const nextHistory = {
+    ...(state.history ?? {}),
+    [today]: {
+      answered: prevHist.answered + 1,
+      correct: prevHist.correct + (isCorrect ? 1 : 0),
+    },
+  };
+
   return {
     ...state,
     progress: { ...state.progress, [char]: updated },
     streakDays,
     lastActiveDate: today,
     todayStats,
+    history: nextHistory,
     totalAnswered: state.totalAnswered + 1,
     totalCorrect: state.totalCorrect + (isCorrect ? 1 : 0),
+    updatedAt: new Date(now).toISOString(),
   };
 }
 

@@ -1,14 +1,18 @@
-import { CheckCircle2, Flame, PenTool, Play, Target } from 'lucide-react';
+import { CheckCircle2, Flame, PenTool, Play, Target, Zap } from 'lucide-react';
 import { KANJI_CATEGORIES, KANJI_LIST } from '../data';
 import { JlptLevel, KanjiCategoryId, UserState } from '../types/kanji';
-import { getLearnedKanjiArray } from '../utils/kanjiSession';
+import { getDueKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
+import { getTodayKey } from '../utils/storage';
+import { WeeklySummaryStrip } from './WeeklySummaryStrip';
 
 interface HomeViewProps {
   state: UserState;
   onChangeLevel: (lvl: 'all' | JlptLevel) => void;
   onStartDaily: () => void;
+  onStartQuick5: () => void;
   onStartDraw: () => void;
   onStartWeak: () => void;
+  onStartLevelCheck: (level: JlptLevel) => void;
   onStartCategory: (id: KanjiCategoryId) => void;
 }
 
@@ -16,17 +20,22 @@ export function HomeView({
   state,
   onChangeLevel,
   onStartDaily,
+  onStartQuick5,
   onStartDraw,
   onStartWeak,
+  onStartLevelCheck,
   onStartCategory,
 }: HomeViewProps) {
   const { levelFilter, dailyGoal } = state.settings;
-  const learnedCount = getLearnedKanjiArray(state.progress).length;
+  const dueCount = getDueKanjiCount(KANJI_LIST, state.progress, levelFilter);
+  const learnedCount = KANJI_LIST.filter((k) => isKanjiLearned(state.progress[k.char])).length;
   const goalPct = Math.min(100, Math.round((state.todayStats.answered / Math.max(1, dailyGoal)) * 100));
+  const checkLevel: JlptLevel = levelFilter === 'N4' ? 'N4' : 'N5';
+  const checkPassed = (state.passedChecks ?? []).includes(checkLevel);
 
   return (
     <div className="stack">
-      <section className="card stack">
+      <section className="card hero-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <span className="eyebrow">JLPT N5 &amp; N4 · Zeichen &amp; Sync</span>
           <div className="segmented" role="group" aria-label="Level filtern">
@@ -69,24 +78,42 @@ export function HomeView({
         </div>
 
         <button type="button" className="btn-primary" onClick={onStartDaily}>
-          <Play size={18} /> Tages-Session starten ({dailyGoal} Kanji)
+          <Play size={18} /> Tages-Session starten {dueCount > 0 ? `(${dueCount} fällig)` : `(${dailyGoal} Kanji)`}
         </button>
       </section>
 
       <section className="quick-actions">
+        <button type="button" className="quick-card" onClick={onStartQuick5}>
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Zap size={16} color="var(--accent)" /> 5er-Sprint
+          </strong>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>Kurze Runde für zwischendurch</span>
+        </button>
+        <button type="button" className="quick-card" onClick={onStartWeak}>
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Target size={16} color="var(--hanko)" /> Schwächen üben
+          </strong>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>Fällige &amp; schwierige Kanji</span>
+        </button>
         <button type="button" className="quick-card" onClick={onStartDraw}>
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <PenTool size={16} color="var(--accent)" /> Zeichen-Übung
           </strong>
           <span className="muted" style={{ fontSize: '0.8rem' }}>Striche frei auf dem Pad üben</span>
         </button>
-        <button type="button" className="quick-card" onClick={onStartWeak}>
+        <button type="button" className="quick-card" onClick={() => onStartLevelCheck(checkLevel)}>
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Target size={16} color="var(--hanko)" /> Schwächen-Drill
+            <CheckCircle2 size={16} color="var(--matcha)" /> {checkLevel}-Test {checkPassed ? '✓' : ''}
           </strong>
-          <span className="muted" style={{ fontSize: '0.8rem' }}>Fällige &amp; schwierige Kanji</span>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>15 gemischte Prüfungsfragen</span>
         </button>
       </section>
+
+      <WeeklySummaryStrip
+        history={state.history ?? {}}
+        todayKey={getTodayKey()}
+        dailyGoal={dailyGoal}
+      />
 
       <section className="stack" style={{ gap: 10 }}>
         <h2>Nach Thema üben</h2>
