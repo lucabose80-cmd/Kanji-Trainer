@@ -64,6 +64,7 @@ export interface UserState {
   version: number;
   progress: Record<string, KanjiProgress>;
   vocabKnowledge: Record<string, VocabProgress>;
+  seenIntroIds: string[];
   streakDays: number;
   lastActiveDate: string | null;
   todayStats: DailyStats;

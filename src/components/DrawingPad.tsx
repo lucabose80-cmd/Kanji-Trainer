@@ -10,12 +10,14 @@ interface DrawingPadProps {
   guideChar: string;
   defaultShowGuide?: boolean;
   size?: number;
+  targetStrokes?: number;
 }
 
 export function DrawingPad({
   guideChar,
   defaultShowGuide = true,
   size = 240,
+  targetStrokes,
 }: DrawingPadProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [strokes, setStrokes] = useState<Point[][]>([]);
@@ -155,7 +157,9 @@ export function DrawingPad({
         </button>
       </div>
       <span className="muted" style={{ fontSize: '0.78rem' }}>
-        {strokes.length} {strokes.length === 1 ? 'Strich' : 'Striche'} gezeichnet
+        {targetStrokes
+          ? `${strokes.length} / ${targetStrokes} Striche gezeichnet`
+          : `${strokes.length} ${strokes.length === 1 ? 'Strich' : 'Striche'} gezeichnet`}
       </span>
     </div>
   );

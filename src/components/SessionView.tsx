@@ -27,6 +27,8 @@ const TYPE_LABELS = {
 interface SessionViewProps {
   cards: KanjiSessionCard[];
   progressMap: Record<string, KanjiProgress>;
+  seenIntroIds: string[];
+  onMarkIntroSeen: (char: string) => void;
   romajiEnabled: boolean;
   ttsSpeed: TtsSpeed;
   autoSpeak: boolean;
@@ -39,6 +41,8 @@ interface SessionViewProps {
 export function SessionView({
   cards,
   progressMap,
+  seenIntroIds,
+  onMarkIntroSeen,
   romajiEnabled,
   ttsSpeed,
   autoSpeak,
@@ -68,8 +72,8 @@ export function SessionView({
     !!kanji &&
     !feedback &&
     !introducedChars.has(kanji.char) &&
-    (kProg?.correctCount ?? 0) === 0 &&
-    (kProg?.wrongCount ?? 0) === 0 &&
+    !seenIntroIds.includes(kanji.char) &&
+    (kProg?.srsStage ?? 0) < 2 &&
     !kProg?.manualLearned;
   const targetWord =
     card?.type === 'word_reading' && kanji
@@ -194,8 +198,8 @@ export function SessionView({
     const upcomingProg = progressMap[upcomingKanji.char];
     const upcomingNeedsIntro =
       !introducedChars.has(upcomingKanji.char) &&
-      (upcomingProg?.correctCount ?? 0) === 0 &&
-      (upcomingProg?.wrongCount ?? 0) === 0 &&
+      !seenIntroIds.includes(upcomingKanji.char) &&
+      (upcomingProg?.srsStage ?? 0) < 2 &&
       !upcomingProg?.manualLearned;
 
     if (upcomingNeedsIntro) {
@@ -284,6 +288,7 @@ export function SessionView({
               style={{ flex: 1 }}
               onClick={() => {
                 onToggleLearned(kanji.char, true);
+                onMarkIntroSeen(kanji.char);
                 setIntroducedChars((prev) => new Set(prev).add(kanji.char));
                 handleNext();
               }}
@@ -296,6 +301,7 @@ export function SessionView({
               style={{ flex: 2 }}
               onClick={() => {
                 stopSpeaking();
+                onMarkIntroSeen(kanji.char);
                 setIntroducedChars((prev) => new Set(prev).add(kanji.char));
               }}
             >
@@ -523,7 +529,7 @@ export function SessionView({
             <h2 style={{ textAlign: 'center' }}>
               Schreibe: „{kanji.meaningDe.join(' / ')}“
             </h2>
-            <DrawingPad guideChar={kanji.char} defaultShowGuide={false} size={230} />
+            <DrawingPad guideChar={kanji.char} defaultShowGuide={false} size={230} targetStrokes={kanji.strokes} />
             {!feedback && (
               <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
                 <button type="button" className="btn-secondary" onClick={() => finish(false, `Muster: ${kanji.char} (${kanji.meaningDe[0]})`)}>

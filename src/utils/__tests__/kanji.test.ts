@@ -107,5 +107,37 @@ describe('tts', () => {
     const state = createDefaultState();
     expect(state.settings.ttsSpeed).toBe('normal');
     expect(state.settings.autoSpeak).toBe(true);
+    expect(state.seenIntroIds).toEqual([]);
+  });
+});
+
+describe('SRS ordering & progressive difficulty', () => {
+  it('places SRS-due kanji strictly before fresh kanji and removes multiple choice at stage >= 2', () => {
+    const overdue = (srsStage: number) => ({
+      srsStage,
+      manualLearned: false,
+      correctCount: srsStage,
+      wrongCount: 0,
+      lastPracticedAt: new Date(Date.now() - 86_400_000 * 3).toISOString(),
+      nextDueAt: new Date(Date.now() - 86_400_000).toISOString(),
+    });
+    const session = buildKanjiSession(
+      { mode: 'daily', levelFilter: 'N5', count: 6 },
+      {
+        日: overdue(0),
+        月: overdue(2),
+        火: overdue(3),
+      },
+    );
+    expect(session.slice(0, 3).map((c) => c.char)).toContain('日');
+    expect(session.slice(0, 3).map((c) => c.char)).toContain('月');
+    expect(session.slice(0, 3).map((c) => c.char)).toContain('火');
+
+    const card0 = session.find((c) => c.char === '日')!;
+    const card2 = session.find((c) => c.char === '月')!;
+    const card3 = session.find((c) => c.char === '火')!;
+    expect(['meaning', 'context']).toContain(card0.type);
+    expect(['word_reading', 'reading']).toContain(card2.type);
+    expect(['reading', 'word_reading', 'draw']).toContain(card3.type);
   });
 });

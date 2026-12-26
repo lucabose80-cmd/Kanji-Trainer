@@ -99,7 +99,7 @@ export function KanjiDetailDialog({
 
           <div className="stack" style={{ gap: 8 }}>
             <div className="eyebrow">Zeichen-Pad</div>
-            <DrawingPad guideChar={kanji.char} defaultShowGuide size={200} />
+            <DrawingPad guideChar={kanji.char} defaultShowGuide size={200} targetStrokes={kanji.strokes} />
           </div>
 
           <button

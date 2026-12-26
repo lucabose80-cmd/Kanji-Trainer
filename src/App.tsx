@@ -300,6 +300,14 @@ export function App() {
           <SessionView
             cards={activeSession.cards}
             progressMap={state.progress}
+            seenIntroIds={state.seenIntroIds}
+            onMarkIntroSeen={(char) =>
+              setState((prev) =>
+                prev.seenIntroIds.includes(char)
+                  ? prev
+                  : { ...prev, seenIntroIds: [...prev.seenIntroIds, char] },
+              )
+            }
             romajiEnabled={state.settings.romajiConverterEnabled}
             ttsSpeed={state.settings.ttsSpeed}
             autoSpeak={state.settings.autoSpeak}

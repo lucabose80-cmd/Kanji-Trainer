@@ -302,5 +302,5 @@ export function scheduleDailySyncPush(
     void pushDailySyncNow(uid, syncCode, appKey, stats).catch((err) => {
       console.warn('Daily sync deferred/offline:', err);
     });
-  }, 700);
+  }, 150);
 }

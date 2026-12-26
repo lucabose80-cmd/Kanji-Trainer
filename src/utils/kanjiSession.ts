@@ -107,11 +107,14 @@ export function buildKanjiSession(
   const weakOrDue = pool
     .filter((k) => {
       const p = getKanjiProgress(progressMap, k.char);
-      return isKanjiWeak(p) || isKanjiDue(p, now);
+      return isKanjiDue(p, now) || isKanjiWeak(p);
     })
     .sort((a, b) => {
       const pa = getKanjiProgress(progressMap, a.char);
       const pb = getKanjiProgress(progressMap, b.char);
+      const aDue = isKanjiDue(pa, now) ? 0 : 1;
+      const bDue = isKanjiDue(pb, now) ? 0 : 1;
+      if (aDue !== bDue) return aDue - bDue;
       if (pa.srsStage !== pb.srsStage) return pa.srsStage - pb.srsStage;
       const ta = pa.nextDueAt ? new Date(pa.nextDueAt).getTime() : 0;
       const tb = pb.nextDueAt ? new Date(pb.nextDueAt).getTime() : 0;
@@ -136,11 +139,19 @@ export function buildKanjiSession(
     });
 
   const selected = [...weakOrDue, ...fresh, ...rest].slice(0, count);
-  const typesCycle: KanjiQuizType[] = ['meaning', 'reading', 'word_reading', 'context', 'draw'];
+
+  const pickQuizTypeForStage = (srsStage: number, idx: number): KanjiQuizType => {
+    if (config.mode === 'draw') return 'draw';
+    if (srsStage <= 0) return idx % 2 === 0 ? 'meaning' : 'context';
+    if (srsStage === 1) return idx % 2 === 0 ? 'context' : 'word_reading';
+    if (srsStage === 2) return idx % 2 === 0 ? 'word_reading' : 'reading';
+    const hardCycle: KanjiQuizType[] = ['reading', 'word_reading', 'draw'];
+    return hardCycle[idx % hardCycle.length];
+  };
 
   return selected.map((k, idx) => {
-    const type: KanjiQuizType =
-      config.mode === 'draw' ? 'draw' : typesCycle[idx % typesCycle.length];
+    const prog = getKanjiProgress(progressMap, k.char);
+    const type: KanjiQuizType = pickQuizTypeForStage(prog.srsStage, idx);
     return {
       id: `${k.char}-${type}-${idx}`,
       char: k.char,
