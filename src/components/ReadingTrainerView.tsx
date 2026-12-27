@@ -10,7 +10,7 @@ import {
 } from '../utils/comprehensibleInput';
 import { isKanjiLearned } from '../utils/kanjiSession';
 import { triggerHaptic } from '../utils/haptics';
-import { generateKanjiReading } from '../utils/readingGenerator';
+import { generateKanjiReading, isGeneratedPassage } from '../utils/readingGenerator';
 import { extractVocabKeysFromKanjiText, lookupKanjiVocab } from '../utils/vocabSync';
 import { SpeakButton } from './SpeakButton';
 
@@ -194,7 +194,7 @@ export function ReadingTrainerView({
 
   const generateFresh = () => {
     const target: JlptLevel = level === 'all' ? recommendedLevel : level;
-    setGeneratedPassage(generateKanjiReading(target, Date.now() + genSeed));
+    setGeneratedPassage(generateKanjiReading(target, Date.now() + genSeed, generatedPassage?.textJp));
     setGenSeed((s) => s + 1);
     setStep('read');
     setAnswers({});
@@ -240,7 +240,10 @@ export function ReadingTrainerView({
           onVocabUnassisted(unassisted);
         }
       }
-      onCompletePassage(passage.id, score, passage.questions.length);
+      // Generierte Texte kommen nicht wieder, ihr Ergebnis würde den Cloud-Speicher nur füllen
+      if (!isGeneratedPassage(passage.id)) {
+        onCompletePassage(passage.id, score, passage.questions.length);
+      }
       setStep('result');
     }
   };
@@ -571,7 +574,9 @@ export function ReadingTrainerView({
                     {score} von {total} richtig ({pct} %) — {verdict}
                   </div>
                   <div className="muted" style={{ fontSize: '0.82rem', marginTop: 2 }}>
-                    {pct >= 66 ? 'Als verstanden gespeichert ✓' : 'Ab 2 von 3 richtigen Antworten gilt der Text als bestanden.'}
+                    {isGeneratedPassage(passage.id)
+                      ? 'Zählt für dein Tagesziel und deine Vokabeln.'
+                      : pct >= 66 ? 'Als verstanden gespeichert ✓' : 'Ab 2 von 3 richtigen Antworten gilt der Text als bestanden.'}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

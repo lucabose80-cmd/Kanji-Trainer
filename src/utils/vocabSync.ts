@@ -54,15 +54,24 @@ export function lookupKanjiVocab(jp: string): KanjiVocabItem | undefined {
   return kanjiVocabByJp.get(jp.trim());
 }
 
+const KANJI_RE = /[\u4e00-\u9faf]/;
+
 export function extractVocabKeysFromKanjiText(textWithOrWithoutRuby: string): string[] {
   const plain = textWithOrWithoutRuby.replace(/\[[^\]]*\]/g, '');
   const found = new Set<string>();
   for (const item of KANJI_VOCAB_LIST) {
     const key = item.jp.trim();
     if (!key) continue;
-    const hasKanji = /[\u4e00-\u9faf]/.test(key);
-    if ((key.length >= 2 || hasKanji) && plain.includes(key)) {
+    const hasKanji = KANJI_RE.test(key);
+    if (key.length < 2 && !hasKanji) continue;
+    // Nur ganze Wörter zählen: 電車 soll nicht auch 車 als gelesen werten.
+    for (let at = plain.indexOf(key); at >= 0; at = plain.indexOf(key, at + 1)) {
+      const before = plain[at - 1] ?? '';
+      const after = plain[at + key.length] ?? '';
+      if (KANJI_RE.test(key[0]) && KANJI_RE.test(before)) continue;
+      if (KANJI_RE.test(key[key.length - 1]) && KANJI_RE.test(after)) continue;
       found.add(key);
+      break;
     }
   }
   return Array.from(found);

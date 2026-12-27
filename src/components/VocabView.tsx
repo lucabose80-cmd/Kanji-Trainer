@@ -20,7 +20,7 @@ interface VocabViewProps {
   onRecordAnswer?: (correct: boolean) => void;
 }
 
-interface VocabRow {
+export interface VocabRow {
   key: string;
   reading: string;
   de: string;
@@ -36,7 +36,17 @@ interface VocabQuizQuestion {
   choices: string[];
 }
 
-function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | 'N5' | 'N4', seed: number): VocabQuizQuestion[] {
+/** Einzelne Bedeutungen ohne Zusätze: „Essen (höflich)“ und „Reis / Essen“ teilen sich „essen“. */
+export function getGlossParts(de: string): string[] {
+  return de
+    .replace(/\([^)]*\)/g, '')
+    .toLowerCase()
+    .split('/')
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | 'N5' | 'N4', seed: number): VocabQuizQuestion[] {
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
   const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
@@ -48,14 +58,16 @@ function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | 'N5' | 'N4', seed
   const picked = sorted.slice(0, Math.min(10, sorted.length));
   return picked.map((item, qi) => {
     const distractors: string[] = [];
+    const taken = new Set(getGlossParts(item.de));
     let cursor = (seed + qi * 17 + 3) % pool.length;
     let guard = 0;
     while (distractors.length < 3 && guard < pool.length * 2) {
       const cand = pool[cursor % pool.length];
-      if (cand && cand.de !== item.de && !distractors.includes(cand.de)) {
+      if (cand && !getGlossParts(cand.de).some((part) => taken.has(part))) {
+        getGlossParts(cand.de).forEach((part) => taken.add(part));
         distractors.push(cand.de);
       }
-      cursor += 7;
+      cursor += 1 + ((seed * 7 + distractors.length * 31) % 53);
       guard += 1;
     }
     const choices = [item.de, ...distractors].sort((a, b) => a.localeCompare(b));
