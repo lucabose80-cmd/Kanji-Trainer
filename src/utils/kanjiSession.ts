@@ -1,4 +1,5 @@
 import { KANJI_LIST } from '../data';
+import { OTHER_VALID_READINGS } from '../data/otherReadings';
 import {
   JlptLevel,
   KanjiCategoryId,
@@ -116,7 +117,10 @@ function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 
 
 function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[] {
   const correct = getAllKanjiReadings(target);
-  const takenNorm = new Set(correct.map(normalizeReading));
+  const takenNorm = new Set([
+    ...correct.map(normalizeReading),
+    ...(OTHER_VALID_READINGS[target.char] ?? []),
+  ]);
   const targetSize = Math.max(6, Math.min(8, correct.length + 4));
   const distractors: string[] = [];
 
