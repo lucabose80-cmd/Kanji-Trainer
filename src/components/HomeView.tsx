@@ -74,7 +74,7 @@ export function HomeView({
         </div>
 
         <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${goalPct}%` }} />
+          <div className={state.todayStats.answered >= dailyGoal ? 'progress-fill done' : 'progress-fill'} style={{ width: `${goalPct}%` }} />
         </div>
 
         <button type="button" className="btn-primary" onClick={onStartDaily}>
