@@ -1,7 +1,7 @@
 import { CheckCircle2, HelpCircle, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { getKanjiByChar } from '../data';
-import { TtsSpeed, VocabProgress } from '../types/kanji';
+import { getKanjiByChar, KANJI_LEVELS, LEVEL_LABELS } from '../data';
+import { KanjiLevel, TtsSpeed, VocabProgress } from '../types/kanji';
 import { triggerHaptic } from '../utils/haptics';
 import { getVocabProgress, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
 import { KanaCheatSheetModal } from './KanaCheatSheetModal';
@@ -24,7 +24,7 @@ export interface VocabRow {
   key: string;
   reading: string;
   de: string;
-  level: string;
+  level: KanjiLevel | 'SYNC';
   status: 'known' | 'learning' | 'new';
   progress: VocabProgress;
 }
@@ -46,7 +46,7 @@ export function getGlossParts(de: string): string[] {
     .filter(Boolean);
 }
 
-export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | 'N5' | 'N4', seed: number): VocabQuizQuestion[] {
+export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number): VocabQuizQuestion[] {
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
   const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
@@ -86,7 +86,7 @@ export function VocabView({
   onRecordAnswer,
 }: VocabViewProps) {
   const [filter, setFilter] = useState<StatusFilter>('all');
-  const [levelFilter, setLevelFilter] = useState<'all' | 'N5' | 'N4'>('all');
+  const [levelFilter, setLevelFilter] = useState<'all' | KanjiLevel>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(60);
   const [kanaOpen, setKanaOpen] = useState(false);
@@ -301,14 +301,14 @@ export function VocabView({
           aria-label="Vokabeln durchsuchen"
         />
         <div className="segmented" role="group" aria-label="Level filtern">
-          {(['all', 'N5', 'N4'] as const).map((lvl) => (
+          {(['all', ...KANJI_LEVELS] as const).map((lvl) => (
             <button
               key={lvl}
               type="button"
               className={levelFilter === lvl ? 'active' : ''}
               onClick={() => { setLevelFilter(lvl); setVisibleCount(60); }}
             >
-              {lvl === 'all' ? 'Alle' : lvl}
+              {LEVEL_LABELS[lvl]}
             </button>
           ))}
         </div>
@@ -344,7 +344,7 @@ export function VocabView({
           <div key={row.key} className="word-row" style={{ alignItems: 'center', padding: '12px 14px', background: 'var(--surface)', border: '1px solid var(--border)' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span className={`badge ${row.level === 'N4' ? 'badge-n4' : 'badge-n5'}`}>{row.level}</span>
+                <span className={`badge badge-${row.level === 'SYNC' ? 'n5' : row.level.toLowerCase()}`}>{row.level === 'SYNC' ? 'SYNC' : LEVEL_LABELS[row.level]}</span>
                 <span className="word-jp" style={{ fontSize: '1.05rem' }}>{row.key}</span>
                 {row.reading && <span className="muted" style={{ fontSize: '0.82rem' }}>{row.reading}</span>}
               </div>

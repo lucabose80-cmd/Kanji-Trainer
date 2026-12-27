@@ -2,6 +2,7 @@ import { KANJI_LIST } from '../data';
 import { OTHER_VALID_READINGS } from '../data/otherReadings';
 import {
   JlptLevel,
+  KanjiLevel,
   KanjiCategoryId,
   KanjiEntry,
   KanjiProgress,
@@ -68,7 +69,7 @@ export function isKanjiWeak(p: KanjiProgress): boolean {
 export function getDueKanjiCount(
   allKanji: KanjiEntry[],
   progressMap: Record<string, KanjiProgress>,
-  levelFilter: 'all' | 'N5' | 'N4',
+  levelFilter: 'all' | KanjiLevel,
   now = Date.now(),
 ): number {
   return allKanji.filter((k) => {
@@ -91,7 +92,7 @@ function shareMeaning(a: KanjiEntry, b: KanjiEntry): boolean {
 export function getWeakKanjiCount(
   allKanji: KanjiEntry[],
   progressMap: Record<string, KanjiProgress>,
-  levelFilter: 'all' | JlptLevel,
+  levelFilter: 'all' | KanjiLevel,
   now = Date.now(),
 ): number {
   return allKanji.filter((k) => {
@@ -148,7 +149,7 @@ function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[
 export function buildKanjiSession(
   config: {
     mode: 'daily' | 'draw' | 'weak' | 'category' | 'single';
-    levelFilter: 'all' | JlptLevel;
+    levelFilter: 'all' | KanjiLevel;
     categoryId?: KanjiCategoryId;
     singleChar?: string;
     count?: number;

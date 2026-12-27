@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { KANJI_LIST } from '../data';
-import { JlptLevel, KanjiEntry, UserState } from '../types/kanji';
+import { KANJI_LEVELS, KANJI_LIST, LEVEL_LABELS } from '../data';
+import { KanjiEntry, KanjiLevel, UserState } from '../types/kanji';
 import { normalizeReading } from '../utils/readingEvaluator';
 import { isKanjiLearned } from '../utils/kanjiSession';
 
@@ -11,7 +11,7 @@ interface LibraryViewProps {
 }
 
 export function LibraryView({ state, onSelectKanji }: LibraryViewProps) {
-  const [level, setLevel] = useState<'all' | JlptLevel>('all');
+  const [level, setLevel] = useState<'all' | KanjiLevel>('all');
   const [status, setStatus] = useState<'all' | 'learned' | 'open'>('all');
   const [query, setQuery] = useState('');
 
@@ -37,12 +37,12 @@ export function LibraryView({ state, onSelectKanji }: LibraryViewProps) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <h1>Kanji-Bibliothek</h1>
-          <p className="muted">{filtered.length} von {KANJI_LIST.length} Kanji (N5 &amp; N4)</p>
+          <p className="muted">{filtered.length} von {KANJI_LIST.length} Kanji{level === 'Extra' ? ' · über N4, für die Prüfung nicht nötig' : ''}</p>
         </div>
         <div className="segmented">
-          {(['all', 'N5', 'N4'] as const).map((lvl) => (
+          {(['all', ...KANJI_LEVELS] as const).map((lvl) => (
             <button key={lvl} type="button" className={level === lvl ? 'active' : ''} onClick={() => setLevel(lvl)}>
-              {lvl === 'all' ? 'Alle' : lvl}
+              {LEVEL_LABELS[lvl]}
             </button>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { getKanjiByChar } from '../data';
+import { getKanjiByChar, LEVEL_LABELS } from '../data';
 import { JlptLevel, KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
 import { getQuizMeaning, isKanjiLearned } from '../utils/kanjiSession';
 import {
@@ -280,7 +280,7 @@ export function SessionView({
         <article className="card stack">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              <span className={`badge ${kanji.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{kanji.level}</span>
+              <span className={`badge badge-${kanji.level.toLowerCase()}`}>{LEVEL_LABELS[kanji.level]}</span>
               <span className="badge" style={{ background: 'var(--surface-2)' }}>Neues Kanji</span>
               <span className="badge" style={{ background: 'var(--surface-2)' }}>{kanji.strokes} {kanji.strokes === 1 ? 'Strich' : 'Striche'}</span>
             </div>
@@ -376,7 +376,7 @@ export function SessionView({
       <article className="card stack">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', gap: 6 }}>
-            <span className={`badge ${kanji.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{kanji.level}</span>
+            <span className={`badge badge-${kanji.level.toLowerCase()}`}>{LEVEL_LABELS[kanji.level]}</span>
             <span className="badge" style={{ background: 'var(--surface-2)' }}>{TYPE_LABELS[card.type]}</span>
           </div>
           <button

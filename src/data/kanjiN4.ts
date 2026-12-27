@@ -1,4 +1,4 @@
-import { KanjiEntry } from '../types/kanji';
+import { KanjiEntry, KanjiLevel } from '../types/kanji';
 
 type RawKanji = [
   string,
@@ -11,7 +11,7 @@ type RawKanji = [
   string,
 ];
 
-function hydrate(level: 'N5' | 'N4', rows: RawKanji[]): KanjiEntry[] {
+function hydrate(level: KanjiLevel, rows: RawKanji[]): KanjiEntry[] {
   return rows.map(([char, category, m, on, kun, strokes, mnemonicDe, wordsRaw]) => ({
     char,
     level,
@@ -40,7 +40,6 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['休', 'actions', 'Pause|Ruhen', 'キュウ', 'やす(む)', 6, 'Ein Mensch (亻) lehnt sich an einen Baum (木).', '休む:やすむ:ruhen;休み:やすみ:Pause/Urlaub'],
   ['帰', 'actions', 'Zurückkehren', 'キ', 'かえ(る)', 10, 'Mit dem Besen zurück nach Hause.', '帰る:かえる:heimkehren;帰国:きこく:Rückkehr'],
   ['起', 'actions', 'Aufstehen|Geschehen', 'キ', 'お(きる)', 10, 'Sich selbst (己) zum Laufen (走) bringen.', '起きる:おきる:aufstehen;起こる:おこる:passieren'],
-  ['寝', 'actions', 'Schlafen', 'シン', 'ね(る)', 13, 'Unter einem Dach im Bett liegen.', '寝る:ねる:schlafen;昼寝:ひるね:Mittagsschlaf'],
   ['住', 'actions', 'Wohnen', 'ジュウ', 'す(む)', 7, 'Ein Mensch (亻) und sein Zuhause (主).', '住む:すむ:wohnen;住所:じゅうしょ:Adresse'],
   ['待', 'actions', 'Warten', 'タイ', 'ま(つ)', 9, 'Schritt (彳) am Tempel (寺) warten.', '待つ:まつ:warten;招待:しょうたい:Einladung'],
   ['入', 'actions', 'Eintreten', 'ニュウ', 'はい(る)|い(れる)', 2, 'Ein kleiner Eingang.', '入る:はいる:eintreten;入口:いりぐち:Eingang'],
@@ -50,16 +49,12 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['走', 'actions', 'Laufen|Rennen', 'ソウ', 'はし(る)', 7, 'Erde (土) unter schnellen Beinen.', '走る:はしる:laufen;競走:きょうそう:Wettlauf'],
   ['動', 'actions', 'Bewegen|Bewegung', 'ドウ', 'うご(く)', 11, 'Schweres (重) mit Kraft (力) bewegen.', '運動:うんどう:Sport;動く:うごく:sich bewegen'],
   ['乗', 'actions', 'Einsteigen|Fahren', 'ジョウ', 'の(る)', 9, 'Oben auf einem Fahrzeug sitzen.', '乗る:のる:einsteigen;乗り物:のりもの:Fahrzeug'],
-  ['降', 'actions', 'Aussteigen|Fallen', 'コウ', 'お(りる)|ふ(る)', 10, 'Stufen hinabsteigen.', '降りる:おりる:aussteigen;降る:ふる:fallen/regnen'],
   ['着', 'actions', 'Ankommen|Tragen', 'チャク', 'つ(く)|き(る)', 12, 'Schaf (羊) und Auge (目) kommen an.', '着く:つく:ankommen;着る:きる:anziehen'],
-  ['忘', 'actions', 'Vergessen', 'ボウ', 'わす(れる)', 7, 'Verloren (亡) aus dem Herzen (心).', '忘れる:わすれる:vergessen;忘れ物:わすれもの:Vergessenes'],
-  ['覚', 'actions', 'Merken|Erinnern', 'カク', 'おぼ(える)', 12, 'Mit klarem Blick (見) lernen.', '覚える:おぼえる:sich merken;感覚:かんかく:Gefühl'],
   ['思', 'actions', 'Denken|Meinen', 'シ', 'おも(う)', 9, 'Ein Feld (田) über dem Herzen (心).', '思う:おもう:denken;思い出:おもいで:Erinnerung'],
   ['考', 'actions', 'Nachdenken', 'コウ', 'かんが(える)', 6, 'Weise nachdenken.', '考える:かんがえる:nachdenken;考え:かんがえ:Idee'],
   ['知', 'actions', 'Wissen|Kennen', 'チ', 'し(る)', 8, 'Mit einem Pfeil (矢) direkt treffen, was der Mund (口) fragt.', '知る:しる:wissen;知り合い:しりあい:Bekannter'],
   ['教', 'actions', 'Lehren|Unterrichten', 'キョウ', 'おし(える)', 11, 'Wissen weitergeben.', '教える:おしえる:lehren;教室:きょうしつ:Klassenzimmer'],
   ['習', 'actions', 'Üben|Lernen', 'シュウ', 'なら(う)', 11, 'Junge Vögel üben mit ihren Flügeln (羽).', '習う:ならう:lernen;練習:れんしゅう:Übung'],
-  ['練', 'actions', 'Trainieren|Feilen', 'レン', 'ね(る)', 14, 'Fäden (糸) geduldig zu Seide verarbeiten.', '練習:れんしゅう:Übung;訓練:くんれん:Training'],
   ['漢', 'society', 'Han|Chinesisch', 'カン', '', 13, 'Fluss (氵) der Han-Dynastie.', '漢字:かんじ:Kanji'],
   ['字', 'society', 'Zeichen|Buchstabe', 'ジ', 'あざ', 6, 'Ein Kind (子) unter dem Dach (宀) lernt Zeichen.', '漢字:かんじ:Kanji;文字:もじ:Schriftzeichen'],
   ['試', 'actions', 'Testen|Probieren', 'シ', 'ため(す)|こころ(みる)', 13, 'Worte (言) auf die Probe stellen.', '試験:しけん:Prüfung;試す:ためす:probieren'],
@@ -90,12 +85,7 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['妹', 'people', 'Jüngere Schwester', 'マイ', 'いもうと', 8, 'Frau (女) noch nicht ganz ausgewachsen (未).', '妹:いもうと:jüngere Schwester;姉妹:しまい:Schwestern'],
   ['親', 'people', 'Eltern|Vertraut', 'シン', 'おや|した(しい)', 16, 'Auf einem Baum stehen und nachsehen.', '親切:しんせつ:freundlich;両親:りょうしん:Eltern'],
   ['切', 'actions', 'Schneiden', 'セツ', 'き(る)', 4, 'Sieben (七) mit dem Messer (刀) schneiden.', '親切:しんせつ:freundlich;切る:きる:schneiden'],
-  ['静', 'basics', 'Ruhig|Still', 'セイ|ジョウ', 'しず(か)', 14, 'Blaugrün (青) im Frieden.', '静か:しずか:ruhig'],
-  ['忙', 'basics', 'Beschäftigt', 'ボウ', 'いそが(しい)', 6, 'Herz (忄) verliert Zeit (亡).', '忙しい:いそがしい:beschäftigt'],
-  ['難', 'basics', 'Schwer|Schwierig', 'ナン', 'むずか(しい)', 18, 'Viele Striche machen es schwierig.', '難しい:むずかしい:schwer'],
-  ['優', 'basics', 'Sanft|Nett', 'ユウ', 'やさ(しい)', 17, 'Ein gütiger Mensch (亻).', '優しい:やさしい:nett/sanft'],
   ['暗', 'basics', 'Dunkel', 'アン', 'くら(い)', 13, 'Sonne (日) verschwindet im Ton (音).', '暗い:くらい:dunkel'],
-  ['暖', 'nature', 'Warm', 'ダン', 'あたた(かい)', 13, 'Sonne (日) wärmt die Hände.', '暖かい:あたたかい:warm'],
   ['暑', 'nature', 'Heiß (Wetter)', 'ショ', 'あつ(い)', 12, 'Starke Sonne (日).', '暑い:あつい:heiß'],
   ['寒', 'nature', 'Kalt (Wetter)', 'カン', 'さむ(い)', 12, 'Eis (冫) unter dem Dach.', '寒い:さむい:kalt'],
   ['春', 'nature', 'Frühling', 'シュン', 'はる', 9, 'Sonne (日) erweckt drei Sprossen.', '春:はる:Frühling'],
@@ -112,4 +102,28 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['都', 'society', 'Metropole|Hauptstadt', 'ト|ツ', 'みやこ', 11, 'Große Stadt mit Menschen.', '京都:きょうと:Kyoto;都合:つごう:Umstand'],
   ['旅', 'actions', 'Reise', 'リョ', 'たび', 10, 'Unter der Flagge auf Reisen.', '旅行:りょこう:Reise;旅館:りょかん:Ryokan'],
   ['運', 'actions', 'Glück|Transportieren', 'ウン', 'はこ(ぶ)', 12, 'Ein Wagen (軍) bewegt sich (辶).', '運転:うんてん:Fahren;運動:うんどう:Sport'],
+  ['主', 'people', 'Herr|Haupt-', 'シュ', 'おも|ぬし', 5, 'Ein König (王) mit einem Punkt oben drauf: der Herr im Haus.', '主人:しゅじん:Ehemann / Hausherr;主に:おもに:hauptsächlich'],
+  ['死', 'actions', 'Tod|Sterben', 'シ', 'し(ぬ)', 6, 'Unter dem Strich (一) liegt der Abend (夕) des Lebens.', '死ぬ:しぬ:sterben;死:し:Tod'],
+  ['洋', 'nature', 'Ozean|Westlich', 'ヨウ', '', 9, 'Wasser (氵) mit Wellen wie Schafwolle (羊): das weite Meer.', '洋服:ようふく:westliche Kleidung;西洋:せいよう:der Westen;東洋:とうよう:der Osten / Asien'],
+  ['堂', 'society', 'Halle|Saal', 'ドウ', '', 11, 'Ein großes Dach über festem Boden (土): eine Halle.', '食堂:しょくどう:Kantine / Speisesaal'],
+  ['回', 'actions', 'Drehen|-mal', 'カイ', 'まわ(る)|まわ(す)', 6, 'Ein Kreis im Kreis: Es dreht sich.', '回る:まわる:sich drehen;回す:まわす:etwas drehen;一回:いっかい:einmal'],
+  ['民', 'people', 'Volk|Bürger', 'ミン', 'たみ', 5, 'Merke dir „Volk“ über 市民 (しみん, Bürger einer Stadt).', '市民:しみん:Bürger;国民:こくみん:Volk / Staatsbürger'],
+  ['県', 'society', 'Präfektur', 'ケン', '', 9, 'Das Auge (目) des Beamten wacht über die ganze Präfektur.', '県:けん:Präfektur'],
+  ['低', 'basics', 'Niedrig|Tief', 'テイ', 'ひく(い)', 7, 'Ein Mensch (亻) bückt sich bis zum Boden (一).', '低い:ひくい:niedrig'],
+  ['区', 'society', 'Bezirk|Stadtteil', 'ク', '', 4, 'Ein abgesteckter Kasten auf dem Stadtplan: der Bezirk.', '区:く:Stadtbezirk'],
+  ['門', 'society', 'Tor', 'モン', 'かど', 8, 'Zwei Torflügel stehen einander gegenüber.', '門:もん:Tor;校門:こうもん:Schultor'],
+]);
+
+/** Useful everyday kanji beyond the usual N4 lists. */
+export const KANJI_BEYOND_N4: KanjiEntry[] = hydrate('Extra', [
+  ['寝', 'actions', 'Schlafen', 'シン', 'ね(る)', 13, 'Unter einem Dach im Bett liegen.', '寝る:ねる:schlafen;昼寝:ひるね:Mittagsschlaf'],
+  ['降', 'actions', 'Aussteigen|Fallen', 'コウ', 'お(りる)|ふ(る)', 10, 'Stufen hinabsteigen.', '降りる:おりる:aussteigen;降る:ふる:fallen/regnen'],
+  ['忘', 'actions', 'Vergessen', 'ボウ', 'わす(れる)', 7, 'Verloren (亡) aus dem Herzen (心).', '忘れる:わすれる:vergessen;忘れ物:わすれもの:Vergessenes'],
+  ['覚', 'actions', 'Merken|Erinnern', 'カク', 'おぼ(える)', 12, 'Mit klarem Blick (見) lernen.', '覚える:おぼえる:sich merken;感覚:かんかく:Gefühl'],
+  ['練', 'actions', 'Trainieren|Feilen', 'レン', 'ね(る)', 14, 'Fäden (糸) geduldig zu Seide verarbeiten.', '練習:れんしゅう:Übung;訓練:くんれん:Training'],
+  ['静', 'basics', 'Ruhig|Still', 'セイ|ジョウ', 'しず(か)', 14, 'Blaugrün (青) im Frieden.', '静か:しずか:ruhig'],
+  ['忙', 'basics', 'Beschäftigt', 'ボウ', 'いそが(しい)', 6, 'Herz (忄) verliert Zeit (亡).', '忙しい:いそがしい:beschäftigt'],
+  ['難', 'basics', 'Schwer|Schwierig', 'ナン', 'むずか(しい)', 18, 'Viele Striche machen es schwierig.', '難しい:むずかしい:schwer'],
+  ['優', 'basics', 'Sanft|Nett', 'ユウ', 'やさ(しい)', 17, 'Ein gütiger Mensch (亻).', '優しい:やさしい:nett/sanft'],
+  ['暖', 'nature', 'Warm', 'ダン', 'あたた(かい)', 13, 'Sonne (日) wärmt die Hände.', '暖かい:あたたかい:warm'],
 ]);

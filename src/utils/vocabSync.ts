@@ -2,7 +2,7 @@ import { doc, onSnapshot, setDoc, Unsubscribe } from 'firebase/firestore';
 import { KANJI_LIST } from '../data';
 import { SHARED_VOCAB_LIST } from '../data/sharedVocab';
 import { db } from '../firebase';
-import { JlptLevel, VocabProgress } from '../types/kanji';
+import { KanjiLevel, VocabProgress } from '../types/kanji';
 
 export const KNOWN_VOCAB_CACHE_KEY = 'known_vocab_cache';
 
@@ -10,12 +10,14 @@ export interface KanjiVocabItem {
   jp: string;
   reading: string;
   de: string;
-  level: JlptLevel;
+  level: KanjiLevel;
   sourceChar: string;
 }
 
 export const KANJI_VOCAB_LIST: KanjiVocabItem[] = (() => {
   const map = new Map<string, KanjiVocabItem>();
+  // The word list knows the level of a word; a hard kanji alone does not make an easy word hard.
+  const listed = new Map(SHARED_VOCAB_LIST.map((s) => [s.jp, s.level]));
   for (const entry of KANJI_LIST) {
     for (const w of entry.words) {
       if (!map.has(w.jp)) {
@@ -23,7 +25,7 @@ export const KANJI_VOCAB_LIST: KanjiVocabItem[] = (() => {
           jp: w.jp,
           reading: w.reading,
           de: w.de,
-          level: entry.level,
+          level: listed.get(w.jp) ?? entry.level,
           sourceChar: entry.char,
         });
       }
@@ -64,10 +66,13 @@ export function extractVocabKeysFromKanjiText(textWithOrWithoutRuby: string): st
     if (!key) continue;
     const hasKanji = KANJI_RE.test(key);
     if (key.length < 2 && !hasKanji) continue;
+    const isShortKana = /^[\u3041-\u309f]{1,2}$/.test(key);
     // Nur ganze Wörter zählen: 電車 soll nicht auch 車 als gelesen werten.
     for (let at = plain.indexOf(key); at >= 0; at = plain.indexOf(key, at + 1)) {
       const before = plain[at - 1] ?? '';
       const after = plain[at + key.length] ?? '';
+      // „猫はいます“ enthält nicht das Wort はい.
+      if (isShortKana && before !== '' && !/[\s、。！？「」『』（）・]/.test(before)) continue;
       if (KANJI_RE.test(key[0]) && KANJI_RE.test(before)) continue;
       if (KANJI_RE.test(key[key.length - 1]) && KANJI_RE.test(after)) continue;
       found.add(key);

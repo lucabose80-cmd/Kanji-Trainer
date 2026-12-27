@@ -465,7 +465,7 @@ export function App() {
           />
         ) : tab === 'reading' ? (
           <ReadingTrainerView
-            defaultLevel={state.settings.levelFilter}
+            defaultLevel={state.settings.levelFilter === 'Extra' ? 'all' : state.settings.levelFilter}
             progress={state.progress}
             readingProgress={state.readingProgress ?? {}}
             vocabKnowledge={state.vocabKnowledge}

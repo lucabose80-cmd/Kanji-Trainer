@@ -3,7 +3,7 @@ import { KanjiEntry } from '../types/kanji';
 export const KANJI_EXTRA: KanjiEntry[] = [
   {
     "char": "丁",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Stadtteil",
@@ -31,7 +31,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "丈",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Robust",
@@ -108,7 +108,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "両",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Beide"
@@ -129,7 +129,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "並",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Reihe",
@@ -158,7 +158,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "丸",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Rund",
@@ -182,7 +182,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "乳",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Milch"
@@ -205,7 +205,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "乾",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Trocknen"
@@ -233,7 +233,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "予",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Voraus",
@@ -265,7 +265,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "井",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Brunnen"
@@ -289,7 +289,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "交",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Kreuzen",
@@ -323,7 +323,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "付",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Anhängen",
@@ -409,7 +409,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "伝",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Übermitteln"
@@ -437,7 +437,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "似",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Ähneln"
@@ -575,7 +575,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "例",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Beispiel"
@@ -598,7 +598,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "供",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Begleiten",
@@ -653,7 +653,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "信",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Glauben",
@@ -685,7 +685,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "個",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Stück (Zähler)"
@@ -706,7 +706,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "倒",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Umfallen"
@@ -752,7 +752,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "値",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Wert",
@@ -777,7 +777,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "停",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Anhalten"
@@ -798,7 +798,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "健",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gesund",
@@ -827,7 +827,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "傘",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Regenschirm"
@@ -850,7 +850,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "備",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Vorbereiten"
@@ -878,7 +878,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "僚",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Kollege"
@@ -953,7 +953,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "全",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Ganz",
@@ -1010,7 +1010,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "具",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Werkzeug",
@@ -1067,7 +1067,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "冊",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Buch (Zähler)"
@@ -1088,7 +1088,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "冷",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Kalt",
@@ -1192,7 +1192,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "利",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Nutzen",
@@ -1216,7 +1216,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "到",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ankommen"
@@ -1237,7 +1237,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "刺",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Stechen"
@@ -1260,7 +1260,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "刻",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Zeitpunkt",
@@ -1284,7 +1284,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "則",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Regel"
@@ -1305,7 +1305,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "割",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Teilen",
@@ -1370,7 +1370,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "功",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Erfolg",
@@ -1397,7 +1397,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "助",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Helfen"
@@ -1420,7 +1420,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "務",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Aufgabe",
@@ -1444,7 +1444,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "包",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Einpacken"
@@ -1472,7 +1472,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "化",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Wandeln"
@@ -1573,7 +1573,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "卒",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Abschluss"
@@ -1622,7 +1622,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "単",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Einfach",
@@ -1644,7 +1644,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "危",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Gefährlich"
@@ -1667,7 +1667,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "卵",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Ei"
@@ -1690,7 +1690,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "厚",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Dick",
@@ -1714,7 +1714,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "厳",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Streng"
@@ -1762,7 +1762,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "参",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Besuchen (bescheiden)"
@@ -1785,7 +1785,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "反",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Gegen",
@@ -1809,7 +1809,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "取",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Nehmen"
@@ -1832,7 +1832,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "受",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Erhalten",
@@ -1901,7 +1901,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "召",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Rufen",
@@ -1958,7 +1958,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "叱",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Schimpfen"
@@ -1981,7 +1981,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "史",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Geschichte"
@@ -2026,7 +2026,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "号",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Nummer",
@@ -2058,7 +2058,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "司",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Verwalten"
@@ -2084,7 +2084,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "各",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Jeder",
@@ -2200,7 +2200,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "吸",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Atmen",
@@ -2224,7 +2224,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "吹",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Wehen",
@@ -2248,7 +2248,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "呂",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Bad (in お風呂)"
@@ -2269,7 +2269,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "告",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Melden",
@@ -2336,7 +2336,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "呼",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Rufen"
@@ -2359,7 +2359,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "和",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Frieden",
@@ -2383,7 +2383,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "咲",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Blühen"
@@ -2406,7 +2406,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "咳",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Husten"
@@ -2528,7 +2528,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "喜",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Sich freuen"
@@ -2551,7 +2551,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "喫",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Trinken",
@@ -2573,7 +2573,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "噌",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Miso (in 味噌)"
@@ -2599,7 +2599,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "団",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gruppe",
@@ -2626,7 +2626,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "困",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "In Schwierigkeiten"
@@ -2684,7 +2684,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "園",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Park",
@@ -2741,7 +2741,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "城",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Burg",
@@ -2765,7 +2765,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "報",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Bericht",
@@ -2833,7 +2833,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "塩",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Salz"
@@ -2856,7 +2856,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "境",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Grenze",
@@ -2881,7 +2881,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "増",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zunehmen"
@@ -2909,7 +2909,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "壁",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Wand",
@@ -2933,7 +2933,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "壊",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zerbrechen"
@@ -2961,7 +2961,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "士",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Fachmann",
@@ -3030,7 +3030,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "変",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ändern",
@@ -3164,7 +3164,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "夫",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Ehemann"
@@ -3192,7 +3192,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "失",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Verlieren",
@@ -3250,7 +3250,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "妻",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Ehefrau"
@@ -3301,7 +3301,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "娘",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Tochter"
@@ -3324,7 +3324,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "婚",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Heirat",
@@ -3356,7 +3356,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "婦",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Frau",
@@ -3378,7 +3378,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "嫌",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Nicht mögen"
@@ -3401,7 +3401,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "嬉",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Froh",
@@ -3425,7 +3425,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "季",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Jahreszeit"
@@ -3446,7 +3446,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "守",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Beschützen",
@@ -3470,7 +3470,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "定",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Festlegen"
@@ -3499,7 +3499,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "客",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gast",
@@ -3550,7 +3550,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "宿",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Unterkunft"
@@ -3573,7 +3573,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "寂",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Einsam",
@@ -3597,7 +3597,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "富",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Reichtum"
@@ -3621,7 +3621,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "察",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Vermuten",
@@ -3643,7 +3643,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "寧",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Höflich",
@@ -3665,7 +3665,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "寺",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Tempel"
@@ -3688,7 +3688,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "対",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Gegenüber",
@@ -3710,7 +3710,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "寿",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Langes Leben"
@@ -3733,7 +3733,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "射",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Schießen"
@@ -3756,7 +3756,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "将",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Zukunft",
@@ -3807,7 +3807,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "局",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Amt",
@@ -3834,7 +3834,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "届",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Liefern",
@@ -3899,7 +3899,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "履",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Anziehen (Schuhe)"
@@ -3922,7 +3922,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "岸",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Küste",
@@ -3946,7 +3946,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "島",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Insel"
@@ -4015,7 +4015,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "差",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Unterschied"
@@ -4067,7 +4067,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "布",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Stoff",
@@ -4101,7 +4101,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "席",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Sitzplatz"
@@ -4132,7 +4132,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "帯",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gürtel",
@@ -4156,7 +4156,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "帽",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Hut",
@@ -4178,7 +4178,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "平",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Flach",
@@ -4203,7 +4203,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "幹",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Stamm",
@@ -4256,7 +4256,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "床",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Boden",
@@ -4305,7 +4305,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "座",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Sitzen"
@@ -4338,7 +4338,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "庫",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Lager"
@@ -4360,7 +4360,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "庭",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Garten"
@@ -4383,7 +4383,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "康",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gesundheit"
@@ -4409,7 +4409,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "廊",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Flur",
@@ -4454,7 +4454,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "弁",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Bento",
@@ -4532,7 +4532,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "張",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Spannen",
@@ -4566,7 +4566,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "弾",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Spielen (Instrument)"
@@ -4589,7 +4589,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "当",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Treffen",
@@ -4623,7 +4623,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "形",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Form",
@@ -4648,7 +4648,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "役",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Rolle",
@@ -4671,7 +4671,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "彼",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Er"
@@ -4699,7 +4699,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "往",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Hinfahrt",
@@ -4721,7 +4721,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "律",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gesetz",
@@ -4743,7 +4743,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "得",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Erhalten"
@@ -4766,7 +4766,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "復",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Wiederholen"
@@ -4831,7 +4831,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "必",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Sicher",
@@ -4860,7 +4860,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "怒",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Wütend sein"
@@ -4884,7 +4884,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "怖",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gruselig",
@@ -4942,7 +4942,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "怪",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Seltsam",
@@ -4967,7 +4967,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "恋",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Liebe"
@@ -4990,7 +4990,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "恥",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Scham",
@@ -5014,7 +5014,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "息",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Atem"
@@ -5061,7 +5061,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "悲",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Traurig"
@@ -5084,7 +5084,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "情",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gefühl",
@@ -5140,7 +5140,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "慣",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Sich gewöhnen"
@@ -5168,7 +5168,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "憩",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Pause",
@@ -5197,7 +5197,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "成",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Werden",
@@ -5232,7 +5232,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "我",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Ich",
@@ -5256,7 +5256,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "戻",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zurückkehren"
@@ -5352,7 +5352,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "払",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Bezahlen"
@@ -5375,7 +5375,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "技",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Technik",
@@ -5399,7 +5399,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "折",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Falten",
@@ -5429,7 +5429,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "押",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Drücken"
@@ -5452,7 +5452,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "拶",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Begrüßen (in 挨拶)"
@@ -5473,7 +5473,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "拾",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Aufheben"
@@ -5525,7 +5525,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "指",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Finger",
@@ -5555,7 +5555,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "挨",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Begrüßen (in 挨拶)"
@@ -5576,7 +5576,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "捨",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Wegwerfen"
@@ -5599,7 +5599,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "掃",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Fegen",
@@ -5633,7 +5633,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "授",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Unterricht geben"
@@ -5656,7 +5656,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "掛",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Aufhängen",
@@ -5686,7 +5686,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "探",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Suchen"
@@ -5709,7 +5709,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "接",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Verbinden",
@@ -5733,7 +5733,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "提",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Einreichen"
@@ -5761,7 +5761,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "換",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Austauschen",
@@ -5795,7 +5795,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "携",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Mitführen"
@@ -5818,7 +5818,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "撮",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Fotografieren"
@@ -5841,7 +5841,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "改",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ändern",
@@ -5865,7 +5865,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "政",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Politik",
@@ -5890,7 +5890,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "故",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Grund",
@@ -5914,7 +5914,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "敗",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Misserfolg",
@@ -5943,7 +5943,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "散",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Verstreuen",
@@ -6007,7 +6007,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "敷",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ausbreiten"
@@ -6066,7 +6066,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "断",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ablehnen",
@@ -6165,7 +6165,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "昨",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Gestern",
@@ -6187,7 +6187,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "景",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Landschaft",
@@ -6209,7 +6209,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "晴",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Sonnig",
@@ -6238,7 +6238,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "暇",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Freie Zeit"
@@ -6292,7 +6292,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "曲",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Abbiegen",
@@ -6316,7 +6316,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "更",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Weiter",
@@ -6340,7 +6340,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "最",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Am meisten"
@@ -6414,7 +6414,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "未",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Noch nicht"
@@ -6435,7 +6435,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "末",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Ende"
@@ -6458,7 +6458,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "札",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Schein",
@@ -6482,7 +6482,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "机",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Schreibtisch"
@@ -6528,7 +6528,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "束",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Bündel"
@@ -6551,7 +6551,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "枕",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Kopfkissen"
@@ -6598,7 +6598,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "果",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Frucht",
@@ -6622,7 +6622,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "柔",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Weich",
@@ -6646,7 +6646,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "根",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Wurzel"
@@ -6669,7 +6669,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "格",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Rang",
@@ -6691,7 +6691,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "案",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Führung",
@@ -6718,7 +6718,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "桜",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Kirschblüte"
@@ -6764,7 +6764,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "椅",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Stuhl"
@@ -6785,7 +6785,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "椒",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Pfeffer (in 胡椒)"
@@ -6840,7 +6840,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "横",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Seite",
@@ -6864,7 +6864,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "橋",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Brücke"
@@ -6887,7 +6887,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "機",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Maschine",
@@ -6921,7 +6921,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "欲",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Wunsch",
@@ -7004,7 +7004,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "歯",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Zahn"
@@ -7032,7 +7032,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "歴",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Geschichte"
@@ -7058,7 +7058,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "残",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Übrig bleiben"
@@ -7092,7 +7092,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "段",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Stufe",
@@ -7119,7 +7119,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "比",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Vergleichen"
@@ -7142,7 +7142,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "氷",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Eis"
@@ -7165,7 +7165,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "汁",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Suppe",
@@ -7189,7 +7189,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "汚",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Schmutzig"
@@ -7251,7 +7251,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "決",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Entscheiden"
@@ -7279,7 +7279,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "沸",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Kochen",
@@ -7304,7 +7304,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "油",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Öl"
@@ -7332,7 +7332,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "治",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Heilen",
@@ -7362,7 +7362,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "泉",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Quelle"
@@ -7385,7 +7385,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "法",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gesetz",
@@ -7412,7 +7412,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "泣",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Weinen"
@@ -7469,7 +7469,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "泳",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Schwimmen"
@@ -7525,7 +7525,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "活",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Aktiv",
@@ -7552,7 +7552,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "浅",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Flach",
@@ -7576,7 +7576,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "浴",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Baden"
@@ -7599,7 +7599,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "消",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ausschalten",
@@ -7634,7 +7634,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "涙",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Träne"
@@ -7657,7 +7657,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "涼",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Kühl",
@@ -7681,7 +7681,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "深",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Tief"
@@ -7704,7 +7704,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "混",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Mischen"
@@ -7728,7 +7728,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "済",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Erledigen",
@@ -7753,7 +7753,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "減",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Abnehmen"
@@ -7781,7 +7781,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "渡",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Überqueren",
@@ -7811,7 +7811,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "温",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Warm"
@@ -7839,7 +7839,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "港",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Hafen"
@@ -7867,7 +7867,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "湖",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "See"
@@ -7890,7 +7890,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "湯",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Heißes Wasser"
@@ -7913,7 +7913,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "準",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Vorbereitung",
@@ -7940,7 +7940,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "滑",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ausrutschen",
@@ -7964,7 +7964,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "漫",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Manga",
@@ -7986,7 +7986,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "濃",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Kräftig",
@@ -8010,7 +8010,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "濡",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Nass werden"
@@ -8033,7 +8033,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "濯",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Wäsche waschen"
@@ -8064,7 +8064,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "災",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Katastrophe",
@@ -8088,7 +8088,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "点",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Punkt",
@@ -8115,7 +8115,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "無",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Nichts",
@@ -8145,7 +8145,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "然",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Natürlich",
@@ -8173,7 +8173,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "焼",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Backen",
@@ -8208,7 +8208,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "煮",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Kochen",
@@ -8232,7 +8232,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "熱",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Heiß",
@@ -8266,7 +8266,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "燃",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Brennen"
@@ -8289,7 +8289,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "片",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Stück",
@@ -8431,7 +8431,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "独",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Alleine",
@@ -8455,7 +8455,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "狭",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Eng",
@@ -8479,7 +8479,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "猫",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Katze"
@@ -8502,7 +8502,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "玄",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Eingang (in 玄関)"
@@ -8573,7 +8573,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "珍",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Selten"
@@ -8596,7 +8596,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "現",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Gegenwart",
@@ -8620,7 +8620,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "球",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Ball",
@@ -8649,7 +8649,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "環",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Ring",
@@ -8671,7 +8671,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "甘",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Süß"
@@ -8770,7 +8770,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "由",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Grund",
@@ -8805,7 +8805,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "申",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Sagen (bescheiden)"
@@ -8850,7 +8850,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "留",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Bleiben",
@@ -8875,7 +8875,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "番",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Nummer",
@@ -8907,7 +8907,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "疲",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Müde"
@@ -8930,7 +8930,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "痛",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Schmerz",
@@ -8992,7 +8992,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "登",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Steigen",
@@ -9046,7 +9046,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "皿",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Teller"
@@ -9069,7 +9069,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "盗",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Stehlen"
@@ -9120,7 +9120,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "直",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Reparieren",
@@ -9145,7 +9145,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "相",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gegenseitig",
@@ -9175,7 +9175,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "眠",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Schlafen",
@@ -9205,7 +9205,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "眼",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Auge",
@@ -9229,7 +9229,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "睡",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Schlaf"
@@ -9302,7 +9302,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "砂",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Sand"
@@ -9350,7 +9350,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "硬",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Hart",
@@ -9374,7 +9374,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "碗",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Schale"
@@ -9395,7 +9395,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "確",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Sicher",
@@ -9424,7 +9424,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "礼",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Dank",
@@ -9446,7 +9446,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "祈",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Beten"
@@ -9469,7 +9469,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "祖",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Vorfahr",
@@ -9496,7 +9496,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "神",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gott",
@@ -9521,7 +9521,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "科",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Fach",
@@ -9553,7 +9553,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "税",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Steuer"
@@ -9574,7 +9574,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "種",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Art",
@@ -9622,7 +9622,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "窓",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Fenster"
@@ -9668,7 +9668,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "笑",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Lachen"
@@ -9691,7 +9691,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "符",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Ticket",
@@ -9713,7 +9713,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "筆",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Pinsel",
@@ -9760,7 +9760,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "箱",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Kiste",
@@ -9789,7 +9789,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "箸",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Essstäbchen"
@@ -9812,7 +9812,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "節",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Jahreszeit",
@@ -9841,7 +9841,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "簡",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Einfach"
@@ -9862,7 +9862,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "米",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Reis"
@@ -9886,7 +9886,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "糖",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Zucker"
@@ -9931,7 +9931,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "約",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Versprechen",
@@ -9963,7 +9963,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "紅",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Rot",
@@ -9993,7 +9993,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "納",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Abgeben",
@@ -10045,7 +10045,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "素",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Einfach",
@@ -10070,7 +10070,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "細",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Dünn",
@@ -10129,7 +10129,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "組",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gruppe",
@@ -10154,7 +10154,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "経",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Erfahrung",
@@ -10183,7 +10183,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "結",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Binden",
@@ -10217,7 +10217,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "絡",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Kontakt",
@@ -10246,7 +10246,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "給",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gehalt",
@@ -10268,7 +10268,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "絵",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Bild",
@@ -10291,7 +10291,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "続",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Fortsetzen"
@@ -10319,7 +10319,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "緊",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Angespannt",
@@ -10341,7 +10341,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "緑",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Grün"
@@ -10364,7 +10364,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "緒",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Zusammen (in 一緒)"
@@ -10387,7 +10387,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "線",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Linie",
@@ -10409,7 +10409,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "績",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Leistung",
@@ -10431,7 +10431,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "置",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Hinlegen",
@@ -10455,7 +10455,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "美",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Schön"
@@ -10483,7 +10483,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "羨",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Neidisch"
@@ -10529,7 +10529,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "肩",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Schulter"
@@ -10552,7 +10552,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "育",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Erziehen",
@@ -10586,7 +10586,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "背",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Rücken",
@@ -10611,7 +10611,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "胡",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Pfeffer (in 胡椒)"
@@ -10632,7 +10632,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "胸",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Brust"
@@ -10655,7 +10655,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "脱",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Ausziehen"
@@ -10678,7 +10678,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "腐",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Tofu (in 豆腐)"
@@ -10701,7 +10701,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "腹",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Bauch"
@@ -10758,7 +10758,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "舎",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Hütte",
@@ -10780,7 +10780,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "船",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Schiff",
@@ -10804,7 +10804,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "良",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Gut"
@@ -10856,7 +10856,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "苦",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Bitter",
@@ -10932,7 +10932,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "荷",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gepäck",
@@ -10956,7 +10956,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "菓",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Süßigkeit"
@@ -10977,7 +10977,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "落",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Fallen lassen"
@@ -11005,7 +11005,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "葉",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Blatt",
@@ -11034,7 +11034,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "蔵",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Speicher",
@@ -11058,7 +11058,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "薄",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Dünn",
@@ -11106,7 +11106,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "術",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Kunst",
@@ -11133,7 +11133,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "表",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Tabelle",
@@ -11158,7 +11158,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "袋",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Tüte",
@@ -11182,7 +11182,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "複",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Komplex",
@@ -11204,7 +11204,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "褒",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Loben"
@@ -11251,7 +11251,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "要",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Notwendig"
@@ -11274,7 +11274,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "規",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Regel",
@@ -11296,7 +11296,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "観",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Betrachten",
@@ -11318,7 +11318,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "角",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Ecke",
@@ -11348,7 +11348,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "触",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Berühren"
@@ -11435,7 +11435,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "記",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Schreiben",
@@ -11459,7 +11459,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "許",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Erlauben",
@@ -11483,7 +11483,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "診",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Untersuchen (Arzt)"
@@ -11506,7 +11506,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "詳",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Ausführlich"
@@ -11529,7 +11529,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "誌",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Zeitschrift"
@@ -11550,7 +11550,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "認",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Erkennen",
@@ -11574,7 +11574,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "誕",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Geburt"
@@ -11595,7 +11595,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "誘",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Einladen"
@@ -11652,7 +11652,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "誰",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Wer"
@@ -11675,7 +11675,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "調",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Nachschlagen",
@@ -11699,7 +11699,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "談",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Beratung",
@@ -11726,7 +11726,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "諦",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Aufgeben"
@@ -11749,7 +11749,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "謝",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Entschuldigen",
@@ -11773,7 +11773,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "警",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Warnung",
@@ -11795,7 +11795,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "議",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Beratung",
@@ -11827,7 +11827,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "豆",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Bohne"
@@ -11856,7 +11856,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "豚",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Schwein"
@@ -11902,7 +11902,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "財",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Geld",
@@ -11929,7 +11929,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "貯",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Sparen"
@@ -11978,7 +11978,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "費",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Kosten",
@@ -12002,7 +12002,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "貼",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Aufkleben"
@@ -12025,7 +12025,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "賃",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Miete",
@@ -12047,7 +12047,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "資",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Unterlagen",
@@ -12069,7 +12069,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "賛",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zustimmen"
@@ -12140,7 +12140,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "越",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Überqueren",
@@ -12170,7 +12170,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "趣",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Hobby",
@@ -12226,7 +12226,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "路",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Weg",
@@ -12250,7 +12250,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "身",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Körper",
@@ -12336,7 +12336,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "輩",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Kamerad",
@@ -12363,7 +12363,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "辛",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Scharf",
@@ -12387,7 +12387,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "辞",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Wörterbuch",
@@ -12411,7 +12411,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "迎",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Abholen",
@@ -12468,7 +12468,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "返",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zurückgeben"
@@ -12496,7 +12496,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "退",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zurückziehen",
@@ -12549,7 +12549,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "逃",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Fliehen",
@@ -12602,7 +12602,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "速",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Schnell"
@@ -12630,7 +12630,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "連",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Mitnehmen",
@@ -12682,7 +12682,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "遅",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Spät",
@@ -12712,7 +12712,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "遊",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Spielen"
@@ -12735,7 +12735,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "過",
-    "level": "N4",
+    "level": "Extra",
     "category": "time",
     "meaningDe": [
       "Vergehen",
@@ -12793,7 +12793,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "達",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Erreichen",
@@ -12820,7 +12820,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "違",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Anders",
@@ -12867,7 +12867,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "適",
-    "level": "N4",
+    "level": "Extra",
     "category": "basics",
     "meaningDe": [
       "Passend",
@@ -12889,7 +12889,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "選",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Auswählen"
@@ -12912,7 +12912,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "邪",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Erkältung (in 風邪)"
@@ -12933,7 +12933,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "部",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Abteilung",
@@ -12965,7 +12965,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "郵",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Post"
@@ -12986,7 +12986,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "配",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Verteilen"
@@ -13019,7 +13019,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "酒",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Alkohol",
@@ -13043,7 +13043,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "酸",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Sauer",
@@ -13067,7 +13067,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "醤",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Sojasauce (in 醤油)"
@@ -13117,7 +13117,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "釣",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Wechselgeld",
@@ -13141,7 +13141,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鉄",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Eisen",
@@ -13163,7 +13163,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鉛",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Blei"
@@ -13212,7 +13212,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鍋",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Topf",
@@ -13236,7 +13236,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鍵",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Schlüssel"
@@ -13259,7 +13259,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鏡",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Spiegel",
@@ -13379,7 +13379,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "関",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Verbindung",
@@ -13403,7 +13403,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "阪",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Osaka (in 大阪)"
@@ -13426,7 +13426,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "除",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Entfernen",
@@ -13460,7 +13460,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "険",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Gefährlich",
@@ -13482,7 +13482,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "階",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Stockwerk",
@@ -13504,7 +13504,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "隣",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Nachbar",
@@ -13556,7 +13556,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "雑",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Gemischt",
@@ -13583,7 +13583,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "離",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Trennen",
@@ -13607,7 +13607,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "雪",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Schnee"
@@ -13630,7 +13630,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "雲",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Wolke"
@@ -13653,7 +13653,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "震",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Erdbeben",
@@ -13735,7 +13735,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "靴",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Schuhe"
@@ -13758,7 +13758,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "頑",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Hartnäckig",
@@ -13809,7 +13809,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "頼",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Bitten",
@@ -13888,7 +13888,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "願",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Wünschen",
@@ -13912,7 +13912,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "類",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Art",
@@ -13986,7 +13986,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "飼",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Haustier halten"
@@ -14009,7 +14009,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "飾",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Schmücken"
@@ -14088,7 +14088,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "駐",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Parken"
@@ -14109,7 +14109,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "驚",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Überrascht sein"
@@ -14132,7 +14132,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "髪",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Haar"
@@ -14155,7 +14155,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鮮",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Frisch"
@@ -14199,7 +14199,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鳴",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Zwitschern",
@@ -14224,7 +14224,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鶏",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Huhn",
@@ -14248,7 +14248,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "麦",
-    "level": "N4",
+    "level": "Extra",
     "category": "nature",
     "meaningDe": [
       "Weizen",
@@ -14295,7 +14295,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "鼻",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Nase"
@@ -14318,7 +14318,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "労",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Arbeit",
@@ -14345,7 +14345,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "招",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Einladen",
@@ -14374,7 +14374,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "競",
-    "level": "N4",
+    "level": "Extra",
     "category": "actions",
     "meaningDe": [
       "Wettkampf",
@@ -14404,7 +14404,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "感",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Gefühl",
@@ -14431,7 +14431,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "訓",
-    "level": "N4",
+    "level": "Extra",
     "category": "society",
     "meaningDe": [
       "Lesung",
@@ -14458,7 +14458,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
   },
   {
     "char": "若",
-    "level": "N4",
+    "level": "Extra",
     "category": "people",
     "meaningDe": [
       "Jung"
