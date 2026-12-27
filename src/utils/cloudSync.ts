@@ -1,5 +1,6 @@
 import { doc, onSnapshot, setDoc, Unsubscribe } from 'firebase/firestore';
 import { db } from '../firebase';
+import { normalizeRollover } from './storage';
 import {
   HistoryDayStats,
   JlptLevel,
@@ -46,10 +47,32 @@ export function buildKanjiCloudPayload(state: UserState) {
   };
 }
 
+/** Der jüngere Stand zählt, damit eine abgelaufene Streak nicht aus der Cloud zurückkommt. */
+export function mergeStreak(
+  a: { streakDays: number; lastActiveDate: string | null },
+  b: { streakDays: number; lastActiveDate: string | null },
+): { streakDays: number; lastActiveDate: string | null } {
+  const aDate = a.lastActiveDate ?? '';
+  const bDate = b.lastActiveDate ?? '';
+  if (aDate === bDate) {
+    return { streakDays: Math.max(a.streakDays, b.streakDays), lastActiveDate: a.lastActiveDate };
+  }
+  const [older, newer] = aDate < bDate ? [a, b] : [b, a];
+  const isNextDay =
+    !!older.lastActiveDate &&
+    !!newer.lastActiveDate &&
+    Date.parse(newer.lastActiveDate) - Date.parse(older.lastActiveDate) === 86_400_000;
+  return {
+    streakDays: isNextDay ? Math.max(newer.streakDays, older.streakDays + 1) : newer.streakDays,
+    lastActiveDate: newer.lastActiveDate,
+  };
+}
+
 export function mergeUserStateWithRemote(
-  local: UserState,
+  localState: UserState,
   remote: Partial<UserState>,
 ): UserState {
+  const local = normalizeRollover(localState);
   const mergedProgress: Record<string, KanjiProgress> = { ...local.progress };
   if (remote.progress && typeof remote.progress === 'object') {
     for (const [char, r] of Object.entries(remote.progress)) {
@@ -154,13 +177,15 @@ export function mergeUserStateWithRemote(
   const remoteUpdated = typeof remote.updatedAt === 'string' ? remote.updatedAt : '';
   const remoteIsNewer = remoteUpdated > localUpdated;
 
-  return {
+  return normalizeRollover({
     ...local,
     progress: mergedProgress,
     vocabKnowledge: mergedVocab,
     seenIntroIds: Array.from(seenSet),
-    streakDays: Math.max(local.streakDays ?? 0, remote.streakDays ?? 0),
-    lastActiveDate: local.lastActiveDate ?? remote.lastActiveDate ?? null,
+    ...mergeStreak(
+      { streakDays: local.streakDays ?? 0, lastActiveDate: local.lastActiveDate ?? null },
+      { streakDays: remote.streakDays ?? 0, lastActiveDate: remote.lastActiveDate ?? null },
+    ),
     todayStats: mergedToday,
     history: trimHistory(mergedHistory),
     totalAnswered: Math.max(local.totalAnswered ?? 0, remote.totalAnswered ?? 0),
@@ -172,7 +197,7 @@ export function mergeUserStateWithRemote(
         ? { ...local.settings, ...remote.settings }
         : local.settings,
     updatedAt: remoteIsNewer ? remoteUpdated : local.updatedAt,
-  };
+  });
 }
 
 export function subscribeCloudState(

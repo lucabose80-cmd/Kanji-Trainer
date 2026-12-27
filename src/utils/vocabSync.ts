@@ -178,8 +178,13 @@ export function mergeRemoteKnownVocab(
 ): Record<string, VocabProgress> {
   const next = { ...local };
   const now = remote.updatedAt || new Date().toISOString();
+  // Ohne inhaltliche Änderung dieselbe Referenz zurückgeben, sonst löst jeder
+  // eigene Snapshot den nächsten Push aus (Endlosschleife).
+  let changed = false;
   for (const key of remote.known) {
     const prev = next[key];
+    if (prev?.known && prev.exposures >= 3 && prev.lookups === 0) continue;
+    changed = true;
     next[key] = {
       exposures: Math.max(prev?.exposures ?? 0, 3),
       lookups: 0,
@@ -188,8 +193,9 @@ export function mergeRemoteKnownVocab(
     };
   }
   for (const key of remote.learning) {
-    if (next[key]?.known) continue;
     const prev = next[key];
+    if (prev?.known || (prev?.exposures ?? 0) >= 1) continue;
+    changed = true;
     next[key] = {
       exposures: Math.max(prev?.exposures ?? 0, 1),
       lookups: prev?.lookups ?? 0,
@@ -197,7 +203,13 @@ export function mergeRemoteKnownVocab(
       lastSeenAt: prev?.lastSeenAt ?? now,
     };
   }
-  return next;
+  return changed ? next : local;
+}
+
+let lastRemoteLists: { uid: string; signature: string } | null = null;
+
+function listsSignature(known: string[], learning: string[]): string {
+  return JSON.stringify([[...known].sort(), [...learning].sort()]);
 }
 
 export function subscribeKnownVocab(
@@ -207,9 +219,12 @@ export function subscribeKnownVocab(
   return onSnapshot(doc(db, 'users', uid, 'shared', 'knownVocab'), (snap) => {
     if (!snap.exists()) return;
     const data = snap.data();
+    const known = Array.isArray(data.known) ? data.known.filter((x): x is string => typeof x === 'string') : [];
+    const learning = Array.isArray(data.learning) ? data.learning.filter((x): x is string => typeof x === 'string') : [];
+    lastRemoteLists = { uid, signature: listsSignature(known, learning) };
     onChange({
-      known: Array.isArray(data.known) ? data.known.filter((x): x is string => typeof x === 'string') : [],
-      learning: Array.isArray(data.learning) ? data.learning.filter((x): x is string => typeof x === 'string') : [],
+      known,
+      learning,
       updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : new Date().toISOString(),
     });
   });
@@ -246,6 +261,7 @@ export function scheduleKnownVocabSync(
   }
   if (!uid) return;
   if (debounceTimer) clearTimeout(debounceTimer);
+  if (lastRemoteLists?.uid === uid && lastRemoteLists.signature === listsSignature(known, learning)) return;
   debounceTimer = setTimeout(() => {
     void pushKnownVocabNow(uid, vocabKnowledge).catch((err) =>
       console.warn('Kanji vocab sync deferred:', err),

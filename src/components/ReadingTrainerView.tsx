@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { BookOpenCheck, CheckCircle2, ChevronRight, Eye, EyeOff, RotateCcw, Sparkles, X } from 'lucide-react';
+import { getKanjiByChar } from '../data';
 import { KANJI_READING_BANK, KanjiReadingPassage } from '../data/readingBank';
 import { JlptLevel, KanjiProgress, ReadingPassageProgress, VocabProgress } from '../types/kanji';
 import {
@@ -83,7 +84,8 @@ function renderRubySegment(
             font: 'inherit',
             color: 'inherit',
             cursor: 'pointer',
-            borderBottom: '1px dotted rgba(128,128,128,0.45)',
+            lineHeight: 1.25,
+            borderBottom: '1px dotted rgba(128,128,128,0.6)',
           }}
         >
           {inner}
@@ -150,7 +152,9 @@ export function ReadingTrainerView({
       }))
       .sort((a, b) => a.rank - b.rank || a.idx - b.idx)
       .map((entry) => entry.p);
-  }, [level, progress, vocabKnowledge]);
+    // Reihenfolge nur beim Öffnen/Levelwechsel festlegen: Sonst springt der Text während der Übung.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [level]);
 
   const currentIdx = Math.max(
     0,
@@ -170,10 +174,10 @@ export function ReadingTrainerView({
     setPeekWord({
       jp,
       reading: fromGlossary?.reading ?? fromDict?.reading ?? reading,
-      de: fromGlossary?.de ?? fromDict?.de,
+      de: fromGlossary?.de ?? fromDict?.de ?? getKanjiByChar(jp)?.meaningDe.join(' / '),
     });
     lookedUpRef.current.add(jp);
-    onVocabLookup(jp);
+    if (fromDict) onVocabLookup(jp);
   };
 
   const resetForPassage = (id: string) => {
@@ -227,7 +231,7 @@ export function ReadingTrainerView({
           ...Array.from(glossaryKeys),
         ];
         const unassisted = Array.from(new Set(candidates)).filter((k) => {
-          if (!k) return false;
+          if (!k || !lookupKanjiVocab(k)) return false;
           if (lookedUpRef.current.has(k)) return false;
           if (usedGlossaryRef.current && glossaryKeys.has(k)) return false;
           return true;

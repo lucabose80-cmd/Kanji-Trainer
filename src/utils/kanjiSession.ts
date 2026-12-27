@@ -77,10 +77,39 @@ export function getDueKanjiCount(
   }).length;
 }
 
+/** Bedeutung ohne Hinweise wie „(in 胡椒)“, die in einer Abfrage die Lösung verraten. */
+export function getQuizMeaning(meaning: string): string {
+  return meaning.replace(/\s*\(in [^)]*\)/g, '');
+}
+
+function shareMeaning(a: KanjiEntry, b: KanjiEntry): boolean {
+  const own = new Set(a.meaningDe.map((m) => getQuizMeaning(m).toLowerCase()));
+  return b.meaningDe.some((m) => own.has(getQuizMeaning(m).toLowerCase()));
+}
+
+export function getWeakKanjiCount(
+  allKanji: KanjiEntry[],
+  progressMap: Record<string, KanjiProgress>,
+  levelFilter: 'all' | JlptLevel,
+  now = Date.now(),
+): number {
+  return allKanji.filter((k) => {
+    if (levelFilter !== 'all' && k.level !== levelFilter) return false;
+    const p = progressMap[k.char];
+    return Boolean(p && (isKanjiDue(p, now) || isKanjiWeak(p)));
+  }).length;
+}
+
 function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 'context'): string[] {
-  const others = shuffle(pool.filter((k) => k.char !== target.char)).slice(0, 3);
+  // Kanji mit gleicher Bedeutung (z. B. 晩/夕) wären ebenfalls richtig oder doppelt.
+  const others: KanjiEntry[] = [];
+  for (const k of shuffle(pool)) {
+    if (others.length >= 3) break;
+    if (k.char === target.char || [target, ...others].some((o) => shareMeaning(o, k))) continue;
+    others.push(k);
+  }
   const items = [target, ...others].map((k) =>
-    kind === 'meaning' ? k.meaningDe[0] : k.char,
+    kind === 'meaning' ? getQuizMeaning(k.meaningDe[0]) : k.char,
   );
   return shuffle(items);
 }
@@ -181,10 +210,15 @@ export function buildKanjiSession(
       return pa.srsStage - pb.srsStage;
     });
 
-  const selected = [...weakOrDue, ...fresh, ...rest].slice(0, count);
+  const selected = config.checkLevel
+    ? shuffle(pool).slice(0, count)
+    : config.mode === 'weak'
+      ? weakOrDue.slice(0, count)
+      : [...weakOrDue, ...fresh, ...rest].slice(0, count);
 
   const pickQuizTypeForStage = (k: KanjiEntry, srsStage: number, idx: number): KanjiQuizType => {
     if (config.mode === 'draw') return 'draw';
+    if (config.checkLevel) return (['meaning', 'word_reading', 'context', 'all_readings'] as const)[idx % 4];
     if (srsStage <= 0) return idx % 2 === 0 ? 'meaning' : 'context';
     if (srsStage === 1) {
       if (getAllKanjiReadings(k).length >= 3 && idx % 2 === 0) return 'all_readings';
@@ -217,27 +251,8 @@ export function buildKanjiSession(
   });
 }
 
-export function recordKanjiResult(
-  state: UserState,
-  char: string,
-  isCorrect: boolean,
-): UserState {
-  const prev = getKanjiProgress(state.progress, char);
-  const now = Date.now();
-  const nextStage = isCorrect
-    ? Math.min(5, prev.srsStage + 1)
-    : Math.max(0, prev.srsStage - 1);
-  const intervalHours = isCorrect ? INTERVAL_HOURS[nextStage] ?? 168 : 2;
-
-  const updated: KanjiProgress = {
-    ...prev,
-    srsStage: nextStage,
-    correctCount: prev.correctCount + (isCorrect ? 1 : 0),
-    wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
-    lastPracticedAt: new Date(now).toISOString(),
-    nextDueAt: new Date(now + intervalHours * HOUR_MS).toISOString(),
-  };
-
+/** Zählt eine Antwort für Tagesziel, Verlauf und Streak (Session, Lesen und Vokabel-Quiz). */
+export function recordDailyActivity(state: UserState, isCorrect: boolean): UserState {
   const today = getTodayKey();
   const yesterday = getYesterdayKey();
   const todayStats =
@@ -265,14 +280,40 @@ export function recordKanjiResult(
 
   return {
     ...state,
-    progress: { ...state.progress, [char]: updated },
     streakDays,
     lastActiveDate: today,
     todayStats,
     history: nextHistory,
     totalAnswered: state.totalAnswered + 1,
     totalCorrect: state.totalCorrect + (isCorrect ? 1 : 0),
-    updatedAt: new Date(now).toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function recordKanjiResult(
+  state: UserState,
+  char: string,
+  isCorrect: boolean,
+): UserState {
+  const prev = getKanjiProgress(state.progress, char);
+  const now = Date.now();
+  const nextStage = isCorrect
+    ? Math.min(5, prev.srsStage + 1)
+    : Math.max(0, prev.srsStage - 1);
+  const intervalHours = isCorrect ? INTERVAL_HOURS[nextStage] ?? 168 : 2;
+
+  const updated: KanjiProgress = {
+    ...prev,
+    srsStage: nextStage,
+    correctCount: prev.correctCount + (isCorrect ? 1 : 0),
+    wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
+    lastPracticedAt: new Date(now).toISOString(),
+    nextDueAt: new Date(now + intervalHours * HOUR_MS).toISOString(),
+  };
+
+  return {
+    ...recordDailyActivity(state, isCorrect),
+    progress: { ...state.progress, [char]: updated },
   };
 }
 

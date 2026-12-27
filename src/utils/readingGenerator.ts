@@ -1,8 +1,20 @@
 import { KanjiReadingPassage } from '../data/readingBank';
 import { JlptLevel } from '../types/kanji';
 
-function pick<T>(arr: readonly T[], seed: number): T {
-  return arr[Math.abs(seed) % arr.length];
+/** Liefert unabhängige Auswahlen, damit alle Textkombinationen vorkommen können. */
+function createPicker(seed: number): <T>(arr: readonly T[]) => T {
+  let state = seed >>> 0;
+  return (arr) => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return arr[((t ^ (t >>> 14)) >>> 0) % arr.length];
+  };
+}
+
+function stripRuby(text: string): string {
+  return text.replace(/\[[^\]]*\]/g, '');
 }
 
 function extractKanji(text: string): string[] {
@@ -15,6 +27,7 @@ function extractKanji(text: string): string[] {
 
 export function generateKanjiReading(level: JlptLevel, seed: number): KanjiReadingPassage {
   const s = Math.abs(seed);
+  const pick = createPicker(s);
 
   if (level === 'N5') {
     const wakes = [
@@ -32,9 +45,9 @@ export function generateKanjiReading(level: JlptLevel, seed: number): KanjiReadi
       { jp: '図書館[としょかん]', de: 'In die Bibliothek' },
       { jp: '公園[こうえん]', de: 'In den Park' },
     ];
-    const w = pick(wakes, s);
-    const d = pick(drinks, s * 3 + 1);
-    const p = pick(places, s * 5 + 2);
+    const w = pick(wakes);
+    const d = pick(drinks);
+    const p = pick(places);
     const textJp = `わたしは毎朝[まいあさ]${w.jp}に起[お]きます。朝[あさ]ごはんの後[あと]で${d.jp}を飲[の]みます。それから電車[でんしゃ]で${p.jp}へ行[い]きます。`;
     return {
       id: `gen-kr-N5-${s}`,
@@ -54,21 +67,21 @@ export function generateKanjiReading(level: JlptLevel, seed: number): KanjiReadi
           questionDe: 'Um wie viel Uhr steht die Person auf?',
           choices: wakes.map((x) => x.de),
           answer: w.de,
-          explanationDe: `Im Text steht: 「${w.jp}に起きます」 (${w.de}).`,
+          explanationDe: `Im Text steht: 「${stripRuby(w.jp)}に起きます」 (${w.de}).`,
         },
         {
           id: `krgq-b-${s}`,
           questionDe: 'Was trinkt sie nach dem Frühstück?',
           choices: drinks.map((x) => x.de),
           answer: d.de,
-          explanationDe: `„${d.jp}を飲みます“ (${d.de}).`,
+          explanationDe: `„${stripRuby(d.jp)}を飲みます“ (${d.de}).`,
         },
         {
           id: `krgq-c-${s}`,
           questionDe: 'Wohin fährt sie mit dem Zug?',
           choices: places.map((x) => x.de),
           answer: p.de,
-          explanationDe: `„${p.jp}へ行きます“ (${p.de}).`,
+          explanationDe: `„${stripRuby(p.jp)}へ行きます“ (${p.de}).`,
         },
       ],
     };
@@ -89,9 +102,9 @@ export function generateKanjiReading(level: JlptLevel, seed: number): KanjiReadi
     { jp: '来月[らいげつ]', de: 'Nächsten Monat' },
     { jp: '春休[はるやす]み', de: 'In den Frühlingsferien' },
   ];
-  const c = pick(cities, s);
-  const pl = pick(plans, s * 3 + 1);
-  const wh = pick(whens, s * 7 + 2);
+  const c = pick(cities);
+  const pl = pick(plans);
+  const wh = pick(whens);
   const textJp = `${wh.jp}に${c.jp}へ旅行[りょこう]します。もう切符[きっぷ]を買[か]って、ホテルも予約[よやく]しました。${c.jp}で${pl.jp}予定[よてい]です。`;
   return {
     id: `gen-kr-N4-${s}`,
@@ -111,21 +124,21 @@ export function generateKanjiReading(level: JlptLevel, seed: number): KanjiReadi
         questionDe: 'Wohin geht die Reise?',
         choices: cities.map((x) => x.de),
         answer: c.de,
-        explanationDe: `„${c.jp}へ旅行します“ (${c.de}).`,
+        explanationDe: `„${stripRuby(c.jp)}へ旅行します“ (${c.de}).`,
       },
       {
         id: `krgq4-b-${s}`,
         questionDe: 'Wann findet die Reise statt?',
         choices: whens.map((x) => x.de),
         answer: wh.de,
-        explanationDe: `„${wh.jp}に“ (${wh.de}).`,
+        explanationDe: `„${stripRuby(wh.jp)}に“ (${wh.de}).`,
       },
       {
         id: `krgq4-c-${s}`,
         questionDe: 'Was ist dort geplant?',
         choices: plans.map((x) => x.de),
         answer: pl.de,
-        explanationDe: `„${pl.jp}予定です“ (${pl.de}).`,
+        explanationDe: `„${stripRuby(pl.jp)}予定です“ (${pl.de}).`,
       },
     ],
   };

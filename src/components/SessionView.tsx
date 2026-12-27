@@ -2,7 +2,7 @@ import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getKanjiByChar } from '../data';
 import { JlptLevel, KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
-import { isKanjiLearned } from '../utils/kanjiSession';
+import { getQuizMeaning, isKanjiLearned } from '../utils/kanjiSession';
 import {
   evaluateAllReadings,
   evaluateMultiReading,
@@ -114,15 +114,6 @@ export function SessionView({
   }, []);
 
   useEffect(() => {
-    setReadingInput('');
-    setKunInput('');
-    setOnInput('');
-    setSelectedChoice(null);
-    setSelectedReadings([]);
-    setFeedback(null);
-  }, [index]);
-
-  useEffect(() => {
     if (isFinished || !autoSpeak || !needsKanjiIntro || !kanji) return;
     const key = `intro:${kanji.char}:${index}`;
     if (lastAutoSpokenKeyRef.current === key) return;
@@ -157,7 +148,9 @@ export function SessionView({
             : 'Session geschafft!'}
         </h1>
         <p className="muted">
-          {correctCount} von {answeredCount} richtig ({pct}%).
+          {answeredCount > 0
+            ? `${correctCount} von ${answeredCount} richtig (${pct} %).`
+            : 'Alle Kanji als bekannt markiert.'}
           {levelCheckLevel && !passedCheck
             ? ' Ab 80 % gilt der Test als bestanden.'
             : ' Gelernte Kanji werden automatisch synchronisiert.'}
@@ -194,7 +187,7 @@ export function SessionView({
   const handleChoice = (choice: string) => {
     if (feedback) return;
     setSelectedChoice(choice);
-    const expected = card.type === 'meaning' ? kanji.meaningDe[0] : kanji.char;
+    const expected = card.type === 'meaning' ? getQuizMeaning(kanji.meaningDe[0]) : kanji.char;
     const ok = choice === expected;
     finish(ok, ok ? 'Richtig!' : `Richtige Antwort: ${expected}`);
   };
@@ -243,6 +236,14 @@ export function SessionView({
     const upcomingCard = cards[nextIndex];
     const upcomingKanji = upcomingCard ? getKanjiByChar(upcomingCard.char) : undefined;
     setIndex(nextIndex);
+    // Zusammen mit dem Index zurücksetzen, damit die neue Karte nie kurz die alte Lösung zeigt
+    setReadingInput('');
+    setKunInput('');
+    setOnInput('');
+    setSelectedChoice(null);
+    setSelectedReadings([]);
+    setFeedback(null);
+    window.scrollTo(0, 0);
     if (!upcomingKanji || !autoSpeak) return;
 
     const upcomingProg = progressMap[upcomingKanji.char];
@@ -281,7 +282,7 @@ export function SessionView({
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <span className={`badge ${kanji.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{kanji.level}</span>
               <span className="badge" style={{ background: 'var(--surface-2)' }}>Neues Kanji</span>
-              <span className="badge" style={{ background: 'var(--surface-2)' }}>{kanji.strokes} Striche</span>
+              <span className="badge" style={{ background: 'var(--surface-2)' }}>{kanji.strokes} {kanji.strokes === 1 ? 'Strich' : 'Striche'}</span>
             </div>
           </div>
 
@@ -294,21 +295,17 @@ export function SessionView({
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <div style={{ minWidth: 0 }}>
-                <div className="eyebrow" style={{ marginBottom: 4 }}>Kun-Lesung (allein)</div>
-                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.kunyomi.join('・') || '–'}</div>
-              </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
+            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '4px 8px' }}>
+              <div className="eyebrow" style={{ flex: '1 0 100%' }}>Kun (allein)</div>
+              <div style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: '0.96rem' }}>{kanji.kunyomi.join('・') || '–'}</div>
               {kanji.kunyomi.length > 0 && (
                 <SpeakButton text={formatReadingsForTts(kanji.kunyomi)} speed={ttsSpeed} compact />
               )}
             </div>
-            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <div style={{ minWidth: 0 }}>
-                <div className="eyebrow" style={{ marginBottom: 4 }}>On-Lesung (Komposita)</div>
-                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{kanji.onyomi.join('・') || '–'}</div>
-              </div>
+            <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '4px 8px' }}>
+              <div className="eyebrow" style={{ flex: '1 0 100%' }}>On (Komposita)</div>
+              <div style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: '0.96rem' }}>{kanji.onyomi.join('・') || '–'}</div>
               {kanji.onyomi.length > 0 && (
                 <SpeakButton text={formatReadingsForTts(kanji.onyomi)} speed={ttsSpeed} compact />
               )}
@@ -377,7 +374,7 @@ export function SessionView({
       </div>
 
       <article className="card stack">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', gap: 6 }}>
             <span className={`badge ${kanji.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{kanji.level}</span>
             <span className="badge" style={{ background: 'var(--surface-2)' }}>{TYPE_LABELS[card.type]}</span>
@@ -460,7 +457,7 @@ export function SessionView({
             <h2 style={{ textAlign: 'center' }}>Was bedeutet dieses Kanji?</h2>
             <div className="choices-grid">
               {card.choices.map((ch) => {
-                const isRight = ch === kanji.meaningDe[0];
+                const isRight = ch === getQuizMeaning(kanji.meaningDe[0]);
                 const cls =
                   feedback && isRight
                     ? 'choice-btn correct'
@@ -480,7 +477,7 @@ export function SessionView({
         {card.type === 'context' && card.choices && (
           <>
             <h2 style={{ textAlign: 'center' }}>
-              Welches Kanji bedeutet „{kanji.meaningDe.join(' / ')}“?
+              Welches Kanji bedeutet „{kanji.meaningDe.map(getQuizMeaning).join(' / ')}“?
             </h2>
             <div className="choices-grid">
               {card.choices.map((ch) => {
@@ -637,7 +634,7 @@ export function SessionView({
         {card.type === 'draw' && (
           <>
             <h2 style={{ textAlign: 'center' }}>
-              Schreibe: „{kanji.meaningDe.join(' / ')}“
+              Schreibe: „{kanji.meaningDe.map(getQuizMeaning).join(' / ')}“
             </h2>
             <DrawingPad guideChar={kanji.char} defaultShowGuide={false} size={230} targetStrokes={kanji.strokes} />
             {!feedback && (
@@ -670,7 +667,7 @@ export function SessionView({
                   <SpeakButton text={feedbackSpeakText} speed="slow" label="Langsam" />
                 </>
               )}
-              <button type="button" className="btn-primary" onClick={handleNext}>
+              <button type="button" className="btn-primary" style={{ flex: '1 1 100%' }} onClick={handleNext}>
                 Weiter
               </button>
             </div>
