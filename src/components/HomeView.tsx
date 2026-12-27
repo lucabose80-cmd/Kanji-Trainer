@@ -1,13 +1,13 @@
 import { CheckCircle2, Flame, PenTool, Play, Target, Zap } from 'lucide-react';
-import { KANJI_CATEGORIES, KANJI_LIST } from '../data';
-import { JlptLevel, KanjiCategoryId, UserState } from '../types/kanji';
+import { KANJI_CATEGORIES, KANJI_LEVELS, KANJI_LIST, LEVEL_LABELS } from '../data';
+import { JlptLevel, KanjiCategoryId, KanjiLevel, UserState } from '../types/kanji';
 import { getDueKanjiCount, getWeakKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
 import { getTodayKey } from '../utils/storage';
 import { WeeklySummaryStrip } from './WeeklySummaryStrip';
 
 interface HomeViewProps {
   state: UserState;
-  onChangeLevel: (lvl: 'all' | JlptLevel) => void;
+  onChangeLevel: (lvl: 'all' | KanjiLevel) => void;
   onStartDaily: () => void;
   onStartQuick5: () => void;
   onStartDraw: () => void;
@@ -29,7 +29,8 @@ export function HomeView({
   const { levelFilter, dailyGoal } = state.settings;
   const dueCount = getDueKanjiCount(KANJI_LIST, state.progress, levelFilter);
   const weakCount = getWeakKanjiCount(KANJI_LIST, state.progress, levelFilter);
-  const learnedCount = KANJI_LIST.filter((k) => isKanjiLearned(state.progress[k.char])).length;
+  const levelKanji = KANJI_LIST.filter((k) => levelFilter === 'all' || k.level === levelFilter);
+  const learnedCount = levelKanji.filter((k) => isKanjiLearned(state.progress[k.char])).length;
   const goalPct = Math.min(100, Math.round((state.todayStats.answered / Math.max(1, dailyGoal)) * 100));
   const checkLevel: JlptLevel = levelFilter === 'N4' ? 'N4' : 'N5';
   const checkPassed = (state.passedChecks ?? []).includes(checkLevel);
@@ -40,9 +41,9 @@ export function HomeView({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <span className="eyebrow">JLPT N5 &amp; N4 · Zeichen &amp; Sync</span>
           <div className="segmented" role="group" aria-label="Level filtern">
-            {(['all', 'N5', 'N4'] as const).map((lvl) => (
+            {(['all', ...KANJI_LEVELS] as const).map((lvl) => (
               <button key={lvl} type="button" className={levelFilter === lvl ? 'active' : ''} onClick={() => onChangeLevel(lvl)}>
-                {lvl === 'all' ? 'Alle' : lvl}
+                {LEVEL_LABELS[lvl]}
               </button>
             ))}
           </div>
@@ -68,9 +69,9 @@ export function HomeView({
           </div>
           <div className="stat-tile">
             <div className="stat-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <CheckCircle2 size={16} color="var(--matcha)" /> <span>{learnedCount}<small>/{KANJI_LIST.length}</small></span>
+              <CheckCircle2 size={16} color="var(--matcha)" /> <span>{learnedCount}<small>/{levelKanji.length}</small></span>
             </div>
-            <div className="stat-label">Gelernt</div>
+            <div className="stat-label">Gelernt{levelFilter === 'all' ? '' : ` (${LEVEL_LABELS[levelFilter]})`}</div>
           </div>
         </div>
 

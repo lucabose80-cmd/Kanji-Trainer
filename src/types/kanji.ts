@@ -1,5 +1,8 @@
 export type JlptLevel = 'N5' | 'N4';
 
+/** `Extra` = above the usual N4 lists, not needed for the exam. */
+export type KanjiLevel = JlptLevel | 'Extra';
+
 export type KanjiCategoryId = 'basics' | 'time' | 'nature' | 'people' | 'actions' | 'society';
 
 export type KanjiQuizType = 'meaning' | 'reading' | 'all_readings' | 'word_reading' | 'context' | 'draw';
@@ -12,7 +15,7 @@ export interface KanjiWord {
 
 export interface KanjiEntry {
   char: string;
-  level: JlptLevel;
+  level: KanjiLevel;
   category: KanjiCategoryId;
   meaningDe: string[];
   onyomi: string[];
@@ -66,7 +69,7 @@ export interface AppSettings {
   romajiConverterEnabled: boolean;
   vocabHelpMode: VocabHelpMode;
   dailyGoal: number;
-  levelFilter: 'all' | JlptLevel;
+  levelFilter: 'all' | KanjiLevel;
   colorScheme: ColorSchemePreference;
   ttsSpeed: TtsSpeed;
   autoSpeak: boolean;

@@ -219,6 +219,7 @@ h2 { font-size: 1.2rem; line-height: 1.28; }
 .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .badge-n5 { background: var(--accent-soft); color: var(--accent); }
 .badge-n4 { background: var(--hanko-soft); color: var(--hanko); }
+.badge-extra { background: var(--surface-2); color: var(--ink-muted); }
 .badge-learned { background: var(--matcha-soft); color: var(--matcha); }
 .sync-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--matcha-soft); color: var(--matcha); font-size: 0.78rem; font-weight: 700; width: fit-content; }
 .jp-input-row .btn-primary { flex-shrink: 0; }
