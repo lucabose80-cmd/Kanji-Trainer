@@ -1,7 +1,9 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, HelpCircle, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { TtsSpeed, VocabProgress } from '../types/kanji';
+import { triggerHaptic } from '../utils/haptics';
 import { getVocabProgress, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
+import { KanaCheatSheetModal } from './KanaCheatSheetModal';
 import { SpeakButton } from './SpeakButton';
 
 type StatusFilter = 'all' | 'known' | 'learning' | 'new';
@@ -11,19 +13,75 @@ interface VocabViewProps {
   ttsSpeed: TtsSpeed;
   onToggleKnown: (key: string, known: boolean) => void;
   synced: boolean;
+  hapticsEnabled?: boolean;
+  onVocabUnassisted?: (keys: string[]) => void;
+  onVocabLookup?: (key: string) => void;
+  onRecordAnswer?: (correct: boolean) => void;
 }
 
-export function VocabView({ vocabKnowledge, ttsSpeed, onToggleKnown, synced }: VocabViewProps) {
+interface VocabRow {
+  key: string;
+  reading: string;
+  de: string;
+  level: string;
+  status: 'known' | 'learning' | 'new';
+  progress: VocabProgress;
+}
+
+interface VocabQuizQuestion {
+  key: string;
+  reading: string;
+  de: string;
+  choices: string[];
+}
+
+function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | 'N5' | 'N4', seed: number): VocabQuizQuestion[] {
+  const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
+  if (pool.length < 4) return [];
+  const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
+  const sorted = [...pool].sort((a, b) => rank(a.status) - rank(b.status));
+  const picked = sorted.slice(0, Math.min(10, sorted.length));
+  return picked.map((item, qi) => {
+    const distractors: string[] = [];
+    let cursor = (seed + qi * 17 + 3) % pool.length;
+    let guard = 0;
+    while (distractors.length < 3 && guard < pool.length * 2) {
+      const cand = pool[cursor % pool.length];
+      if (cand && cand.de !== item.de && !distractors.includes(cand.de)) {
+        distractors.push(cand.de);
+      }
+      cursor += 7;
+      guard += 1;
+    }
+    const choices = [item.de, ...distractors].sort((a, b) => a.localeCompare(b));
+    return { key: item.key, reading: item.reading, de: item.de, choices };
+  });
+}
+
+export function VocabView({
+  vocabKnowledge,
+  ttsSpeed,
+  onToggleKnown,
+  synced,
+  hapticsEnabled = false,
+  onVocabUnassisted,
+  onVocabLookup,
+  onRecordAnswer,
+}: VocabViewProps) {
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [levelFilter, setLevelFilter] = useState<'all' | 'N5' | 'N4'>('all');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(60);
+  const [kanaOpen, setKanaOpen] = useState(false);
+  const [quizActive, setQuizActive] = useState(false);
+  const [quizSeed, setQuizSeed] = useState(1);
+  const [quizQuestions, setQuizQuestions] = useState<VocabQuizQuestion[]>([]);
+  const [quizIdx, setQuizIdx] = useState(0);
+  const [quizPicked, setQuizPicked] = useState<string | null>(null);
+  const [quizScore, setQuizScore] = useState(0);
 
   const rows = useMemo(() => {
-    const byKey = new Map<
-      string,
-      { key: string; reading: string; de: string; level: string; status: 'known' | 'learning' | 'new'; progress: VocabProgress }
-    >();
+    const byKey = new Map<string, VocabRow>();
 
     for (const item of KANJI_VOCAB_LIST) {
       const progress = getVocabProgress(vocabKnowledge, item.jp);
@@ -64,6 +122,33 @@ export function VocabView({ vocabKnowledge, ttsSpeed, onToggleKnown, synced }: V
   const visibleRows = filtered.slice(0, visibleCount);
   const remaining = filtered.length - visibleRows.length;
 
+  const startQuiz = () => {
+    const nextSeed = quizSeed + 1;
+    setQuizSeed(nextSeed);
+    setQuizQuestions(buildVocabQuiz(rows, levelFilter, nextSeed));
+    setQuizIdx(0);
+    setQuizPicked(null);
+    setQuizScore(0);
+    setQuizActive(true);
+  };
+
+  const currentQuizQ = quizQuestions[quizIdx];
+  const quizDone = quizActive && quizQuestions.length > 0 && quizIdx >= quizQuestions.length;
+
+  const handleQuizPick = (choice: string) => {
+    if (!currentQuizQ || quizPicked) return;
+    const ok = choice === currentQuizQ.de;
+    setQuizPicked(choice);
+    if (ok) {
+      setQuizScore((s) => s + 1);
+      onVocabUnassisted?.([currentQuizQ.key]);
+    } else {
+      onVocabLookup?.(currentQuizQ.key);
+    }
+    onRecordAnswer?.(ok);
+    triggerHaptic(ok ? 'success' : 'error', hapticsEnabled);
+  };
+
   return (
     <div className="stack">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
@@ -73,8 +158,119 @@ export function VocabView({ vocabKnowledge, ttsSpeed, onToggleKnown, synced }: V
             {counts.known} bekannt · {counts.learning} am Lernen · {counts.new} neu
           </p>
         </div>
-        {synced && <span className="sync-pill">Sync aktiv</span>}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className={quizActive ? 'btn-primary' : 'btn-secondary'}
+            style={{ padding: '6px 11px', fontSize: '0.78rem' }}
+            onClick={() => (quizActive ? setQuizActive(false) : startQuiz())}
+          >
+            <HelpCircle size={14} /> {quizActive ? 'Quiz schließen' : 'Vokabel-Quiz (10)'}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ padding: '6px 11px', fontSize: '0.78rem' }}
+            onClick={() => setKanaOpen(true)}
+          >
+            あ/ア Kana
+          </button>
+          {synced && <span className="sync-pill">Sync aktiv</span>}
+        </div>
       </div>
+
+      {quizActive && (
+        <section className="card stack" style={{ gap: 12 }}>
+          {quizQuestions.length === 0 ? (
+            <p className="muted">Zu wenig Vokabeln für ein Quiz in diesem Filter.</p>
+          ) : quizDone ? (
+            <div className="stack" style={{ gap: 10, textAlign: 'center', alignItems: 'center' }}>
+              <h2 style={{ margin: 0 }}>
+                {quizScore} von {quizQuestions.length} richtig!
+              </h2>
+              <p className="muted" style={{ margin: 0, fontSize: '0.86rem' }}>
+                Richtig beantwortete Wörter zählen für die 3×-Regel.
+              </p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+                <button type="button" className="btn-secondary" onClick={startQuiz}>
+                  <RotateCcw size={15} /> Nochmal
+                </button>
+                <button type="button" className="btn-primary" onClick={() => setQuizActive(false)}>
+                  Zur Liste
+                </button>
+              </div>
+            </div>
+          ) : currentQuizQ ? (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <span className="eyebrow">
+                  Vokabel-Quiz · {quizIdx + 1} / {quizQuestions.length}
+                </span>
+                <SpeakButton text={currentQuizQ.reading || currentQuizQ.key} speed={ttsSpeed} compact />
+              </div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, textAlign: 'center', padding: '8px 0' }}>
+                {currentQuizQ.key}
+                {currentQuizQ.reading && (
+                  <div className="muted" style={{ fontSize: '0.88rem', fontWeight: 400, marginTop: 2 }}>
+                    {currentQuizQ.reading}
+                  </div>
+                )}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
+                {currentQuizQ.choices.map((c) => {
+                  const isPicked = quizPicked === c;
+                  const isRight = c === currentQuizQ.de;
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      className="btn-secondary"
+                      style={{
+                        padding: '10px 12px',
+                        textAlign: 'left',
+                        borderColor: quizPicked
+                          ? isRight
+                            ? 'var(--matcha, #16a34a)'
+                            : isPicked
+                              ? 'var(--hanko, #dc2626)'
+                              : undefined
+                          : undefined,
+                        background: quizPicked
+                          ? isRight
+                            ? 'var(--matcha-soft, rgba(22,163,74,0.14))'
+                            : isPicked
+                              ? 'var(--hanko-soft, rgba(220,38,38,0.12))'
+                              : undefined
+                          : undefined,
+                      }}
+                      onClick={() => handleQuizPick(c)}
+                    >
+                      {c}
+                    </button>
+                  );
+                })}
+              </div>
+              {quizPicked && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span style={{ fontWeight: 700, color: quizPicked === currentQuizQ.de ? 'var(--matcha, #16a34a)' : 'var(--hanko, #dc2626)' }}>
+                    {quizPicked === currentQuizQ.de ? '✓ Richtig!' : `✗ Richtig: ${currentQuizQ.de}`}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => {
+                      setQuizPicked(null);
+                      setQuizIdx((i) => i + 1);
+                    }}
+                  >
+                    Weiter
+                  </button>
+                </div>
+              )}
+            </>
+          ) : null}
+        </section>
+      )}
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         <input
@@ -157,6 +353,8 @@ export function VocabView({ vocabKnowledge, ttsSpeed, onToggleKnown, synced }: V
           Weitere {Math.min(60, remaining)} anzeigen (noch {remaining})
         </button>
       )}
+
+      <KanaCheatSheetModal open={kanaOpen} onClose={() => setKanaOpen(false)} ttsSpeed={ttsSpeed} />
     </div>
   );
 }

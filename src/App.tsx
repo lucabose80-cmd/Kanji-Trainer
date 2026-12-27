@@ -73,6 +73,8 @@ import { applyColorScheme, COLOR_SCHEME_STORAGE_KEY } from './utils/theme';
 import {
   mergeRemoteKnownVocab,
   pushKnownVocabNow,
+  recordVocabLookup,
+  recordVocabUnassistedExposure,
   scheduleKnownVocabSync,
   setVocabKnownManual,
   subscribeKnownVocab,
@@ -94,8 +96,10 @@ export function App() {
   const [resetHour, setResetHour] = useState<number>(() => loadDailyResetHour());
   const stateRef = useRef<UserState>(state);
   const userRef = useRef<User | null>(user);
+  const dailySyncCodeRef = useRef<string | null>(dailySyncCode);
   stateRef.current = state;
   userRef.current = user;
+  dailySyncCodeRef.current = dailySyncCode;
 
   useEffect(() => {
     if (!user?.uid) return undefined;
@@ -127,6 +131,15 @@ export function App() {
       const uid = userRef.current?.uid ?? null;
       if (uid) {
         flushCloudStatePush(uid, stateRef.current, setCloudStatus);
+        if (dailySyncCodeRef.current) {
+          void pushDailySyncNow(uid, dailySyncCodeRef.current, 'kanji', {
+            date: stateRef.current.todayStats.date,
+            answered: stateRef.current.todayStats.answered,
+            correct: stateRef.current.todayStats.correct,
+            goal: stateRef.current.settings.dailyGoal,
+            streakDays: stateRef.current.streakDays,
+          }).catch(() => undefined);
+        }
       }
     };
     const onVis = () => {
@@ -293,6 +306,40 @@ export function App() {
     setState((prev) => toggleKanjiLearned(prev, char, learned));
   }, []);
 
+  const handleVocabLookup = useCallback((key: string) => {
+    setState((prev) => ({
+      ...prev,
+      vocabKnowledge: recordVocabLookup(prev.vocabKnowledge, key),
+    }));
+  }, []);
+
+  const handleVocabUnassisted = useCallback((keys: string[]) => {
+    setState((prev) => ({
+      ...prev,
+      vocabKnowledge: recordVocabUnassistedExposure(prev.vocabKnowledge, keys),
+    }));
+  }, []);
+
+  const handlePracticeAnswer = useCallback((ok: boolean) => {
+    setState((prev) => {
+      const today = getTodayKey();
+      const prevToday = prev.todayStats.date === today ? prev.todayStats : { date: today, answered: 0, correct: 0 };
+      const prevHist = prev.history?.[today] ?? { answered: 0, correct: 0 };
+      return {
+        ...prev,
+        todayStats: { date: today, answered: prevToday.answered + 1, correct: prevToday.correct + (ok ? 1 : 0) },
+        history: {
+          ...(prev.history ?? {}),
+          [today]: { answered: prevHist.answered + 1, correct: prevHist.correct + (ok ? 1 : 0) },
+        },
+        lastActiveDate: today,
+        totalAnswered: prev.totalAnswered + 1,
+        totalCorrect: prev.totalCorrect + (ok ? 1 : 0),
+        updatedAt: new Date().toISOString(),
+      };
+    });
+  }, []);
+
   const handleCheckUpdates = async (): Promise<string> => {
     if (!isNativeAndroid()) return 'Im Browser aktualisiert sich die App automatisch über Vercel.';
     dismissedApkSessionRef.current = null;
@@ -387,6 +434,16 @@ export function App() {
             onToggleLearned={handleToggleLearned}
             onExit={() => setActiveSession(null)}
             onRestart={() => startSession(activeSession.startConfig)}
+            levelCheckLevel={activeSession.startConfig.checkLevel}
+            onPassLevelCheck={(lvl) =>
+              setState((prev) =>
+                (prev.passedChecks ?? []).includes(lvl)
+                  ? prev
+                  : { ...prev, passedChecks: [...(prev.passedChecks ?? []), lvl], updatedAt: new Date().toISOString() },
+              )
+            }
+            onVocabLookup={handleVocabLookup}
+            onVocabUnassisted={handleVocabUnassisted}
           />
         ) : tab === 'home' ? (
           <HomeView
@@ -396,7 +453,7 @@ export function App() {
             onStartQuick5={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: 5 })}
             onStartDraw={() => startSession({ mode: 'draw', levelFilter: state.settings.levelFilter, count: 6 })}
             onStartWeak={() => startSession({ mode: 'weak', levelFilter: state.settings.levelFilter, count: 8 })}
-            onStartLevelCheck={(lvl) => startSession({ mode: 'daily', levelFilter: lvl, count: 15 })}
+            onStartLevelCheck={(lvl) => startSession({ mode: 'daily', levelFilter: lvl, count: 15, checkLevel: lvl })}
             onStartCategory={(categoryId) => startSession({ mode: 'category', levelFilter: state.settings.levelFilter, categoryId, count: 8 })}
           />
         ) : tab === 'reading' ? (
@@ -404,26 +461,9 @@ export function App() {
             defaultLevel={state.settings.levelFilter}
             progress={state.progress}
             readingProgress={state.readingProgress ?? {}}
+            vocabKnowledge={state.vocabKnowledge}
             hapticsEnabled={state.settings.hapticsEnabled}
-            onRecordAnswer={(ok) => {
-              setState((prev) => {
-                const today = getTodayKey();
-                const prevToday = prev.todayStats.date === today ? prev.todayStats : { date: today, answered: 0, correct: 0 };
-                const prevHist = prev.history?.[today] ?? { answered: 0, correct: 0 };
-                return {
-                  ...prev,
-                  todayStats: { date: today, answered: prevToday.answered + 1, correct: prevToday.correct + (ok ? 1 : 0) },
-                  history: {
-                    ...(prev.history ?? {}),
-                    [today]: { answered: prevHist.answered + 1, correct: prevHist.correct + (ok ? 1 : 0) },
-                  },
-                  lastActiveDate: today,
-                  totalAnswered: prev.totalAnswered + 1,
-                  totalCorrect: prev.totalCorrect + (ok ? 1 : 0),
-                  updatedAt: new Date().toISOString(),
-                };
-              });
-            }}
+            onRecordAnswer={handlePracticeAnswer}
             onCompletePassage={(passageId, score, total) => {
               setState((prev) => {
                 const existing = prev.readingProgress?.[passageId];
@@ -439,6 +479,8 @@ export function App() {
                 };
               });
             }}
+            onVocabLookup={handleVocabLookup}
+            onVocabUnassisted={handleVocabUnassisted}
           />
         ) : tab === 'library' ? (
           <LibraryView state={state} onSelectKanji={setSelectedKanji} />
@@ -453,6 +495,10 @@ export function App() {
               }))
             }
             synced={!!user}
+            hapticsEnabled={state.settings.hapticsEnabled}
+            onVocabUnassisted={handleVocabUnassisted}
+            onVocabLookup={handleVocabLookup}
+            onRecordAnswer={handlePracticeAnswer}
           />
         )}
       </main>

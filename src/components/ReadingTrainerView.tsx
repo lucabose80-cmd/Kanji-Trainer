@@ -1,19 +1,40 @@
-import { useMemo, useState } from 'react';
-import { BookOpenCheck, CheckCircle2, ChevronRight, Eye, EyeOff, RotateCcw, Sparkles } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { BookOpenCheck, CheckCircle2, ChevronRight, Eye, EyeOff, RotateCcw, Sparkles, X } from 'lucide-react';
 import { KANJI_READING_BANK, KanjiReadingPassage } from '../data/readingBank';
-import { JlptLevel, KanjiProgress, ReadingPassageProgress } from '../types/kanji';
+import { JlptLevel, KanjiProgress, ReadingPassageProgress, VocabProgress } from '../types/kanji';
+import {
+  assessKanjiTextFit,
+  getRecommendedKanjiLevel,
+  TextFitTier,
+} from '../utils/comprehensibleInput';
 import { isKanjiLearned } from '../utils/kanjiSession';
 import { triggerHaptic } from '../utils/haptics';
 import { generateKanjiReading } from '../utils/readingGenerator';
+import { extractVocabKeysFromKanjiText, lookupKanjiVocab } from '../utils/vocabSync';
 import { SpeakButton } from './SpeakButton';
 
 interface ReadingTrainerViewProps {
   defaultLevel: 'all' | JlptLevel;
   progress: Record<string, KanjiProgress>;
   readingProgress: Record<string, ReadingPassageProgress>;
+  vocabKnowledge: Record<string, VocabProgress>;
   hapticsEnabled: boolean;
   onRecordAnswer: (correct: boolean) => void;
   onCompletePassage: (passageId: string, score: number, total: number) => void;
+  onVocabLookup: (key: string) => void;
+  onVocabUnassisted: (keys: string[]) => void;
+}
+
+const FIT_ORDER: Record<TextFitTier, number> = { fit: 0, stretch: 1, hard: 2 };
+
+function fitBadgeStyle(tier: TextFitTier): React.CSSProperties {
+  if (tier === 'fit') {
+    return { background: 'rgba(22, 163, 74, 0.14)', color: '#15803d' };
+  }
+  if (tier === 'stretch') {
+    return { background: 'rgba(217, 119, 6, 0.14)', color: '#b45309' };
+  }
+  return { background: 'rgba(220, 38, 38, 0.12)', color: '#b91c1c' };
 }
 
 type Step = 'read' | 'quiz' | 'result';
@@ -22,6 +43,7 @@ function renderRubySegment(
   raw: string,
   progress: Record<string, KanjiProgress>,
   showAllFurigana: boolean,
+  onPeekToken?: (jp: string, reading: string) => void,
 ) {
   const parts: React.ReactNode[] = [];
   const regex = /([\u4e00-\u9faf]+)\[([^\]]+)\]/g;
@@ -37,17 +59,40 @@ function renderRubySegment(
     const allLearned = kanjiWord
       .split('')
       .every((ch) => isKanjiLearned(progress[ch]));
-    if (showAllFurigana || !allLearned) {
-      parts.push(
-        <ruby key={`r-${key++}`}>
+    const inner =
+      showAllFurigana || !allLearned ? (
+        <ruby>
           {kanjiWord}
           <rt>{reading}</rt>
-        </ruby>,
+        </ruby>
+      ) : (
+        kanjiWord
+      );
+    if (onPeekToken) {
+      parts.push(
+        <button
+          key={`b-${key++}`}
+          type="button"
+          onClick={() => onPeekToken(kanjiWord, reading)}
+          title={`Lesung & Bedeutung: ${reading}`}
+          style={{
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            margin: 0,
+            font: 'inherit',
+            color: 'inherit',
+            cursor: 'pointer',
+            borderBottom: '1px dotted rgba(128,128,128,0.45)',
+          }}
+        >
+          {inner}
+        </button>,
       );
     } else {
       parts.push(
         <span key={`k-${key++}`} title={`Lesung: ${reading}`}>
-          {kanjiWord}
+          {inner}
         </span>,
       );
     }
@@ -67,9 +112,12 @@ export function ReadingTrainerView({
   defaultLevel,
   progress,
   readingProgress,
+  vocabKnowledge,
   hapticsEnabled,
   onRecordAnswer,
   onCompletePassage,
+  onVocabLookup,
+  onVocabUnassisted,
 }: ReadingTrainerViewProps) {
   const [level, setLevel] = useState<'all' | JlptLevel>(defaultLevel);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -80,22 +128,53 @@ export function ReadingTrainerView({
   const [showTextInQuiz, setShowTextInQuiz] = useState(false);
   const [showAllFurigana, setShowAllFurigana] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [peekWord, setPeekWord] = useState<{ jp: string; reading: string; de?: string } | null>(null);
+  const lookedUpRef = useRef<Set<string>>(new Set());
+  const usedGlossaryRef = useRef<boolean>(false);
 
-  const pool = useMemo(
-    () =>
+  const recommendedLevel = useMemo(
+    () => getRecommendedKanjiLevel(progress),
+    [progress],
+  );
+
+  const pool = useMemo(() => {
+    const base =
       level === 'all'
         ? KANJI_READING_BANK
-        : KANJI_READING_BANK.filter((p) => p.level === level),
-    [level],
-  );
+        : KANJI_READING_BANK.filter((p) => p.level === level);
+    return base
+      .map((p, idx) => ({
+        p,
+        idx,
+        rank: FIT_ORDER[assessKanjiTextFit(p.textJp, p.level, progress, vocabKnowledge).tier],
+      }))
+      .sort((a, b) => a.rank - b.rank || a.idx - b.idx)
+      .map((entry) => entry.p);
+  }, [level, progress, vocabKnowledge]);
 
   const currentIdx = Math.max(
     0,
     pool.findIndex((p) => p.id === selectedId),
   );
   const passage = generatedPassage ?? pool[currentIdx] ?? pool[0];
+  const fit = useMemo(
+    () => assessKanjiTextFit(passage.textJp, passage.level, progress, vocabKnowledge),
+    [passage.textJp, passage.level, progress, vocabKnowledge],
+  );
   const plainText = useMemo(() => stripFurigana(passage.textJp), [passage.textJp]);
   const saved = readingProgress[passage.id];
+
+  const handlePeekToken = (jp: string, reading: string) => {
+    const fromGlossary = passage.glossary.find((g) => g.jp === jp);
+    const fromDict = lookupKanjiVocab(jp);
+    setPeekWord({
+      jp,
+      reading: fromGlossary?.reading ?? fromDict?.reading ?? reading,
+      de: fromGlossary?.de ?? fromDict?.de,
+    });
+    lookedUpRef.current.add(jp);
+    onVocabLookup(jp);
+  };
 
   const resetForPassage = (id: string) => {
     setGeneratedPassage(null);
@@ -104,16 +183,22 @@ export function ReadingTrainerView({
     setAnswers({});
     setShowGlossary(false);
     setShowTextInQuiz(false);
+    setPeekWord(null);
+    lookedUpRef.current.clear();
+    usedGlossaryRef.current = false;
   };
 
   const generateFresh = () => {
-    const target: JlptLevel = level === 'all' ? (genSeed % 2 === 0 ? 'N5' : 'N4') : level;
+    const target: JlptLevel = level === 'all' ? recommendedLevel : level;
     setGeneratedPassage(generateKanjiReading(target, Date.now() + genSeed));
     setGenSeed((s) => s + 1);
     setStep('read');
     setAnswers({});
     setShowGlossary(false);
     setShowTextInQuiz(false);
+    setPeekWord(null);
+    lookedUpRef.current.clear();
+    usedGlossaryRef.current = false;
   };
 
   const handleNext = () => {
@@ -135,6 +220,22 @@ export function ReadingTrainerView({
 
     if (Object.keys(nextAnswers).length === passage.questions.length) {
       const score = passage.questions.filter((q) => nextAnswers[q.id] === q.answer).length;
+      if (score / Math.max(1, passage.questions.length) >= 0.66) {
+        const glossaryKeys = new Set(passage.glossary.map((g) => g.jp.trim()));
+        const candidates = [
+          ...extractVocabKeysFromKanjiText(passage.textJp),
+          ...Array.from(glossaryKeys),
+        ];
+        const unassisted = Array.from(new Set(candidates)).filter((k) => {
+          if (!k) return false;
+          if (lookedUpRef.current.has(k)) return false;
+          if (usedGlossaryRef.current && glossaryKeys.has(k)) return false;
+          return true;
+        });
+        if (unassisted.length > 0) {
+          onVocabUnassisted(unassisted);
+        }
+      }
       onCompletePassage(passage.id, score, passage.questions.length);
       setStep('result');
     }
@@ -176,6 +277,9 @@ export function ReadingTrainerView({
                 setAnswers({});
                 setShowGlossary(false);
                 setShowTextInQuiz(false);
+                setPeekWord(null);
+                lookedUpRef.current.clear();
+                usedGlossaryRef.current = false;
               }}
             >
               {lvl === 'all' ? 'Alle' : lvl}
@@ -220,6 +324,7 @@ export function ReadingTrainerView({
           <div>
             <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 4, flexWrap: 'wrap' }}>
               <span className={`badge ${passage.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{passage.level}</span>
+              <span className="badge" style={fitBadgeStyle(fit.tier)}>{fit.labelDe}</span>
               <span className="muted" style={{ fontSize: '0.78rem' }}>{passage.genreDe}</span>
               {saved?.passed && (
                 <span className="badge badge-learned">
@@ -228,7 +333,7 @@ export function ReadingTrainerView({
               )}
             </div>
             <h2 style={{ margin: 0, fontSize: '1.15rem' }}>
-              {renderRubySegment(passage.title, progress, showAllFurigana)}
+              {renderRubySegment(passage.title, progress, showAllFurigana, handlePeekToken)}
             </h2>
             <p className="muted" style={{ margin: '2px 0 0', fontSize: '0.84rem' }}>{passage.summaryDe}</p>
           </div>
@@ -248,8 +353,37 @@ export function ReadingTrainerView({
                 lineHeight: 2.1,
               }}
             >
-              {renderRubySegment(passage.textJp, progress, showAllFurigana)}
+              {renderRubySegment(passage.textJp, progress, showAllFurigana, handlePeekToken)}
             </div>
+
+            {peekWord && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 8,
+                  padding: '8px 12px',
+                  borderRadius: 10,
+                  background: 'var(--surface-2, rgba(128,128,128,0.12))',
+                  fontSize: '0.86rem',
+                }}
+              >
+                <span>
+                  <strong>{peekWord.jp}</strong> ({peekWord.reading})
+                  {peekWord.de ? ` · ${peekWord.de}` : ''}
+                </span>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  style={{ width: 26, height: 26 }}
+                  onClick={() => setPeekWord(null)}
+                  aria-label="Hinweis schließen"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            )}
 
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
               <SpeakButton text={plainText} speed="normal" label="Vorlesen" />
@@ -265,7 +399,12 @@ export function ReadingTrainerView({
               <button
                 type="button"
                 className="btn-ghost"
-                onClick={() => setShowGlossary((v) => !v)}
+                onClick={() => {
+                  setShowGlossary((v) => {
+                    if (!v) usedGlossaryRef.current = true;
+                    return !v;
+                  });
+                }}
               >
                 <BookOpenCheck size={15} />
                 <span>{showGlossary ? 'Wörter ausblenden' : 'Wörter zeigen'}</span>
@@ -439,6 +578,9 @@ export function ReadingTrainerView({
                       setAnswers({});
                       setShowTextInQuiz(false);
                       setStep('read');
+                      setPeekWord(null);
+                      lookedUpRef.current.clear();
+                      usedGlossaryRef.current = false;
                     }}
                   >
                     <RotateCcw size={15} /> Nochmal lesen

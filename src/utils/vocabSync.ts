@@ -43,6 +43,31 @@ export const KANJI_VOCAB_LIST: KanjiVocabItem[] = (() => {
   return Array.from(map.values());
 })();
 
+const kanjiVocabByJp = new Map<string, KanjiVocabItem>();
+for (const item of KANJI_VOCAB_LIST) {
+  if (!kanjiVocabByJp.has(item.jp)) {
+    kanjiVocabByJp.set(item.jp, item);
+  }
+}
+
+export function lookupKanjiVocab(jp: string): KanjiVocabItem | undefined {
+  return kanjiVocabByJp.get(jp.trim());
+}
+
+export function extractVocabKeysFromKanjiText(textWithOrWithoutRuby: string): string[] {
+  const plain = textWithOrWithoutRuby.replace(/\[[^\]]*\]/g, '');
+  const found = new Set<string>();
+  for (const item of KANJI_VOCAB_LIST) {
+    const key = item.jp.trim();
+    if (!key) continue;
+    const hasKanji = /[\u4e00-\u9faf]/.test(key);
+    if ((key.length >= 2 || hasKanji) && plain.includes(key)) {
+      found.add(key);
+    }
+  }
+  return Array.from(found);
+}
+
 export interface KnownVocabPayload {
   known: string[];
   learning: string[];

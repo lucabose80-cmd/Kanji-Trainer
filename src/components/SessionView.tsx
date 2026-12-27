@@ -1,7 +1,7 @@
 import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getKanjiByChar } from '../data';
-import { KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
+import { JlptLevel, KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
 import { isKanjiLearned } from '../utils/kanjiSession';
 import {
   evaluateAllReadings,
@@ -42,6 +42,10 @@ interface SessionViewProps {
   onToggleLearned: (char: string, learned: boolean) => void;
   onExit: () => void;
   onRestart: () => void;
+  levelCheckLevel?: JlptLevel;
+  onPassLevelCheck?: (level: JlptLevel) => void;
+  onVocabLookup?: (key: string) => void;
+  onVocabUnassisted?: (keys: string[]) => void;
 }
 
 export function SessionView({
@@ -56,6 +60,10 @@ export function SessionView({
   onToggleLearned,
   onExit,
   onRestart,
+  levelCheckLevel,
+  onPassLevelCheck,
+  onVocabLookup,
+  onVocabUnassisted,
 }: SessionViewProps) {
   const [index, setIndex] = useState(0);
   const [readingInput, setReadingInput] = useState('');
@@ -70,12 +78,14 @@ export function SessionView({
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
   const lastAutoSpokenKeyRef = useRef<string | null>(null);
+  const checkSavedRef = useRef(false);
 
   const card = cards[index];
   const kanji = card ? getKanjiByChar(card.char) : undefined;
   const isFinished = index >= cards.length;
   const kProg = kanji ? progressMap[kanji.char] : undefined;
   const needsKanjiIntro =
+    !levelCheckLevel &&
     !!kanji &&
     !feedback &&
     !introducedChars.has(kanji.char) &&
@@ -86,6 +96,15 @@ export function SessionView({
     card?.type === 'word_reading' && kanji
       ? kanji.words[card.wordIndex ?? 0] ?? kanji.words[0]
       : undefined;
+
+  useEffect(() => {
+    if (!isFinished || !levelCheckLevel || checkSavedRef.current) return;
+    const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+    if (pct >= 80) {
+      checkSavedRef.current = true;
+      onPassLevelCheck?.(levelCheckLevel);
+    }
+  }, [isFinished, levelCheckLevel, answeredCount, correctCount, onPassLevelCheck]);
 
   useEffect(() => {
     unlockWebTts();
@@ -126,12 +145,22 @@ export function SessionView({
 
   if (isFinished) {
     const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+    const passedCheck = Boolean(levelCheckLevel && pct >= 80);
     return (
       <div className="card stack" style={{ alignItems: 'center', textAlign: 'center' }}>
-        <div className="summary-stamp">完</div>
-        <h1>Session geschafft!</h1>
+        <div className="summary-stamp">{levelCheckLevel ? (passedCheck ? '合' : '再') : '完'}</div>
+        <h1>
+          {levelCheckLevel
+            ? passedCheck
+              ? `${levelCheckLevel}-Test bestanden!`
+              : `${levelCheckLevel}-Test noch nicht bestanden`
+            : 'Session geschafft!'}
+        </h1>
         <p className="muted">
-          {correctCount} von {answeredCount} richtig ({pct}%). Gelernte Kanji werden automatisch synchronisiert.
+          {correctCount} von {answeredCount} richtig ({pct}%).
+          {levelCheckLevel && !passedCheck
+            ? ' Ab 80 % gilt der Test als bestanden.'
+            : ' Gelernte Kanji werden automatisch synchronisiert.'}
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
           <button type="button" className="btn-secondary" onClick={handleRestart}>
@@ -197,6 +226,11 @@ export function SessionView({
   const handleCheckWordReading = () => {
     if (feedback || !targetWord) return;
     const res = evaluateWordReading(targetWord, readingInput);
+    if (res.ok) {
+      onVocabUnassisted?.([targetWord.jp]);
+    } else {
+      onVocabLookup?.(targetWord.jp);
+    }
     finish(res.ok, res.msg);
   };
 
@@ -213,6 +247,7 @@ export function SessionView({
 
     const upcomingProg = progressMap[upcomingKanji.char];
     const upcomingNeedsIntro =
+      !levelCheckLevel &&
       !introducedChars.has(upcomingKanji.char) &&
       !seenIntroIds.includes(upcomingKanji.char) &&
       (upcomingProg?.srsStage ?? 0) < 2 &&

@@ -119,6 +119,7 @@ export function buildKanjiSession(
     categoryId?: KanjiCategoryId;
     singleChar?: string;
     count?: number;
+    checkLevel?: JlptLevel;
   },
   progressMap: Record<string, KanjiProgress>,
   allKanji = KANJI_LIST,
