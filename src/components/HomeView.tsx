@@ -1,7 +1,7 @@
 import { CheckCircle2, Flame, PenTool, Play, Target, Zap } from 'lucide-react';
 import { KANJI_CATEGORIES, KANJI_LIST } from '../data';
 import { JlptLevel, KanjiCategoryId, UserState } from '../types/kanji';
-import { getDueKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
+import { getDueKanjiCount, getWeakKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
 import { getTodayKey } from '../utils/storage';
 import { WeeklySummaryStrip } from './WeeklySummaryStrip';
 
@@ -28,6 +28,7 @@ export function HomeView({
 }: HomeViewProps) {
   const { levelFilter, dailyGoal } = state.settings;
   const dueCount = getDueKanjiCount(KANJI_LIST, state.progress, levelFilter);
+  const weakCount = getWeakKanjiCount(KANJI_LIST, state.progress, levelFilter);
   const learnedCount = KANJI_LIST.filter((k) => isKanjiLearned(state.progress[k.char])).length;
   const goalPct = Math.min(100, Math.round((state.todayStats.answered / Math.max(1, dailyGoal)) * 100));
   const checkLevel: JlptLevel = levelFilter === 'N4' ? 'N4' : 'N5';
@@ -57,28 +58,28 @@ export function HomeView({
         <div className="stats-row">
           <div className="stat-tile">
             <div className="stat-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <Flame size={18} color="var(--hanko)" /> {state.streakDays}
+              <Flame size={16} color="var(--hanko)" /> {state.streakDays}
             </div>
             <div className="stat-label">Streak (Tage)</div>
           </div>
           <div className="stat-tile">
-            <div className="stat-value">{state.todayStats.answered}/{dailyGoal}</div>
+            <div className="stat-value">{state.todayStats.answered}<small>/{dailyGoal}</small></div>
             <div className="stat-label">Heute geübt</div>
           </div>
           <div className="stat-tile">
             <div className="stat-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <CheckCircle2 size={18} color="var(--matcha)" /> {learnedCount}/{KANJI_LIST.length}
+              <CheckCircle2 size={16} color="var(--matcha)" /> <span>{learnedCount}<small>/{KANJI_LIST.length}</small></span>
             </div>
             <div className="stat-label">Gelernt</div>
           </div>
         </div>
 
         <div className="progress-track">
-          <div className="progress-fill" style={{ width: `${goalPct}%` }} />
+          <div className={state.todayStats.answered >= dailyGoal ? 'progress-fill done' : 'progress-fill'} style={{ width: `${goalPct}%` }} />
         </div>
 
         <button type="button" className="btn-primary" onClick={onStartDaily}>
-          <Play size={18} /> Tages-Session starten {dueCount > 0 ? `(${dueCount} fällig)` : `(${dailyGoal} Kanji)`}
+          <Play size={18} /> Tages-Session · {dueCount > 0 ? `${dueCount} fällig` : `${dailyGoal} Kanji`}
         </button>
       </section>
 
@@ -89,11 +90,13 @@ export function HomeView({
           </strong>
           <span className="muted" style={{ fontSize: '0.8rem' }}>Kurze Runde für zwischendurch</span>
         </button>
-        <button type="button" className="quick-card" onClick={onStartWeak}>
+        <button type="button" className="quick-card" onClick={onStartWeak} disabled={weakCount === 0}>
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Target size={16} color="var(--hanko)" /> Schwächen üben
           </strong>
-          <span className="muted" style={{ fontSize: '0.8rem' }}>Fällige &amp; schwierige Kanji</span>
+          <span className="muted" style={{ fontSize: '0.8rem' }}>
+            {weakCount === 0 ? 'Gerade nichts fällig' : 'Fällige & schwierige Kanji'}
+          </span>
         </button>
         <button type="button" className="quick-card" onClick={onStartDraw}>
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>

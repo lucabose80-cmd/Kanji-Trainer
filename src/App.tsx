@@ -32,6 +32,7 @@ import {
   buildKanjiSession,
   getLearnedKanjiArray,
   isKanjiLearned,
+  recordDailyActivity,
   recordKanjiResult,
   toggleKanjiLearned,
 } from './utils/kanjiSession';
@@ -85,7 +86,7 @@ type Tab = 'home' | 'reading' | 'library' | 'vocab';
 export function App() {
   const [state, setState] = useState<UserState>(() => loadUserState());
   const [tab, setTab] = useState<Tab>('home');
-  const [activeSession, setActiveSession] = useState<{ cards: KanjiSessionCard[]; startConfig: Parameters<typeof buildKanjiSession>[0] } | null>(null);
+  const [activeSession, setActiveSession] = useState<{ id: number; cards: KanjiSessionCard[]; startConfig: Parameters<typeof buildKanjiSession>[0] } | null>(null);
   const [selectedKanji, setSelectedKanji] = useState<KanjiEntry | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [otaUpdate, setOtaUpdate] = useState<OtaCheckResult | null>(null);
@@ -153,6 +154,23 @@ export function App() {
     };
   }, []);
 
+  // Tageswechsel auch dann übernehmen, wenn die App offen bleibt oder zurückkehrt
+  useEffect(() => {
+    const rollover = () => {
+      if (document.visibilityState === 'visible') setState((prev) => normalizeRollover(prev));
+    };
+    document.addEventListener('visibilitychange', rollover);
+    const timer = window.setInterval(rollover, 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', rollover);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab, activeSession?.id]);
+
   useEffect(() => {
     applyColorScheme(state.settings.colorScheme);
   }, [state.settings.colorScheme]);
@@ -193,10 +211,10 @@ export function App() {
           });
         });
         unsubVocab = subscribeKnownVocab(nextUser.uid, (payload) => {
-          setState((prev) => ({
-            ...prev,
-            vocabKnowledge: mergeRemoteKnownVocab(prev.vocabKnowledge, payload),
-          }));
+          setState((prev) => {
+            const vocabKnowledge = mergeRemoteKnownVocab(prev.vocabKnowledge, payload);
+            return vocabKnowledge === prev.vocabKnowledge ? prev : { ...prev, vocabKnowledge };
+          });
         });
         void ensureDailySyncCode(nextUser.uid)
           .then((code) => setDailySyncCode(code))
@@ -291,13 +309,17 @@ export function App() {
   }, []);
 
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
-    setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
+    setState((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, ...patch },
+      updatedAt: new Date().toISOString(),
+    }));
   }, []);
 
   const startSession = useCallback(
     (startConfig: Parameters<typeof buildKanjiSession>[0]) => {
       const cards = buildKanjiSession(startConfig, state.progress);
-      setActiveSession({ cards, startConfig });
+      setActiveSession((prev) => ({ id: (prev?.id ?? 0) + 1, cards, startConfig }));
     },
     [state.progress],
   );
@@ -321,23 +343,7 @@ export function App() {
   }, []);
 
   const handlePracticeAnswer = useCallback((ok: boolean) => {
-    setState((prev) => {
-      const today = getTodayKey();
-      const prevToday = prev.todayStats.date === today ? prev.todayStats : { date: today, answered: 0, correct: 0 };
-      const prevHist = prev.history?.[today] ?? { answered: 0, correct: 0 };
-      return {
-        ...prev,
-        todayStats: { date: today, answered: prevToday.answered + 1, correct: prevToday.correct + (ok ? 1 : 0) },
-        history: {
-          ...(prev.history ?? {}),
-          [today]: { answered: prevHist.answered + 1, correct: prevHist.correct + (ok ? 1 : 0) },
-        },
-        lastActiveDate: today,
-        totalAnswered: prev.totalAnswered + 1,
-        totalCorrect: prev.totalCorrect + (ok ? 1 : 0),
-        updatedAt: new Date().toISOString(),
-      };
-    });
+    setState((prev) => recordDailyActivity(prev, ok));
   }, []);
 
   const handleCheckUpdates = async (): Promise<string> => {
@@ -379,7 +385,7 @@ export function App() {
         <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             type="button"
-            className="sync-pill"
+            className="sync-pill sync-status"
             style={{ border: 'none', cursor: 'pointer', fontSize: '0.72rem' }}
             onClick={() => setSettingsOpen(true)}
             title="Cloud-Sync-Status"
@@ -414,6 +420,7 @@ export function App() {
 
         {activeSession ? (
           <SessionView
+            key={activeSession.id}
             cards={activeSession.cards}
             progressMap={state.progress}
             seenIntroIds={state.seenIntroIds}

@@ -84,7 +84,7 @@ export const KANJI_N5: KanjiEntry[] = hydrate('N5', [
   ['駅', 'society', 'Bahnhof', 'エキ', '', 14, 'Ein Pferd (馬) macht Halt an der Station.', '駅:えき:Bahnhof;東京駅:とうきょうえき:Bahnhof Tokio'],
   ['店', 'society', 'Laden|Geschäft', 'テン', 'みせ', 8, 'Ein Stand unter einem Dach (广).', '店:みせ:Laden;喫茶店:きっさてん:Café'],
   ['家', 'society', 'Haus|Zuhause', 'カ|ケ', 'いえ|うち', 10, 'Unter dem Dach wohnt ein Schwein (豕).', '家:いえ:Haus;家族:かぞく:Familie'],
-  ['会', 'society', 'Treffen|Firma', 'カイ|エ', 'あ(う)', 6, 'Menschen treffen sich unter einem Dach.', '会社:かいしゃ:Firma;会う:あう:treffen'],
+  ['会', 'society', 'Treffen|Versammlung', 'カイ|エ', 'あ(う)', 6, 'Menschen treffen sich unter einem Dach.', '会社:かいしゃ:Firma;会う:あう:treffen'],
   ['社', 'society', 'Firma|Schrein', 'シャ', 'やしろ', 7, 'Altar (示) auf der Erde (土).', '会社:かいしゃ:Firma;社員:しゃいん:Angestellter'],
   ['国', 'society', 'Land', 'コク', 'くに', 8, 'Ein Juwel (玉) innerhalb von Grenzen (囗).', '国:くに:Land;外国:がいこく:Ausland'],
   ['東', 'society', 'Osten', 'トウ', 'ひがし', 8, 'Sonne (日) scheint durch einen Baum (木).', '東京:とうきょう:Tokio;東:ひがし:Osten'],

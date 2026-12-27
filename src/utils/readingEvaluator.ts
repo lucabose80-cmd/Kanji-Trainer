@@ -73,11 +73,26 @@ export function evaluateMultiReading(
   };
 }
 
+/** Ebenfalls korrekte Lesungen neben der im Datensatz hinterlegten Hauptlesung. */
+const ALTERNATIVE_WORD_READINGS: Record<string, string[]> = {
+  明日: ['あす'],
+  家: ['うち'],
+  私: ['わたくし'],
+  日本: ['にっぽん'],
+  良い: ['いい'],
+  何: ['なん'],
+  十: ['とお'],
+  開く: ['ひらく'],
+  十分: ['じっぷん'],
+  十個: ['じっこ'],
+};
+
 export function evaluateWordReading(
   word: KanjiWord,
   input: string,
 ): { ok: boolean; msg: string } {
-  const ok = normalizeReading(input) === normalizeReading(word.reading);
+  const accepted = [word.reading, ...(ALTERNATIVE_WORD_READINGS[word.jp] ?? [])].map(normalizeReading);
+  const ok = accepted.includes(normalizeReading(input));
   return {
     ok,
     msg: ok

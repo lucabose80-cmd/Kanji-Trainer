@@ -38,10 +38,10 @@ export function KanjiDetailDialog({
     <ModalDialog open={!!kanji} onClose={handleClose} title={kanji ? `${kanji.char} · ${kanji.meaningDe.join(', ')}` : ''}>
       {kanji && (
         <>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', gap: 6 }}>
               <span className={`badge ${kanji.level === 'N5' ? 'badge-n5' : 'badge-n4'}`}>{kanji.level}</span>
-              <span className="badge" style={{ background: 'var(--surface-2)' }}>{kanji.strokes} Striche</span>
+              <span className="badge" style={{ background: 'var(--surface-2)' }}>{kanji.strokes} {kanji.strokes === 1 ? 'Strich' : 'Striche'}</span>
             </div>
             <button
               type="button"
@@ -55,7 +55,7 @@ export function KanjiDetailDialog({
 
           <div className="kanji-hero-char">{kanji.char}</div>
 
-          <div className="stats-row" style={{ gridTemplateColumns: '1fr 1fr' }}>
+          <div className="stats-row" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
             <div className="stat-tile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <div style={{ minWidth: 0 }}>
                 <div className="stat-label">On’yomi</div>

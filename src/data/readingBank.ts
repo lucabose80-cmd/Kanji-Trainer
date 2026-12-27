@@ -183,7 +183,7 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
     title: '図書館[としょかん]の午後[ごご]',
     genreDe: 'Lernen',
     textJp:
-      '学校[がっこう]の後[あと]で、静[しず]かな図書館[としょかん]へ行[い]きました。日本語[にほんご]の本[ほん]を一時間[いちじかん]読[よ]んで、新[あたら]しい漢字[かんじ]を十[じゅう]書[か]きました。',
+      '学校[がっこう]の後[あと]で、静[しず]かな図書館[としょかん]へ行[い]きました。日本語[にほんご]の本[ほん]を一時間[いちじかん]読[よ]んで、新[あたら]しい漢字[かんじ]を十個[じゅっこ]書[か]きました。',
     summaryDe: 'Nach der Schule in der ruhigen Bibliothek lernen.',
     focusKanji: ['後', '語', '読', '書', '十', '時', '間', '本'],
     glossary: [
@@ -211,23 +211,23 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
         questionDe: 'Wie viele neue Kanji hat sie geschrieben?',
         choices: ['5', '10', '20'],
         answer: '10',
-        explanationDe: '„新しい漢字を十書きました“ = schrieb zehn neue Kanji.',
+        explanationDe: '„新しい漢字を十個書きました“ = schrieb zehn neue Kanji.',
       },
     ],
   },
   {
     id: 'kr-n5-6',
     level: 'N5',
-    title: '北[きた]と南[みなみ]の地図[ちず]',
+    title: '東京駅[とうきょうえき]のまわり',
     genreDe: 'Orientierung',
     textJp:
       '東京駅[とうきょうえき]の東[ひがし]には大[おお]きいホテルがあります。西[にし]には高[たか]いビルがたくさんあります。駅[えき]から北[きた]へ五分[ごふん]歩[ある]きます。そこに私[わたし]の会社[かいしゃ]があります。',
     summaryDe: 'Wegbeschreibung rund um den Bahnhof Tokio.',
-    focusKanji: ['東', '西', '北', '高', '道', '分', '歩', '社'],
+    focusKanji: ['東', '西', '北', '高', '駅', '分', '歩', '社'],
     glossary: [
       { jp: '東', reading: 'ひがし', de: 'Osten' },
       { jp: '西', reading: 'にし', de: 'Westen' },
-      { jp: '北の道', reading: 'きたのみち', de: 'nördliche Straße' },
+      { jp: '五分', reading: 'ごふん', de: 'fünf Minuten' },
       { jp: '会社', reading: 'かいしゃ', de: 'Firma / Büro' },
     ],
     questions: [
@@ -250,7 +250,7 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
         questionDe: 'Wie weit ist die Firma entfernt?',
         choices: ['5 Minuten zu Fuß', '15 Minuten zu Fuß', '10 Minuten mit dem Bus'],
         answer: '5 Minuten zu Fuß',
-        explanationDe: '„北の道を五分歩くと、私の会社です“.',
+        explanationDe: '„北へ五分歩きます。そこに私の会社があります“ = 5 Minuten nach Norden gehen, dort ist die Firma.',
       },
     ],
   },
@@ -295,7 +295,7 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
   {
     id: 'kr-n4-2',
     level: 'N4',
-    title: '病院[びょういん]へ行[い]く前[まえ]に',
+    title: '病院[びょういん]へ行[い]った日[ひ]',
     genreDe: 'Gesundheit',
     textJp:
       '昨日[きのう]の夜[よる]から頭[あたま]が痛[いた]くて、熱[ねつ]も少[すこ]しありました。今朝[けさ]は会社[かいしゃ]を休[やす]んで、駅[えき]の近[ちか]くの病院[びょういん]へ行[い]きました。薬[くすり]を飲[の]んで、家[いえ]で寝[ね]ます。',
@@ -400,7 +400,7 @@ export const KANJI_READING_BANK: KanjiReadingPassage[] = [
       },
       {
         id: 'krq-n4-4c',
-        questionDe: 'Was ist laut Text am wichtigsten?',
+        questionDe: 'Was ist laut Text wichtig?',
         choices: ['Teure Bücher', 'Dranbleiben / weitermachen', 'Nur Grammatik'],
         answer: 'Dranbleiben / weitermachen',
         explanationDe: '„続けることが大切です“ = Dranbleiben ist wichtig.',

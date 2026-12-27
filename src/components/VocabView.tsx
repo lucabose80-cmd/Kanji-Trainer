@@ -1,5 +1,6 @@
 import { CheckCircle2, HelpCircle, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { getKanjiByChar } from '../data';
 import { TtsSpeed, VocabProgress } from '../types/kanji';
 import { triggerHaptic } from '../utils/haptics';
 import { getVocabProgress, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
@@ -39,7 +40,11 @@ function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | 'N5' | 'N4', seed
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
   const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
-  const sorted = [...pool].sort((a, b) => rank(a.status) - rank(b.status));
+  // Innerhalb einer Stufe mischen, sonst fragt jedes Quiz dieselben ersten Wörter ab
+  const sorted = pool
+    .map((row) => ({ row, order: Math.random() }))
+    .sort((a, b) => rank(a.row.status) - rank(b.row.status) || a.order - b.order)
+    .map((entry) => entry.row);
   const picked = sorted.slice(0, Math.min(10, sorted.length));
   return picked.map((item, qi) => {
     const distractors: string[] = [];
@@ -94,7 +99,8 @@ export function VocabView({
       if (byKey.has(key)) continue;
       const known = isVocabKnown(vocabKnowledge, key);
       const status = known ? 'known' : progress.exposures > 0 || progress.lookups > 0 ? 'learning' : 'new';
-      byKey.set(key, { key, reading: '', de: 'Aus Bunpou-Trainer / Übung', level: 'SYNC', status, progress });
+      const kanji = getKanjiByChar(key);
+      byKey.set(key, { key, reading: '', de: kanji ? kanji.meaningDe.join(' / ') : 'Aus Bunpou-Trainer / Übung', level: 'SYNC', status, progress });
     }
 
     return Array.from(byKey.values());
@@ -316,6 +322,10 @@ export function VocabView({
           </button>
         ))}
       </div>
+
+      {filtered.length === 0 && (
+        <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>Keine Vokabeln gefunden.</p>
+      )}
 
       <div className="stack" style={{ gap: 8 }}>
         {visibleRows.map((row) => (

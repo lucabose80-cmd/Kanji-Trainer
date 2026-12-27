@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { KANJI_LIST } from '../data';
 import { JlptLevel, KanjiEntry, UserState } from '../types/kanji';
+import { normalizeReading } from '../utils/readingEvaluator';
 import { isKanjiLearned } from '../utils/kanjiSession';
 
 interface LibraryViewProps {
@@ -16,6 +17,7 @@ export function LibraryView({ state, onSelectKanji }: LibraryViewProps) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const qReading = normalizeReading(q);
     return KANJI_LIST.filter((k) => {
       if (level !== 'all' && k.level !== level) return false;
       const learned = isKanjiLearned(state.progress[k.char]);
@@ -25,8 +27,7 @@ export function LibraryView({ state, onSelectKanji }: LibraryViewProps) {
       return (
         k.char.includes(q) ||
         k.meaningDe.some((m) => m.toLowerCase().includes(q)) ||
-        k.onyomi.some((r) => r.toLowerCase().includes(q)) ||
-        k.kunyomi.some((r) => r.toLowerCase().includes(q))
+        (qReading.length > 0 && [...k.onyomi, ...k.kunyomi].some((r) => normalizeReading(r).includes(qReading)))
       );
     });
   }, [level, status, query, state.progress]);
@@ -70,6 +71,10 @@ export function LibraryView({ state, onSelectKanji }: LibraryViewProps) {
           ))}
         </div>
       </div>
+
+      {filtered.length === 0 && (
+        <p className="muted" style={{ textAlign: 'center', padding: '24px 0' }}>Keine Kanji gefunden.</p>
+      )}
 
       <div className="kanji-grid">
         {filtered.map((k) => {
