@@ -1,5 +1,5 @@
 import { getApps, initializeApp } from 'firebase/app';
-import { deleteDoc, doc, getDoc, getFirestore, onSnapshot, setDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, getFirestore, onSnapshot, runTransaction, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import {
   loadDailyResetHour,
@@ -187,6 +187,36 @@ export async function pushResetHourToNihongo(
   }
 }
 
+/**
+ * Uploads a reset hour chosen on this device while signed out or offline.
+ * A newer choice that is already in the cloud always stays.
+ */
+async function pushLocalResetHourIfNewer(uid: string, syncCode: string | null): Promise<void> {
+  const resetHourUpdatedAt = loadDailyResetHourUpdatedAt();
+  if (!resetHourUpdatedAt || !navigator.onLine) return;
+  const resetHour = loadDailyResetHour();
+
+  const pushTo = (path: string, extraFields: Record<string, unknown>) =>
+    runTransaction(db, async (transaction) => {
+      const ref = doc(db, path);
+      const snap = await transaction.get(ref);
+      const remoteUpdatedAt = snap.data()?.resetHourUpdatedAt;
+      if (typeof remoteUpdatedAt === 'string' && remoteUpdatedAt >= resetHourUpdatedAt) return;
+      transaction.set(
+        ref,
+        { ...extraFields, resetHour, resetHourUpdatedAt, updatedAt: new Date().toISOString() },
+        { merge: true },
+      );
+    }).catch((err) => {
+      console.warn('ResetHour upload deferred:', err);
+    });
+
+  await pushTo(`users/${uid}/shared/syncConfig`, {});
+  if (syncCode && SYNC_CODE_RE.test(syncCode)) {
+    await pushTo(`dailySync/${syncCode}`, { ownerUid: uid });
+  }
+}
+
 export function subscribeSharedResetHour(
   uid: string,
   syncCode: string | null,
@@ -213,6 +243,11 @@ export function subscribeSharedResetHour(
         },
       ),
     );
+
+    const pushLocal = () => void pushLocalResetHourIfNewer(uid, syncCode);
+    pushLocal();
+    window.addEventListener('online', pushLocal);
+    unsubs.push(() => window.removeEventListener('online', pushLocal));
   }
 
   if (syncCode && SYNC_CODE_RE.test(syncCode)) {
