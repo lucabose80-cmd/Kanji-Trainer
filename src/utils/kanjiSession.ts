@@ -57,9 +57,17 @@ export function getLearnedKanjiArray(map: Record<string, KanjiProgress>): string
     .sort();
 }
 
+/**
+ * Fällig ist, was jetzt oder noch am laufenden Lerntag (bis zur Reset-Zeit) dran ist.
+ * Heute schon Geübtes kommt erst zur genauen Uhrzeit wieder, sonst käme nie etwas Neues.
+ */
 export function isKanjiDue(p: KanjiProgress, now = Date.now()): boolean {
   if (!p.nextDueAt) return false;
-  return new Date(p.nextDueAt).getTime() <= now;
+  const dueAt = new Date(p.nextDueAt);
+  if (dueAt.getTime() <= now) return true;
+  if (!p.lastPracticedAt) return false;
+  const today = getTodayKey(new Date(now));
+  return getTodayKey(dueAt) <= today && getTodayKey(new Date(p.lastPracticedAt)) < today;
 }
 
 export function isKanjiWeak(p: KanjiProgress): boolean {
