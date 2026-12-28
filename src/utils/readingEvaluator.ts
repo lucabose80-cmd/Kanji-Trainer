@@ -1,76 +1,9 @@
+import { OTHER_VALID_READINGS } from '../data/otherReadings';
 import { KanjiEntry, KanjiWord } from '../types/kanji';
 import { finalizeRomaji, katakanaToHiragana } from './romajiToKana';
 
 export function normalizeReading(r: string): string {
   return katakanaToHiragana(finalizeRomaji(r.trim())).replace(/[()（）・\-\s]/g, '');
-}
-
-export function evaluateMultiReading(
-  kanji: KanjiEntry,
-  kunInput: string,
-  onInput: string,
-): { ok: boolean; kunOk: boolean; onOk: boolean; msg: string } {
-  const hasKun = kanji.kunyomi.length > 0;
-  const hasOn = kanji.onyomi.length > 0;
-
-  const kunCandidates = [
-    ...kanji.kunyomi,
-    ...kanji.kunyomi.map((k) => k.replace(/\(.*?\)/g, '')),
-  ]
-    .map(normalizeReading)
-    .filter(Boolean);
-
-  const onCandidates = kanji.onyomi.map(normalizeReading).filter(Boolean);
-
-  const normKun = normalizeReading(kunInput);
-  const normOn = normalizeReading(onInput);
-
-  const kunOk = !hasKun || (normKun.length > 0 && kunCandidates.includes(normKun));
-  const onOk = !hasOn || (normOn.length > 0 && onCandidates.includes(normOn));
-
-  if (hasKun && hasOn) {
-    if (kunOk && onOk) {
-      return { ok: true, kunOk, onOk, msg: 'Perfekt! Kun- und On-Lesung sitzen.' };
-    }
-    if (kunOk) {
-      return {
-        ok: false,
-        kunOk,
-        onOk,
-        msg: `Kun-Lesung stimmt, aber On-Lesung fehlt/falsch (On: ${kanji.onyomi.join('・')}).`,
-      };
-    }
-    if (onOk) {
-      return {
-        ok: false,
-        kunOk,
-        onOk,
-        msg: `On-Lesung stimmt, aber Kun-Lesung fehlt/falsch (Kun: ${kanji.kunyomi.join('・')}).`,
-      };
-    }
-    return {
-      ok: false,
-      kunOk,
-      onOk,
-      msg: `Kun: ${kanji.kunyomi.join('・')} · On: ${kanji.onyomi.join('・')}`,
-    };
-  }
-
-  if (hasOn) {
-    return {
-      ok: onOk,
-      kunOk,
-      onOk,
-      msg: onOk ? 'Richtig gelesen!' : `On-Lesung: ${kanji.onyomi.join('・')}`,
-    };
-  }
-
-  return {
-    ok: kunOk,
-    kunOk,
-    onOk,
-    msg: kunOk ? 'Richtig gelesen!' : `Kun-Lesung: ${kanji.kunyomi.join('・')}`,
-  };
 }
 
 /** Ebenfalls korrekte Lesungen neben der im Datensatz hinterlegten Hauptlesung. */
@@ -146,4 +79,35 @@ export function evaluateAllReadings(
     extra,
     msg: parts.join(' · '),
   };
+}
+
+/**
+ * Prüft frei geschriebene Lesungen, ohne Kun und On zu unterscheiden. Reihenfolge und Kana-Art sind egal,
+ * die Endung in Klammern darf fehlen. Jede Eingabe deckt genau eine Lesung ab.
+ */
+export function evaluateWrittenReadings(
+  kanji: KanjiEntry,
+  input: string,
+): ReturnType<typeof evaluateAllReadings> {
+  const entries = [
+    ...new Set(input.split(/[\s、，,・･;；/／。]+/).map(normalizeReading).filter(Boolean)),
+  ];
+  const open = new Set(getAllKanjiReadings(kanji));
+  const matched: string[] = [];
+  const take = (entry: string, toForm: (reading: string) => string): boolean => {
+    const hit = [...open].find((r) => normalizeReading(toForm(r)) === entry);
+    if (!hit) return false;
+    open.delete(hit);
+    matched.push(hit);
+    return true;
+  };
+
+  // Erst vollständige Lesungen zuordnen, damit z. B. うた nicht als Stamm von うた(う) verbraucht wird
+  const unmatched = entries
+    .filter((e) => !take(e, (r) => r))
+    .filter((e) => !take(e, (r) => r.replace(/\(.*?\)/g, '')));
+  // Gültige, aber nicht abgefragte Lesungen sind kein Fehler
+  const wrong = unmatched.filter((e) => !OTHER_VALID_READINGS[kanji.char]?.includes(e));
+
+  return evaluateAllReadings(kanji, [...matched, ...wrong]);
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { buildKanjiSession, getLearnedKanjiArray, isKanjiLearned } from '../kanjiSession';
-import { evaluateMultiReading, evaluateWordReading } from '../readingEvaluator';
+import { evaluateWordReading, evaluateWrittenReadings } from '../readingEvaluator';
 import { convertRomajiToHiragana } from '../romajiToKana';
 
 describe('Kanji curriculum integrity', () => {
@@ -67,24 +67,26 @@ describe('kanjiSession & romaji', () => {
 });
 
 describe('readingEvaluator', () => {
-  it('requires both Kun and On readings when present and tolerates okurigana stems', () => {
-    const ichi = KANJI_LIST.find((k) => k.char === '一')!;
-    expect(evaluateMultiReading(ichi, 'ひと', 'ichi').ok).toBe(true);
-    expect(evaluateMultiReading(ichi, 'hitotsu', 'イチ').ok).toBe(true);
-    const missingOn = evaluateMultiReading(ichi, 'ひとつ', 'wrong');
-    expect(missingOn.ok).toBe(false);
-    expect(missingOn.kunOk).toBe(true);
-    expect(missingOn.onOk).toBe(false);
-    expect(missingOn.msg).toContain('On-Lesung');
+  it('requires every written reading in any order without separating Kun and On', () => {
+    const find = (char: string) => KANJI_LIST.find((k) => k.char === char)!;
+    const ichi = find('一');
+    for (const input of ['ひとつ イチ イツ', 'いち、ひと、いつ', 'itsu, ichi, hitotsu', 'イチ　ひと(つ)　いつ']) {
+      expect(evaluateWrittenReadings(ichi, input).ok, input).toBe(true);
+    }
+    expect(evaluateWrittenReadings(ichi, 'ひとつ いつ')).toMatchObject({ ok: false, missing: ['イチ'], extra: [] });
+    expect(evaluateWrittenReadings(ichi, 'ichi hitotsu itsu san')).toMatchObject({ ok: false, missing: [], extra: ['さん'] });
 
-    const missingKun = evaluateMultiReading(ichi, 'wrong', 'いち');
-    expect(missingKun.ok).toBe(false);
-    expect(missingKun.onOk).toBe(true);
-    expect(missingKun.kunOk).toBe(false);
-    expect(missingKun.msg).toContain('Kun-Lesung');
+    for (const k of KANJI_LIST) {
+      const all = getAllKanjiReadings(k);
+      expect(evaluateWrittenReadings(k, [...all].reverse().join(' ')).ok, k.char).toBe(true);
+      if (all.length > 1) expect(evaluateWrittenReadings(k, all.slice(1).join(' ')).ok, k.char).toBe(false);
+    }
 
-    const onOnly = KANJI_LIST.find((k) => k.onyomi.length > 0 && k.kunyomi.length === 0)!;
-    expect(evaluateMultiReading(onOnly, '', onOnly.onyomi[0]).ok).toBe(true);
+    // Ein gemeinsamer Stamm zählt nur für eine der beiden Lesungen
+    expect(evaluateWrittenReadings(find('回'), 'まわ カイ').ok).toBe(false);
+    // Gültige Lesung außerhalb des Trainers (よ) ist kein Fehler
+    const yon = find('四');
+    expect(evaluateWrittenReadings(yon, [...getAllKanjiReadings(yon), 'よ'].join(' ')).ok).toBe(true);
   });
 
   it('evaluates contextual word readings accurately', () => {
