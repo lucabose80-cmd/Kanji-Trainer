@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { KANJI_READING_BANK } from '../../data/readingBank';
 import { KanjiProgress } from '../../types/kanji';
@@ -6,6 +6,7 @@ import { mergeStreak } from '../cloudSync';
 import {
   buildKanjiSession,
   getQuizMeaning,
+  isKanjiDue,
   recordDailyActivity,
   recordKanjiResult,
 } from '../kanjiSession';
@@ -162,5 +163,38 @@ describe('Regressionen', () => {
     expect(keys).toContain('電車');
     expect(keys).not.toContain('車');
     expect(keys).not.toContain('春');
+  });
+});
+
+describe('Tages-Session: Fälliges zuerst', () => {
+  // Mittags, damit der Test unabhängig von Uhrzeit und Reset-Stunde ist.
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 28, 12));
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const entry = (practiced: Date, due: Date, extra = {}) => ({
+    srsStage: 2,
+    manualLearned: false,
+    correctCount: 2,
+    wrongCount: 0,
+    lastPracticedAt: practiced.toISOString(),
+    nextDueAt: due.toISOString(),
+    ...extra,
+  });
+
+  it('zieht vor, was erst im Lauf des Tages fällig wird', () => {
+    const p = entry(new Date(2026, 11, 27, 20), new Date(2026, 11, 28, 20));
+    expect(isKanjiDue(p)).toBe(true);
+    // Nach Mitternacht, aber vor der Reset-Zeit (3 Uhr), zählt noch zum selben Lerntag.
+    expect(isKanjiDue({ ...p, nextDueAt: new Date(2026, 11, 29, 2).toISOString() })).toBe(true);
+    expect(isKanjiDue({ ...p, nextDueAt: new Date(2026, 11, 29, 4).toISOString() })).toBe(false);
+    const cards = buildKanjiSession({ mode: 'daily', levelFilter: 'all', count: 5 }, { 水: p });
+    expect(cards[0].char).toBe('水');
+  });
+
+  it('wiederholt heute schon Geübtes nicht vor der Zeit', () => {
+    expect(isKanjiDue(entry(new Date(2026, 11, 28, 10), new Date(2026, 11, 28, 22)))).toBe(false);
   });
 });
