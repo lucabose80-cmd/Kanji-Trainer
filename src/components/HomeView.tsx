@@ -102,7 +102,7 @@ export function HomeView({
             <Target size={16} color="var(--hanko)" /> Schwächen üben
           </strong>
           <span className="muted" style={{ fontSize: '0.8rem' }}>
-            {weakCount === 0 ? 'Gerade nichts fällig' : 'Fällige & schwierige Kanji'}
+            {weakCount === 0 ? 'Gerade nichts fällig' : `${weakCount} Kanji wiederholen`}
           </span>
         </button>
         <button type="button" className="quick-card" onClick={onStartDraw}>
