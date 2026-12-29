@@ -7,7 +7,7 @@ export function normalizeReading(r: string): string {
 }
 
 /** Ebenfalls korrekte Lesungen neben der im Datensatz hinterlegten Hauptlesung. */
-const ALTERNATIVE_WORD_READINGS: Record<string, string[]> = {
+export const ALTERNATIVE_WORD_READINGS: Record<string, string[]> = {
   明日: ['あす'],
   家: ['うち'],
   私: ['わたくし'],

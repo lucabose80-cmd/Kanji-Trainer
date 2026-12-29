@@ -51,6 +51,10 @@ export interface VocabProgress {
   lookups: number;
   known: boolean;
   lastSeenAt: string | null;
+  /** Letzter Neubeginn des Zählers (nachgeschlagen oder abgehakt); fehlt in Ständen älterer Versionen. */
+  resetAt?: string | null;
+  /** Ohne Hilfe gelesen, je App; die Summe ist `exposures`. */
+  seen?: { before: number; kanji: number; bunpou: number };
 }
 
 export interface HistoryDayStats {

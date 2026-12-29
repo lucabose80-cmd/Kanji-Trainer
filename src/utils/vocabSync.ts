@@ -3,6 +3,7 @@ import { KANJI_LIST } from '../data';
 import { SHARED_VOCAB_LIST } from '../data/sharedVocab';
 import { db } from '../firebase';
 import { KanjiLevel, VocabProgress } from '../types/kanji';
+import { countUnassisted, KNOWN_AFTER, knownFromList, mergeVocabEntry, restartAfterLookup, restartManually } from './sharedVocabCount';
 
 export const KNOWN_VOCAB_CACHE_KEY = 'known_vocab_cache';
 
@@ -56,32 +57,6 @@ export function lookupKanjiVocab(jp: string): KanjiVocabItem | undefined {
   return kanjiVocabByJp.get(jp.trim());
 }
 
-const KANJI_RE = /[\u4e00-\u9faf]/;
-
-export function extractVocabKeysFromKanjiText(textWithOrWithoutRuby: string): string[] {
-  const plain = textWithOrWithoutRuby.replace(/\[[^\]]*\]/g, '');
-  const found = new Set<string>();
-  for (const item of KANJI_VOCAB_LIST) {
-    const key = item.jp.trim();
-    if (!key) continue;
-    const hasKanji = KANJI_RE.test(key);
-    if (key.length < 2 && !hasKanji) continue;
-    const isShortKana = /^[\u3041-\u309f]{1,2}$/.test(key);
-    // Nur ganze Wörter zählen: 電車 soll nicht auch 車 als gelesen werten.
-    for (let at = plain.indexOf(key); at >= 0; at = plain.indexOf(key, at + 1)) {
-      const before = plain[at - 1] ?? '';
-      const after = plain[at + key.length] ?? '';
-      // „猫はいます“ enthält nicht das Wort はい.
-      if (isShortKana && before !== '' && !/[\s、。！？「」『』（）・]/.test(before)) continue;
-      if (KANJI_RE.test(key[0]) && KANJI_RE.test(before)) continue;
-      if (KANJI_RE.test(key[key.length - 1]) && KANJI_RE.test(after)) continue;
-      found.add(key);
-      break;
-    }
-  }
-  return Array.from(found);
-}
-
 export interface KnownVocabPayload {
   known: string[];
   learning: string[];
@@ -107,7 +82,7 @@ export function getVocabProgress(
 export function isVocabKnown(map: Record<string, VocabProgress>, key: string): boolean {
   const entry = map[key];
   if (!entry) return false;
-  return entry.known || entry.exposures >= 3;
+  return entry.known || entry.exposures >= KNOWN_AFTER;
 }
 
 export function countKnownVocab(map: Record<string, VocabProgress>): number {
@@ -119,41 +94,22 @@ export function recordVocabLookup(
   key: string,
 ): Record<string, VocabProgress> {
   const clean = key.trim();
-  if (!clean) return map;
-  const prev = getVocabProgress(map, clean);
-  return {
-    ...map,
-    [clean]: {
-      exposures: 0,
-      lookups: prev.lookups + 1,
-      known: false,
-      lastSeenAt: new Date().toISOString(),
-    },
-  };
+  return clean ? { ...map, [clean]: restartAfterLookup(map[clean]) } : map;
 }
 
 export function recordVocabUnassistedExposure(
   map: Record<string, VocabProgress>,
   keys: string[],
 ): Record<string, VocabProgress> {
-  if (keys.length === 0) return map;
-  const now = new Date().toISOString();
   const next = { ...map };
-  for (const raw of keys) {
-    const clean = raw.trim();
+  let changed = false;
+  for (const key of keys) {
+    const clean = key.trim();
     if (!clean) continue;
-    const prev = getVocabProgress(next, clean);
-    const exposures = prev.exposures + 1;
-    const promoted = prev.known || exposures >= 3;
-    next[clean] = {
-      ...prev,
-      exposures,
-      lookups: promoted ? 0 : prev.lookups,
-      known: promoted,
-      lastSeenAt: now,
-    };
+    next[clean] = countUnassisted(next[clean]);
+    changed = true;
   }
-  return next;
+  return changed ? next : map;
 }
 
 export function setVocabKnownManual(
@@ -161,17 +117,8 @@ export function setVocabKnownManual(
   key: string,
   known: boolean,
 ): Record<string, VocabProgress> {
-  const prev = getVocabProgress(map, key);
-  return {
-    ...map,
-    [key]: {
-      ...prev,
-      known,
-      lookups: known ? 0 : prev.lookups,
-      exposures: known ? Math.max(prev.exposures, 3) : 0,
-      lastSeenAt: new Date().toISOString(),
-    },
-  };
+  const clean = key.trim();
+  return clean ? { ...map, [clean]: restartManually(map[clean], known) } : map;
 }
 
 export function extractKnownAndLearningLists(
@@ -187,27 +134,22 @@ export function extractKnownAndLearningLists(
 }
 
 /**
- * Adds words from the shared lists that are missing here. The lists have no timestamps, so for a word
- * with an own entry `mergeVocabKnowledge` decides. Returns the same `local` reference without changes.
+ * Adds known words from the shared lists that are missing here. The lists carry no counts, so words still
+ * being learned come from `subscribeOtherAppVocab`; an own entry is always more exact than the list.
+ * Returns the same `local` reference without changes.
  */
 export function mergeRemoteKnownVocab(
   local: Record<string, VocabProgress>,
   remote: KnownVocabPayload,
 ): Record<string, VocabProgress> {
+  const missing = remote.known.map((raw) => raw.trim()).filter((key) => key && !local[key]);
+  if (missing.length === 0) return local;
   const next = { ...local };
-  let changed = false;
-  const add = (raw: string, known: boolean) => {
-    const key = raw.trim();
-    if (!key || next[key]) return;
-    changed = true;
-    next[key] = { exposures: known ? 3 : 1, lookups: 0, known, lastSeenAt: null };
-  };
-  remote.known.forEach((key) => add(key, true));
-  remote.learning.forEach((key) => add(key, false));
-  return changed ? next : local;
+  for (const key of missing) next[key] = knownFromList();
+  return next;
 }
 
-/** The later action wins, so a word that was looked up or marked as unknown again stays unknown. */
+/** Adds up what both apps counted; looking a word up or marking it restarts the count in both. */
 export function mergeVocabKnowledge(
   local: Record<string, VocabProgress>,
   remote: Record<string, VocabProgress>,
@@ -218,27 +160,8 @@ export function mergeVocabKnowledge(
     const key = raw.trim();
     if (!key || !r || typeof r !== 'object') continue;
     const l = next[key];
-    const lTime = l?.lastSeenAt ?? '';
-    const rTime = r.lastSeenAt ?? '';
-    if (l && lTime > rTime) continue;
-    const merged: VocabProgress =
-      l && lTime === rTime
-        ? {
-            exposures: Math.max(l.exposures ?? 0, r.exposures ?? 0),
-            lookups: Math.max(l.lookups ?? 0, r.lookups ?? 0),
-            known: Boolean(l.known || r.known),
-            lastSeenAt: l.lastSeenAt,
-          }
-        : r;
-    if (
-      l &&
-      l.exposures === merged.exposures &&
-      l.lookups === merged.lookups &&
-      l.known === merged.known &&
-      l.lastSeenAt === merged.lastSeenAt
-    ) {
-      continue;
-    }
+    const merged = l ? mergeVocabEntry(l, r) : r;
+    if (merged === l) continue;
     next[key] = merged;
     changed = true;
   }
@@ -247,7 +170,7 @@ export function mergeVocabKnowledge(
 
 /**
  * Follows the vocabulary in the backup of the Bunpou-Trainer app. Unlike the plain lists in `shared/knownVocab`
- * it carries timestamps, so forgetting a word there counts here as well.
+ * it carries the counts, so reading or looking up a word there counts here as well.
  */
 export function subscribeOtherAppVocab(
   uid: string,

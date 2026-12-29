@@ -1,19 +1,15 @@
 import { useState } from 'react';
 import { LEVEL_LABELS } from '../data';
-import { KanjiProgress, TtsSpeed } from '../types/kanji';
-import { DailyExtra, DailyExtraKind, DailyExtraQuestion } from '../utils/dailyExtras';
+import { TtsSpeed } from '../types/kanji';
+import { DailyExtra, DailyExtraQuestion, VocabExtra } from '../utils/dailyExtras';
+import { isGeneratedPassage } from '../utils/readingGenerator';
 import { stopSpeaking } from '../utils/tts';
-import { renderRubySegment, stripFurigana } from './ReadingTrainerView';
+import { ReadingExerciseCard } from './ReadingExerciseCard';
 import { SpeakButton } from './SpeakButton';
-
-const KIND_LABELS: Record<DailyExtraKind, string> = {
-  vocab: 'Vokabel-Quiz',
-  reading: 'Text lesen',
-};
 
 interface DailyExtraCardProps {
   extra: DailyExtra;
-  progressMap: Record<string, KanjiProgress>;
+  romajiEnabled: boolean;
   ttsSpeed: TtsSpeed;
   nextLabel: string;
   onAnswer: (correct: boolean) => void;
@@ -24,60 +20,65 @@ interface DailyExtraCardProps {
 }
 
 /** Eine Übung aus „Lesen“ oder „Vokabeln“ in der Tages-Session. Für eine neue Übung `key` wechseln. */
-export function DailyExtraCard({
+export function DailyExtraCard({ extra, romajiEnabled, onCompletePassage, ...props }: DailyExtraCardProps) {
+  if (extra.kind === 'vocab') return <VocabQuizCard extra={extra} {...props} />;
+  const { passage } = extra.exercise;
+  return (
+    <ReadingExerciseCard
+      exercise={extra.exercise}
+      romajiEnabled={romajiEnabled}
+      ttsSpeed={props.ttsSpeed}
+      badges={<span className="badge" style={{ background: 'var(--surface-2)' }}>Text lesen</span>}
+      actions={
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => {
+            stopSpeaking();
+            props.onNext();
+          }}
+        >
+          {props.nextLabel}
+        </button>
+      }
+      onAnswer={props.onAnswer}
+      onVocabLookup={props.onVocabLookup}
+      onVocabUnassisted={props.onVocabUnassisted}
+      onComplete={(score, total) => {
+        if (!isGeneratedPassage(passage.id)) onCompletePassage(passage.id, score, total);
+      }}
+    />
+  );
+}
+
+function VocabQuizCard({
   extra,
-  progressMap,
   ttsSpeed,
   nextLabel,
   onAnswer,
   onVocabLookup,
   onVocabUnassisted,
-  onCompletePassage,
   onNext,
-}: DailyExtraCardProps) {
+}: Omit<DailyExtraCardProps, 'extra' | 'romajiEnabled' | 'onCompletePassage'> & { extra: VocabExtra }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const done = extra.questions.every((q) => answers[q.id]);
 
   const handlePick = (q: DailyExtraQuestion, choice: string) => {
     if (answers[q.id]) return;
-    const next = { ...answers, [q.id]: choice };
     const ok = choice === q.answer;
-    setAnswers(next);
+    setAnswers({ ...answers, [q.id]: choice });
     onAnswer(ok);
-    if (q.word) {
-      if (ok) onVocabUnassisted([q.word.jp]);
-      else onVocabLookup(q.word.jp);
-    }
-    if (!extra.passageId || !extra.questions.every((x) => next[x.id])) return;
-    const score = extra.questions.filter((x) => next[x.id] === x.answer).length;
-    onCompletePassage(extra.passageId, score, extra.questions.length);
-    if (score === extra.questions.length) onVocabUnassisted(extra.textVocabKeys ?? []);
+    if (ok) onVocabUnassisted([q.word.jp]);
+    else onVocabLookup(q.word.jp);
   };
 
   return (
     <article className="card stack">
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         <span className={`badge badge-${extra.level.toLowerCase()}`}>{LEVEL_LABELS[extra.level]}</span>
-        <span className="badge" style={{ background: 'var(--surface-2)' }}>{KIND_LABELS[extra.kind]}</span>
+        <span className="badge" style={{ background: 'var(--surface-2)' }}>Vokabel-Quiz</span>
       </div>
-      <div>
-        <h2 style={{ margin: 0, fontSize: '1.15rem' }}>{renderRubySegment(extra.titleRuby, progressMap, false)}</h2>
-        {extra.introDe && (
-          <p className="muted" style={{ margin: '2px 0 0', fontSize: '0.84rem' }}>{extra.introDe}</p>
-        )}
-      </div>
-
-      {extra.textRuby && (
-        <div className="stack" style={{ gap: 10, padding: 16, borderRadius: 12, background: 'var(--surface-2)' }}>
-          <div style={{ fontSize: '1.15rem', lineHeight: 2.1 }}>
-            {renderRubySegment(extra.textRuby, progressMap, false)}
-          </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <SpeakButton text={stripFurigana(extra.textRuby)} speed="normal" label="Vorlesen" />
-            <SpeakButton text={stripFurigana(extra.textRuby)} speed="slow" label="Langsam" />
-          </div>
-        </div>
-      )}
+      <h2 style={{ margin: 0, fontSize: '1.15rem' }}>{extra.title}</h2>
 
       {extra.questions.map((q, qi) => {
         const picked = answers[q.id];
@@ -86,13 +87,11 @@ export function DailyExtraCard({
             <strong style={{ fontSize: '0.94rem' }}>
               {qi + 1}. {q.promptDe}
             </strong>
-            {q.word && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <strong style={{ fontSize: '1.5rem' }}>{q.word.jp}</strong>
-                {q.word.reading !== q.word.jp && <span className="muted">{q.word.reading}</span>}
-                <SpeakButton text={q.word.reading || q.word.jp} speed={ttsSpeed} compact />
-              </div>
-            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <strong style={{ fontSize: '1.5rem' }}>{q.word.jp}</strong>
+              {q.word.reading !== q.word.jp && <span className="muted">{q.word.reading}</span>}
+              <SpeakButton text={q.word.reading || q.word.jp} speed={ttsSpeed} compact />
+            </div>
             <div className="choices-grid">
               {q.choices.map((choice) => (
                 <button
@@ -107,12 +106,9 @@ export function DailyExtraCard({
               ))}
             </div>
             {picked && (
-              <div style={{ fontSize: '0.86rem' }} role="status">
-                <strong style={{ color: picked === q.answer ? 'var(--matcha)' : 'var(--hanko)' }}>
-                  {picked === q.answer ? 'Richtig!' : 'Nicht ganz, die richtige Antwort ist markiert.'}
-                </strong>{' '}
-                {q.explanationDe && <span className="muted">{q.explanationDe}</span>}
-              </div>
+              <strong style={{ fontSize: '0.86rem', color: picked === q.answer ? 'var(--matcha)' : 'var(--hanko)' }} role="status">
+                {picked === q.answer ? 'Richtig!' : 'Nicht ganz, die richtige Antwort ist markiert.'}
+              </strong>
             )}
           </div>
         );

@@ -288,6 +288,13 @@ h2 { font-size: 1.2rem; line-height: 1.28; }
 .choice-btn.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
 .choice-btn.wrong { border-color: var(--hanko); background: var(--hanko-soft); color: var(--hanko); }
 
+/* Lesetexte: antippbare Wörter und die gerade abgefragte Stelle */
+.reading-text { font-family: var(--font-jp); padding: 16px; border-radius: 12px; background: var(--surface-2); font-size: 1.2rem; line-height: 2.1; }
+.reading-word { background: none; border: none; border-bottom: 1px dotted var(--ink-muted); border-radius: 0; padding: 0; margin: 0; font: inherit; color: inherit; line-height: 1.25; cursor: pointer; }
+.reading-word.unsure { border-bottom: 2px solid var(--accent); }
+.reading-word.open { background: var(--accent-soft); }
+.reading-target { padding: 2px 4px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
 .jp-form { display: flex; flex-direction: column; gap: 10px; }
 .jp-input-row { display: flex; gap: 8px; }
 .jp-input, .search-input, .auth-input {
