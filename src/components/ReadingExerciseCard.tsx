@@ -52,6 +52,8 @@ export function ReadingExerciseCard({
   const [results, setResults] = useState<boolean[]>([]);
   /** Nachgeschlagene oder falsch gelesene Wörter: Sie zählen diesmal nicht als gekonnt. */
   const helpedRef = useRef<Set<string>>(new Set());
+  /** In diesem Durchgang schon gutgeschrieben, damit am Ende nichts doppelt zählt. */
+  const countedRef = useRef<Set<string>>(new Set());
 
   const words = countableWords(tokens);
   const glossary = [
@@ -75,6 +77,13 @@ export function ReadingExerciseCard({
 
   const helpWithAll = () => words.forEach((jp) => helpedRef.current.add(jp));
 
+  const countWords = (candidates: string[]) => {
+    const fresh = candidates.filter((jp) => !helpedRef.current.has(jp) && !countedRef.current.has(jp));
+    if (fresh.length === 0) return;
+    fresh.forEach((jp) => countedRef.current.add(jp));
+    onVocabUnassisted(fresh);
+  };
+
   const handleCheck = () => {
     if (answered || !input.trim()) return;
     const ok = checkTokenReading(tokens, target, input);
@@ -83,9 +92,11 @@ export function ReadingExerciseCard({
     const next = [...results, ok];
     setResults(next);
     onAnswer(ok);
+    // Gelesene Wörter sofort zählen, damit sie auch nach einem Abbruch gewertet sind.
+    countWords(ok && word ? words.filter((jp) => jp === word.jp) : []);
     if (next.length < total) return;
     onComplete(next.filter(Boolean).length, total);
-    onVocabUnassisted(words.filter((jp) => !helpedRef.current.has(jp)));
+    countWords(words);
   };
 
   const handleNext = () => {
@@ -104,6 +115,7 @@ export function ReadingExerciseCard({
     setInput('');
     setResults([]);
     helpedRef.current.clear();
+    countedRef.current.clear();
   };
 
   const renderToken = (t: ReadingToken, i: number) => {
