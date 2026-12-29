@@ -40,7 +40,7 @@ function fitBadgeStyle(tier: TextFitTier): React.CSSProperties {
 
 type Step = 'read' | 'quiz' | 'result';
 
-function renderRubySegment(
+export function renderRubySegment(
   raw: string,
   progress: Record<string, KanjiProgress>,
   showAllFurigana: boolean,
@@ -106,7 +106,7 @@ function renderRubySegment(
   return parts;
 }
 
-function stripFurigana(raw: string): string {
+export function stripFurigana(raw: string): string {
   return raw.replace(/\[([^\]]+)\]/g, '');
 }
 

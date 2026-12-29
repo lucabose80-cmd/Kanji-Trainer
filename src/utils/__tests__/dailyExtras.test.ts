@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import { KANJI_LIST } from '../../data';
+import { KanjiProgress, VocabProgress } from '../../types/kanji';
+import { buildDailyExtras, DailyExtraInput, READING_UNLOCK } from '../dailyExtras';
+import { buildKanjiSession } from '../kanjiSession';
+import { KANJI_VOCAB_LIST } from '../vocabSync';
+
+const learned = (stage: number, answers = stage): KanjiProgress => ({
+  srsStage: stage,
+  manualLearned: false,
+  correctCount: answers,
+  wrongCount: 0,
+  lastPracticedAt: '2026-12-20T10:00:00.000Z',
+  nextDueAt: '2026-12-21T10:00:00.000Z',
+});
+const kanji = (n: number) => Object.fromEntries(KANJI_LIST.slice(0, n).map((k) => [k.char, learned(3)]));
+const words = (n: number): Record<string, VocabProgress> =>
+  Object.fromEntries(
+    KANJI_VOCAB_LIST.filter((v) => v.level === 'N5')
+      .slice(0, n)
+      .map((v) => [v.jp, { exposures: 1, lookups: 0, known: false, lastSeenAt: null }]),
+  );
+const input = (patch: Partial<DailyExtraInput>): DailyExtraInput => ({
+  levelFilter: 'all',
+  progress: {},
+  vocabKnowledge: {},
+  readingProgress: {},
+  ...patch,
+});
+const sample = (i: DailyExtraInput) => Array.from({ length: 40 }, () => buildDailyExtras(i)).flat();
+const kindsOf = (i: DailyExtraInput) => [...new Set(sample(i).map((e) => e.kind))].sort();
+
+describe('Übung am Ende der Tages-Session', () => {
+  it('kommt erst dazu, wenn sie zum Lernstand passt', () => {
+    expect(kindsOf(input({}))).toEqual([]);
+    expect(kindsOf(input({ vocabKnowledge: words(10) }))).toEqual(['vocab']);
+    expect(kindsOf(input({ progress: kanji(READING_UNLOCK - 1) }))).toEqual([]);
+    expect(kindsOf(input({ progress: kanji(100) }))).toEqual(['reading']);
+  });
+
+  it('wechselt zwischen Vokabel-Quiz und Lesetext und bleibt lösbar', () => {
+    const i = input({ progress: kanji(100), vocabKnowledge: words(60) });
+    expect(kindsOf(i)).toEqual(['reading', 'vocab']);
+    for (const q of sample(i).flatMap((e) => e.questions)) {
+      expect(q.choices).toContain(q.answer);
+      expect(new Set(q.choices).size).toBe(q.choices.length);
+    }
+  });
+
+  it('nimmt gelöste Texte erst wieder, wenn die anderen dran waren', () => {
+    const progress = kanji(100);
+    const [first] = buildDailyExtras(input({ progress }));
+    const solved = { [first.passageId!]: { bestScore: 3, total: 3, passed: true, completedAt: '2026-12-28T10:00:00.000Z' } };
+    const [next] = buildDailyExtras(input({ progress, readingProgress: solved }));
+    expect(next.passageId).not.toBe(first.passageId);
+  });
+});
+
+describe('Aufgabenarten in der Tages-Session', () => {
+  it('wechseln für dasselbe Kanji auch, wenn es immer als erstes dran ist', () => {
+    const typesAt = (stage: number) =>
+      new Set(
+        Array.from({ length: 6 }, (_, answers) =>
+          buildKanjiSession({ mode: 'daily', levelFilter: 'all', count: 5 }, { 水: learned(stage, answers + stage) })[0].type,
+        ),
+      );
+    expect(typesAt(3)).toEqual(new Set(['reading', 'word_reading', 'draw']));
+    expect(typesAt(2)).toEqual(new Set(['all_readings', 'word_reading', 'reading']));
+  });
+});

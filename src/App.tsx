@@ -27,6 +27,7 @@ import {
   scheduleCloudStatePush,
   subscribeCloudState,
 } from './utils/cloudSync';
+import { buildDailyExtras, DailyExtra } from './utils/dailyExtras';
 import { triggerHaptic } from './utils/haptics';
 import {
   buildKanjiSession,
@@ -85,12 +86,17 @@ import {
   subscribeOtherAppVocab,
 } from './utils/vocabSync';
 
+type StartConfig = Parameters<typeof buildKanjiSession>[0] & {
+  /** Tages-Session: endet mit einer passenden Übung aus Lesen oder Vokabeln. */
+  withExtras?: boolean;
+};
+
 type Tab = 'home' | 'reading' | 'library' | 'vocab';
 
 export function App() {
   const [state, setState] = useState<UserState>(() => loadUserState());
   const [tab, setTab] = useState<Tab>('home');
-  const [activeSession, setActiveSession] = useState<{ id: number; cards: KanjiSessionCard[]; startConfig: Parameters<typeof buildKanjiSession>[0] } | null>(null);
+  const [activeSession, setActiveSession] = useState<{ id: number; cards: KanjiSessionCard[]; extras: DailyExtra[]; startConfig: StartConfig } | null>(null);
   const [selectedKanji, setSelectedKanji] = useState<KanjiEntry | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [otaUpdate, setOtaUpdate] = useState<OtaCheckResult | null>(null);
@@ -336,11 +342,19 @@ export function App() {
   }, []);
 
   const startSession = useCallback(
-    (startConfig: Parameters<typeof buildKanjiSession>[0]) => {
+    (startConfig: StartConfig) => {
       const cards = buildKanjiSession(startConfig, state.progress);
-      setActiveSession((prev) => ({ id: (prev?.id ?? 0) + 1, cards, startConfig }));
+      const extras = startConfig.withExtras
+        ? buildDailyExtras({
+            levelFilter: startConfig.levelFilter,
+            progress: state.progress,
+            vocabKnowledge: state.vocabKnowledge,
+            readingProgress: state.readingProgress ?? {},
+          })
+        : [];
+      setActiveSession((prev) => ({ id: (prev?.id ?? 0) + 1, cards, extras, startConfig }));
     },
-    [state.progress],
+    [state.progress, state.vocabKnowledge, state.readingProgress],
   );
 
   const handleToggleLearned = useCallback((char: string, learned: boolean) => {
@@ -363,6 +377,22 @@ export function App() {
 
   const handlePracticeAnswer = useCallback((ok: boolean) => {
     setState((prev) => recordDailyActivity(prev, ok));
+  }, []);
+
+  const handleCompletePassage = useCallback((passageId: string, score: number, total: number) => {
+    setState((prev) => {
+      const existing = prev.readingProgress?.[passageId];
+      const bestScore = Math.max(existing?.bestScore ?? 0, score);
+      const passed = Boolean(existing?.passed || score / Math.max(1, total) >= 0.66);
+      return {
+        ...prev,
+        readingProgress: {
+          ...(prev.readingProgress ?? {}),
+          [passageId]: { bestScore, total, passed, completedAt: new Date().toISOString() },
+        },
+        updatedAt: new Date().toISOString(),
+      };
+    });
   }, []);
 
   const handleCheckUpdates = async (): Promise<string> => {
@@ -441,6 +471,12 @@ export function App() {
           <SessionView
             key={activeSession.id}
             cards={activeSession.cards}
+            extras={activeSession.extras}
+            onPracticeAnswer={(ok) => {
+              triggerHaptic(ok ? 'success' : 'error', state.settings.hapticsEnabled);
+              handlePracticeAnswer(ok);
+            }}
+            onCompletePassage={handleCompletePassage}
             progressMap={state.progress}
             seenIntroIds={state.seenIntroIds}
             onMarkIntroSeen={(char) =>
@@ -476,7 +512,7 @@ export function App() {
             state={state}
             grammarReadiness={grammarReadiness}
             onChangeLevel={(lvl) => updateSettings({ levelFilter: lvl })}
-            onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal })}
+            onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal, withExtras: true })}
             onStartQuick5={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: 5 })}
             onStartDraw={() => startSession({ mode: 'draw', levelFilter: state.settings.levelFilter, count: 6 })}
             onStartWeak={() => startSession({ mode: 'weak', levelFilter: state.settings.levelFilter, count: 8 })}
@@ -491,21 +527,7 @@ export function App() {
             vocabKnowledge={state.vocabKnowledge}
             hapticsEnabled={state.settings.hapticsEnabled}
             onRecordAnswer={handlePracticeAnswer}
-            onCompletePassage={(passageId, score, total) => {
-              setState((prev) => {
-                const existing = prev.readingProgress?.[passageId];
-                const bestScore = Math.max(existing?.bestScore ?? 0, score);
-                const passed = Boolean(existing?.passed || score / Math.max(1, total) >= 0.66);
-                return {
-                  ...prev,
-                  readingProgress: {
-                    ...(prev.readingProgress ?? {}),
-                    [passageId]: { bestScore, total, passed, completedAt: new Date().toISOString() },
-                  },
-                  updatedAt: new Date().toISOString(),
-                };
-              });
-            }}
+            onCompletePassage={handleCompletePassage}
             onVocabLookup={handleVocabLookup}
             onVocabUnassisted={handleVocabUnassisted}
           />
