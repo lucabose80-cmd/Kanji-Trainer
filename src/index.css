@@ -201,6 +201,9 @@ h2 { font-size: 1.2rem; line-height: 1.28; }
 .stat-label { font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; margin-top: 2px; }
 .progress-track { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; }
+.readiness-row { display: grid; grid-template-columns: auto 1fr 3.2em; align-items: center; gap: 4px 10px; }
+.readiness-row > strong { text-align: right; }
+.readiness-row > .muted { grid-column: 1 / -1; font-size: 0.78rem; }
 .progress-fill.done { background: var(--matcha); }
 
 .segmented { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-2); gap: 2px; width: fit-content; }

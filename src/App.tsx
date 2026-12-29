@@ -71,6 +71,7 @@ import {
   resetUserState,
   saveUserState,
 } from './utils/storage';
+import { loadCachedGrammarAppReadiness, subscribeGrammarAppReadiness } from './utils/examReadiness';
 import { applyColorScheme, COLOR_SCHEME_STORAGE_KEY } from './utils/theme';
 import {
   mergeRemoteKnownVocab,
@@ -121,6 +122,12 @@ export function App() {
       }
     });
   }, [user?.uid, dailySyncCode]);
+
+  const [grammarReadiness, setGrammarReadiness] = useState(() => loadCachedGrammarAppReadiness());
+  useEffect(() => {
+    if (!user?.uid) return undefined;
+    return subscribeGrammarAppReadiness(user.uid, setGrammarReadiness);
+  }, [user?.uid]);
   const dismissedApkSessionRef = useRef<string | null>(null);
   const lastResumeCheckRef = useRef<number>(0);
 
@@ -467,6 +474,7 @@ export function App() {
         ) : tab === 'home' ? (
           <HomeView
             state={state}
+            grammarReadiness={grammarReadiness}
             onChangeLevel={(lvl) => updateSettings({ levelFilter: lvl })}
             onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal })}
             onStartQuick5={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: 5 })}
