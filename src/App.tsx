@@ -382,13 +382,14 @@ export function App() {
   const handleCompletePassage = useCallback((passageId: string, score: number, total: number) => {
     setState((prev) => {
       const existing = prev.readingProgress?.[passageId];
-      const bestScore = Math.max(existing?.bestScore ?? 0, score);
+      // Ein Ergebnis aus der früheren Verständnisabfrage hatte eine andere Fragenzahl.
+      const isBetter = !existing || score * existing.total >= existing.bestScore * total;
       const passed = Boolean(existing?.passed || score / Math.max(1, total) >= 0.66);
       return {
         ...prev,
         readingProgress: {
           ...(prev.readingProgress ?? {}),
-          [passageId]: { bestScore, total, passed, completedAt: new Date().toISOString() },
+          [passageId]: { ...(isBetter ? { bestScore: score, total } : existing), passed, completedAt: new Date().toISOString() },
         },
         updatedAt: new Date().toISOString(),
       };
@@ -524,7 +525,7 @@ export function App() {
             defaultLevel={state.settings.levelFilter === 'Extra' ? 'all' : state.settings.levelFilter}
             progress={state.progress}
             readingProgress={state.readingProgress ?? {}}
-            vocabKnowledge={state.vocabKnowledge}
+            romajiEnabled={state.settings.romajiConverterEnabled}
             hapticsEnabled={state.settings.hapticsEnabled}
             onRecordAnswer={handlePracticeAnswer}
             onCompletePassage={handleCompletePassage}

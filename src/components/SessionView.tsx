@@ -186,7 +186,7 @@ export function SessionView({
         <DailyExtraCard
           key={extra.id}
           extra={extra}
-          progressMap={progressMap}
+          romajiEnabled={romajiEnabled}
           ttsSpeed={ttsSpeed}
           nextLabel={index + 1 >= total ? 'Ergebnis ansehen' : 'Weiter'}
           onAnswer={(ok) => {

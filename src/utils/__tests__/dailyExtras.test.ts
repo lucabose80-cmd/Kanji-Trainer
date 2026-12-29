@@ -3,6 +3,7 @@ import { KANJI_LIST } from '../../data';
 import { KanjiProgress, VocabProgress } from '../../types/kanji';
 import { buildDailyExtras, DailyExtraInput, READING_UNLOCK } from '../dailyExtras';
 import { buildKanjiSession } from '../kanjiSession';
+import { isGeneratedPassage } from '../readingGenerator';
 import { KANJI_VOCAB_LIST } from '../vocabSync';
 
 const learned = (stage: number, answers = stage): KanjiProgress => ({
@@ -41,18 +42,27 @@ describe('Übung am Ende der Tages-Session', () => {
   it('wechselt zwischen Vokabel-Quiz und Lesetext und bleibt lösbar', () => {
     const i = input({ progress: kanji(100), vocabKnowledge: words(60) });
     expect(kindsOf(i)).toEqual(['reading', 'vocab']);
-    for (const q of sample(i).flatMap((e) => e.questions)) {
+    for (const q of sample(i).flatMap((e) => (e.kind === 'vocab' ? e.questions : []))) {
       expect(q.choices).toContain(q.answer);
       expect(new Set(q.choices).size).toBe(q.choices.length);
     }
   });
 
-  it('nimmt gelöste Texte erst wieder, wenn die anderen dran waren', () => {
-    const progress = kanji(100);
-    const [first] = buildDailyExtras(input({ progress }));
-    const solved = { [first.passageId!]: { bestScore: 3, total: 3, passed: true, completedAt: '2026-12-28T10:00:00.000Z' } };
-    const [next] = buildDailyExtras(input({ progress, readingProgress: solved }));
-    expect(next.passageId).not.toBe(first.passageId);
+  it('nimmt feste Texte, bis sie gelöst sind, und erzeugt danach neue', () => {
+    const progress = kanji(133);
+    const next = (readingProgress: DailyExtraInput['readingProgress']) => {
+      const [extra] = buildDailyExtras(input({ progress, readingProgress }));
+      return extra.kind === 'reading' ? extra.exercise.passage.id : '';
+    };
+    const solved: DailyExtraInput['readingProgress'] = {};
+    const seen: string[] = [];
+    while (!isGeneratedPassage(next(solved))) {
+      const id = next(solved);
+      seen.push(id);
+      solved[id] = { bestScore: 5, total: 5, passed: true, completedAt: '2026-12-28T10:00:00.000Z' };
+    }
+    expect(seen.length).toBeGreaterThan(0);
+    expect(new Set(seen).size).toBe(seen.length);
   });
 });
 

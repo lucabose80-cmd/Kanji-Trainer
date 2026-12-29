@@ -1,5 +1,4 @@
 import { buildVocabQuiz, VocabRow } from '../components/VocabView';
-import { KANJI_READING_BANK } from '../data/readingBank';
 import {
   JlptLevel,
   KanjiLevel,
@@ -7,39 +6,39 @@ import {
   ReadingPassageProgress,
   VocabProgress,
 } from '../types/kanji';
-import { assessKanjiTextFit } from './comprehensibleInput';
 import { isKanjiLearned } from './kanjiSession';
+import { generateKanjiReading, getFittingPassages } from './readingGenerator';
+import { buildReadingExercise, ReadingExercise } from './readingText';
 import {
-  extractVocabKeysFromKanjiText,
   getVocabProgress,
   isVocabKnown,
   KANJI_VOCAB_LIST,
 } from './vocabSync';
 
-export type DailyExtraKind = 'vocab' | 'reading';
-
 export interface DailyExtraQuestion {
   id: string;
   promptDe: string;
-  word?: { jp: string; reading: string };
+  word: { jp: string; reading: string };
   choices: string[];
   answer: string;
-  explanationDe?: string;
+}
+
+export interface VocabExtra {
+  id: string;
+  kind: 'vocab';
+  level: KanjiLevel;
+  title: string;
+  questions: DailyExtraQuestion[];
+}
+
+export interface ReadingExtra {
+  id: string;
+  kind: 'reading';
+  exercise: ReadingExercise;
 }
 
 /** Übung aus „Lesen“ oder „Vokabeln“, die die Tages-Session abschließt. */
-export interface DailyExtra {
-  id: string;
-  kind: DailyExtraKind;
-  level: KanjiLevel;
-  titleRuby: string;
-  introDe?: string;
-  textRuby?: string;
-  questions: DailyExtraQuestion[];
-  passageId?: string;
-  /** Wörter, die als verstanden zählen, wenn der ganze Text gelöst ist. */
-  textVocabKeys?: string[];
-}
+export type DailyExtra = VocabExtra | ReadingExtra;
 
 export interface DailyExtraInput {
   levelFilter: 'all' | KanjiLevel;
@@ -51,11 +50,12 @@ export interface DailyExtraInput {
 /** Ab so vielen gelernten Kanji kommen Lesetexte dazu. */
 export const READING_UNLOCK = 15;
 const QUIZ_QUESTIONS = 3;
+const MIN_READING_QUESTIONS = 3;
 
 function buildVocabExtra(
   { levelFilter, vocabKnowledge }: DailyExtraInput,
   rng: () => number,
-): DailyExtra | null {
+): VocabExtra | null {
   // Nur Wörter, die schon einmal vorkamen; die unsicheren zuerst.
   const rows: VocabRow[] = KANJI_VOCAB_LIST.flatMap((item) => {
     const progress = getVocabProgress(vocabKnowledge, item.jp);
@@ -72,7 +72,7 @@ function buildVocabExtra(
     id: 'extra-vocab',
     kind: 'vocab',
     level: (rows.find((r) => r.key === questions[0].key)?.level ?? 'N5') as KanjiLevel,
-    titleRuby: 'Wörter aus deinen Übungen',
+    title: 'Wörter aus deinen Übungen',
     questions: questions.map((q) => ({
       id: `vocab-${q.key}`,
       promptDe: 'Was bedeutet dieses Wort?',
@@ -83,42 +83,19 @@ function buildVocabExtra(
   };
 }
 
-function buildReadingExtra({
-  levelFilter,
-  progress,
-  vocabKnowledge,
-  readingProgress,
-}: DailyExtraInput): DailyExtra | null {
+function buildReadingExtra(
+  { levelFilter, progress, readingProgress }: DailyExtraInput,
+  rng: () => number,
+): ReadingExtra | null {
   if (Object.values(progress).filter(isKanjiLearned).length < READING_UNLOCK) return null;
-  const allowedLevels: JlptLevel[] = levelFilter === 'N5' || levelFilter === 'N4' ? [levelFilter] : ['N5', 'N4'];
-  const solvedAt = (id: string) =>
-    readingProgress[id]?.passed ? readingProgress[id].completedAt : '';
-  // Erst ungelöste Texte, dann die am längsten nicht gelesenen; zu schwere bleiben draußen.
-  const passage = KANJI_READING_BANK.filter((p) => allowedLevels.includes(p.level))
-    .map((p) => ({ p, fit: assessKanjiTextFit(p.textJp, p.level, progress, vocabKnowledge) }))
-    .filter(({ fit }) => fit.tier !== 'hard')
-    .sort(
-      (a, b) =>
-        solvedAt(a.p.id).localeCompare(solvedAt(b.p.id)) || a.fit.unknownCount - b.fit.unknownCount,
-    )[0]?.p;
-  if (!passage) return null;
-  return {
-    id: `extra-${passage.id}`,
-    kind: 'reading',
-    level: passage.level,
-    titleRuby: passage.title,
-    introDe: passage.summaryDe,
-    textRuby: passage.textJp,
-    questions: passage.questions.map((q) => ({
-      id: q.id,
-      promptDe: q.questionDe,
-      choices: q.choices,
-      answer: q.answer,
-      explanationDe: q.explanationDe,
-    })),
-    passageId: passage.id,
-    textVocabKeys: extractVocabKeysFromKanjiText(passage.textJp),
-  };
+  const levels: JlptLevel[] = levelFilter === 'N5' || levelFilter === 'N4' ? [levelFilter] : ['N5', 'N4'];
+  // Erst die festen Texte, die passen und noch nicht gelöst sind, danach immer neue.
+  const passage =
+    getFittingPassages(levels, progress).find((p) => !readingProgress[p.id]?.passed) ??
+    generateKanjiReading(levels, progress, undefined, rng);
+  const exercise = buildReadingExercise(passage, progress);
+  if (exercise.questions.length < MIN_READING_QUESTIONS) return null;
+  return { id: `extra-${passage.id}`, kind: 'reading', exercise };
 }
 
 /** Wählt eine Übung, die zum Lernstand passt; passen beide Arten, entscheidet der Zufall. */
@@ -127,7 +104,7 @@ export function buildDailyExtras(
   rng: () => number = Math.random,
 ): DailyExtra[] {
   const vocab = () => buildVocabExtra(input, rng);
-  const reading = () => buildReadingExtra(input);
+  const reading = () => buildReadingExtra(input, rng);
   const [first, second] = rng() < 0.5 ? [vocab, reading] : [reading, vocab];
   const extra = first() ?? second();
   return extra ? [extra] : [];

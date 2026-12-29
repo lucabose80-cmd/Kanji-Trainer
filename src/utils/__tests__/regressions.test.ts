@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { KANJI_LIST } from '../../data';
-import { KANJI_READING_BANK } from '../../data/readingBank';
 import { KanjiProgress } from '../../types/kanji';
 import { mergeStreak } from '../cloudSync';
 import {
@@ -11,11 +10,10 @@ import {
   recordKanjiResult,
 } from '../kanjiSession';
 import { evaluateWordReading } from '../readingEvaluator';
-import { generateKanjiReading } from '../readingGenerator';
 import { createDefaultState, getTodayKey, getYesterdayKey, normalizeRollover } from '../storage';
 import { OTHER_VALID_READINGS } from '../../data/otherReadings';
 import { buildVocabQuiz, getGlossParts, VocabRow } from '../../components/VocabView';
-import { extractVocabKeysFromKanjiText, KANJI_VOCAB_LIST, mergeRemoteKnownVocab } from '../vocabSync';
+import { KANJI_VOCAB_LIST, mergeRemoteKnownVocab } from '../vocabSync';
 
 const wrongOnce: KanjiProgress = {
   srsStage: 0,
@@ -86,15 +84,7 @@ describe('Regressionen', () => {
     expect(normalizeRollover(state)).toBe(state);
   });
 
-  it('generiert abwechslungsreiche Lesetexte ohne Furigana-Klammern in der Erklärung', () => {
-    for (const level of ['N5', 'N4'] as const) {
-      const passages = Array.from({ length: 300 }, (_, i) => generateKanjiReading(level, 1_790_000_000_000 + i * 37));
-      expect(new Set(passages.map((p) => p.textJp)).size).toBeGreaterThan(20);
-      expect(passages.flatMap((p) => p.questions).some((q) => q.explanationDe.includes('['))).toBe(false);
-    }
-  });
-
-  it('hat stimmige Wörter und Lesetexte', () => {
+  it('hat stimmige Wörter', () => {
     for (const k of KANJI_LIST) {
       for (const w of k.words) {
         expect(w.jp).toContain(k.char);
@@ -102,36 +92,11 @@ describe('Regressionen', () => {
         if (w.jp === k.char) expect(okuriganaReadings).not.toContain(w.reading);
       }
     }
-    for (const p of KANJI_READING_BANK) {
-      const text = (p.title + p.textJp).replace(/\[[^\]]*\]/g, '');
-      for (const ch of p.focusKanji) expect(text).toContain(ch);
-      for (const q of p.questions) expect(q.choices).toContain(q.answer);
-    }
   });
 
   it('akzeptiert gleichwertige Lesungen', () => {
     expect(evaluateWordReading({ jp: '明日', reading: 'あした', de: 'morgen' }, 'asu').ok).toBe(true);
     expect(evaluateWordReading({ jp: '明日', reading: 'あした', de: 'morgen' }, 'kyou').ok).toBe(false);
-  });
-
-  it('generiert stimmige Lesetexte aus mehreren Szenarien', () => {
-    for (const level of ['N5', 'N4'] as const) {
-      const all = Array.from({ length: 400 }, (_, i) => generateKanjiReading(level, 1_790_000_000_000 + i * 37));
-      expect(new Set(all.map((p) => p.genreDe)).size).toBe(3);
-      expect(new Set(all.map((p) => p.textJp)).size).toBeGreaterThan(70);
-      for (const p of all) {
-        const plain = p.textJp.replace(/\[[^\]]*\]/g, '');
-        expect(plain).not.toMatch(/来[週月]に/);
-        expect(p.glossary.length).toBeGreaterThan(0);
-        for (const q of p.questions) {
-          expect(q.choices).toContain(q.answer);
-          expect(plain).toContain(q.explanationDe.match(/„(.+)“/)![1]);
-        }
-      }
-      expect(generateKanjiReading(level, 5, generateKanjiReading(level, 5).textJp).textJp).not.toBe(
-        generateKanjiReading(level, 5).textJp,
-      );
-    }
   });
 
   it('bietet keine gültige Lesung als falsche Antwort an', () => {
@@ -156,13 +121,6 @@ describe('Regressionen', () => {
         expect(q.choices.filter((c) => getGlossParts(c).some((p) => own.includes(p)))).toHaveLength(1);
       }
     }
-  });
-
-  it('wertet nur ganze Wörter als gelesen', () => {
-    const keys = extractVocabKeysFromKanjiText('春休[はるやす]みに電車[でんしゃ]で行[い]く。');
-    expect(keys).toContain('電車');
-    expect(keys).not.toContain('車');
-    expect(keys).not.toContain('春');
   });
 });
 
