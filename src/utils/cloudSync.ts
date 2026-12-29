@@ -14,6 +14,8 @@ export type CloudSyncStatus = 'local' | 'syncing' | 'synced' | 'offline';
 
 let cloudTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingPayload: { uid: string; state: UserState } | null = null;
+/** Erst nach dem ersten Stand aus der Cloud schreiben: Ein leeres neues Gerät würde ihn sonst überschreiben. */
+let readyUid: string | null = null;
 
 function trimHistory(
   history: Record<string, HistoryDayStats>,
@@ -204,14 +206,25 @@ export function subscribeCloudState(
   uid: string,
   onRemote: (remote: Partial<UserState>) => void,
   onStatus?: (status: CloudSyncStatus) => void,
+  onReady?: () => void,
 ): Unsubscribe {
+  readyUid = null;
   const ref = doc(db, 'users', uid, 'apps', 'kanji-trainer');
   return onSnapshot(
     ref,
     (snap) => {
+      if (!snap.exists() && snap.metadata.fromCache) {
+        onStatus?.('offline');
+        return;
+      }
       onStatus?.('synced');
       if (snap.exists()) {
         onRemote(snap.data() as Partial<UserState>);
+      }
+      if (readyUid !== uid) {
+        readyUid = uid;
+        onReady?.();
+        if (pendingPayload?.uid === uid) scheduleCloudStatePush(uid, pendingPayload.state, onStatus);
       }
     },
     (err) => {
@@ -252,6 +265,7 @@ export function scheduleCloudStatePush(
   pendingPayload = { uid, state };
   if (cloudTimer) clearTimeout(cloudTimer);
   onStatus?.('syncing');
+  if (readyUid !== uid) return;
   cloudTimer = setTimeout(() => {
     const job = pendingPayload;
     pendingPayload = null;
@@ -267,7 +281,7 @@ export function flushCloudStatePush(
   state: UserState,
   onStatus?: (status: CloudSyncStatus) => void,
 ): void {
-  if (!uid) return;
+  if (!uid || readyUid !== uid) return;
   if (cloudTimer) {
     clearTimeout(cloudTimer);
     cloudTimer = null;

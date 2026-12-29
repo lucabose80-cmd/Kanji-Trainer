@@ -31,6 +31,7 @@ import { triggerHaptic } from './utils/haptics';
 import {
   buildKanjiSession,
   getLearnedKanjiArray,
+  importLearnedKanji,
   isKanjiLearned,
   recordDailyActivity,
   recordKanjiResult,
@@ -93,14 +94,17 @@ export function App() {
   const [apkUpdate, setApkUpdate] = useState<ApkUpdateInfo | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [cloudStatus, setCloudStatus] = useState<CloudSyncStatus>('local');
+  const [cloudReadyUid, setCloudReadyUid] = useState<string | null>(null);
   const [dailySyncCode, setDailySyncCode] = useState<string | null>(() => loadCachedSyncCode());
   const [resetHour, setResetHour] = useState<number>(() => loadDailyResetHour());
   const stateRef = useRef<UserState>(state);
   const userRef = useRef<User | null>(user);
   const dailySyncCodeRef = useRef<string | null>(dailySyncCode);
+  const cloudReadyUidRef = useRef<string | null>(cloudReadyUid);
   stateRef.current = state;
   userRef.current = user;
   dailySyncCodeRef.current = dailySyncCode;
+  cloudReadyUidRef.current = cloudReadyUid;
 
   useEffect(() => {
     if (!user?.uid) return undefined;
@@ -132,7 +136,7 @@ export function App() {
       const uid = userRef.current?.uid ?? null;
       if (uid) {
         flushCloudStatePush(uid, stateRef.current, setCloudStatus);
-        if (dailySyncCodeRef.current) {
+        if (dailySyncCodeRef.current && cloudReadyUidRef.current === uid) {
           void pushDailySyncNow(uid, dailySyncCodeRef.current, 'kanji', {
             date: stateRef.current.todayStats.date,
             answered: stateRef.current.todayStats.answered,
@@ -182,6 +186,7 @@ export function App() {
     let unsubCloud: (() => void) | null = null;
     const unsub = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
+      setCloudReadyUid(null);
       if (unsubVocab) {
         unsubVocab();
         unsubVocab = null;
@@ -197,18 +202,11 @@ export function App() {
             setState((prev) => mergeUserStateWithRemote(prev, remote));
           },
           setCloudStatus,
+          () => setCloudReadyUid(nextUser.uid),
         );
         void fetchRemoteKnownKanji(nextUser.uid).then((remoteKanji) => {
           if (remoteKanji.length === 0) return;
-          setState((prev) => {
-            let next = prev;
-            for (const ch of remoteKanji) {
-              if (!isKanjiLearned(next.progress[ch])) {
-                next = toggleKanjiLearned(next, ch, true);
-              }
-            }
-            return next;
-          });
+          setState((prev) => importLearnedKanji(prev, remoteKanji));
         });
         unsubVocab = subscribeKnownVocab(nextUser.uid, (payload) => {
           setState((prev) => {
@@ -233,17 +231,17 @@ export function App() {
 
   // Debounced sync to shared users/{uid}/shared/knownKanji & knownVocab
   useEffect(() => {
-    scheduleKnownKanjiSync(user?.uid ?? null, learnedArray, (ts) => {
+    scheduleKnownKanjiSync(cloudReadyUid, learnedArray, (ts) => {
       setState((prev) => (prev.lastSyncedAt === ts ? prev : { ...prev, lastSyncedAt: ts }));
     });
-  }, [user?.uid, learnedArray]);
+  }, [cloudReadyUid, learnedArray]);
 
   useEffect(() => {
     scheduleKnownVocabSync(user?.uid ?? null, state.vocabKnowledge);
   }, [user?.uid, state.vocabKnowledge]);
   // Debounced push of today's progress to dailySync/{syncCode} for Aufgabenliste
   useEffect(() => {
-    scheduleDailySyncPush(user?.uid ?? null, dailySyncCode, 'kanji', {
+    scheduleDailySyncPush(cloudReadyUid, dailySyncCode, 'kanji', {
       date: state.todayStats.date,
       answered: state.todayStats.answered,
       correct: state.todayStats.correct,
@@ -251,7 +249,7 @@ export function App() {
       streakDays: state.streakDays,
     });
   }, [
-    user?.uid,
+    cloudReadyUid,
     dailySyncCode,
     state.todayStats.date,
     state.todayStats.answered,

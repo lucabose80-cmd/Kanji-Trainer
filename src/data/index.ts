@@ -2,6 +2,7 @@ import { KanjiCategoryId, KanjiEntry, KanjiLevel } from '../types/kanji';
 import { KANJI_EXTRA } from './kanjiExtra';
 import { KANJI_BEYOND_N4, KANJI_N4 } from './kanjiN4';
 import { KANJI_N5 } from './kanjiN5';
+import { SHARED_VOCAB_LIST } from './sharedVocab';
 
 export interface KanjiCategory {
   id: KanjiCategoryId;
@@ -34,7 +35,19 @@ const beyondN4 = [...KANJI_BEYOND_N4, ...KANJI_EXTRA.filter((k) => k.level === '
   (a, b) => a.strokes - b.strokes,
 );
 
-export const KANJI_LIST: KanjiEntry[] = [...KANJI_N5, ...extraN5, ...KANJI_N4, ...extraN4, ...beyondN4];
+// Ein Wort hat überall dieselbe Übersetzung: in den Kanji-Karten, der Vokabelliste und im Bunpou-Trainer.
+const sharedGloss = new Map(SHARED_VOCAB_LIST.map((v) => [v.jp, v.de]));
+
+export const KANJI_LIST: KanjiEntry[] = [
+  ...KANJI_N5,
+  ...extraN5,
+  ...KANJI_N4,
+  ...extraN4,
+  ...beyondN4,
+].map((k) => ({
+  ...k,
+  words: k.words.map((w) => ({ ...w, de: sharedGloss.get(w.jp) ?? w.de })),
+}));
 
 export const KANJI_BY_CHAR = new Map<string, KanjiEntry>(
   KANJI_LIST.map((k) => [k.char, k]),
