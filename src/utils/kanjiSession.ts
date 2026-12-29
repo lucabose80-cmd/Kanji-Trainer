@@ -246,7 +246,9 @@ export function buildKanjiSession(
 
   return selected.map((k, idx) => {
     const prog = getKanjiProgress(progressMap, k.char);
-    const type: KanjiQuizType = pickQuizTypeForStage(k, prog.srsStage, idx);
+    // Bisherige Antworten verschieben die Reihenfolge, sonst käme an erster Stelle immer dieselbe Aufgabenart.
+    const turn = idx + (prog.srsStage > 0 ? prog.correctCount + prog.wrongCount : 0);
+    const type: KanjiQuizType = pickQuizTypeForStage(k, prog.srsStage, config.checkLevel ? idx : turn);
     return {
       id: `${k.char}-${type}-${idx}`,
       char: k.char,

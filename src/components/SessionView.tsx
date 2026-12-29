@@ -2,6 +2,7 @@ import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getKanjiByChar, LEVEL_LABELS } from '../data';
 import { JlptLevel, KanjiProgress, KanjiSessionCard, TtsSpeed } from '../types/kanji';
+import { DailyExtra } from '../utils/dailyExtras';
 import { getQuizMeaning, isKanjiLearned } from '../utils/kanjiSession';
 import {
   evaluateAllReadings,
@@ -16,6 +17,7 @@ import {
   stopSpeaking,
   unlockWebTts,
 } from '../utils/tts';
+import { DailyExtraCard } from './DailyExtraCard';
 import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
 import { SpeakButton } from './SpeakButton';
@@ -31,6 +33,10 @@ const TYPE_LABELS = {
 
 interface SessionViewProps {
   cards: KanjiSessionCard[];
+  /** Übungen nach den Kanji-Karten, nur in der Tages-Session. */
+  extras: DailyExtra[];
+  onPracticeAnswer: (correct: boolean) => void;
+  onCompletePassage: (passageId: string, score: number, total: number) => void;
   progressMap: Record<string, KanjiProgress>;
   seenIntroIds: string[];
   onMarkIntroSeen: (char: string) => void;
@@ -43,12 +49,15 @@ interface SessionViewProps {
   onRestart: () => void;
   levelCheckLevel?: JlptLevel;
   onPassLevelCheck?: (level: JlptLevel) => void;
-  onVocabLookup?: (key: string) => void;
-  onVocabUnassisted?: (keys: string[]) => void;
+  onVocabLookup: (key: string) => void;
+  onVocabUnassisted: (keys: string[]) => void;
 }
 
 export function SessionView({
   cards,
+  extras,
+  onPracticeAnswer,
+  onCompletePassage,
   progressMap,
   seenIntroIds,
   onMarkIntroSeen,
@@ -77,7 +86,9 @@ export function SessionView({
 
   const card = cards[index];
   const kanji = card ? getKanjiByChar(card.char) : undefined;
-  const isFinished = index >= cards.length;
+  const total = cards.length + extras.length;
+  const extra = index >= cards.length ? extras[index - cards.length] : undefined;
+  const isFinished = index >= total;
   const kProg = kanji ? progressMap[kanji.char] : undefined;
   const needsKanjiIntro =
     !levelCheckLevel &&
@@ -160,6 +171,41 @@ export function SessionView({
     );
   }
 
+  if (extra) {
+    return (
+      <div className="stack">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <button type="button" className="icon-btn" onClick={handleExit} aria-label="Session beenden">
+            <ArrowLeft size={18} />
+          </button>
+          <div className="progress-track" style={{ flex: 1 }}>
+            <div className="progress-fill" style={{ width: `${Math.round((index / total) * 100)}%` }} />
+          </div>
+          <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {total}</span>
+        </div>
+        <DailyExtraCard
+          key={extra.id}
+          extra={extra}
+          progressMap={progressMap}
+          ttsSpeed={ttsSpeed}
+          nextLabel={index + 1 >= total ? 'Ergebnis ansehen' : 'Weiter'}
+          onAnswer={(ok) => {
+            setAnsweredCount((c) => c + 1);
+            if (ok) setCorrectCount((c) => c + 1);
+            onPracticeAnswer(ok);
+          }}
+          onVocabLookup={onVocabLookup}
+          onVocabUnassisted={onVocabUnassisted}
+          onCompletePassage={onCompletePassage}
+          onNext={() => {
+            setIndex((i) => i + 1);
+            window.scrollTo(0, 0);
+          }}
+        />
+      </div>
+    );
+  }
+
   if (!card || !kanji) return null;
 
   const feedbackSpeakText =
@@ -205,15 +251,15 @@ export function SessionView({
     if (feedback || !targetWord) return;
     const res = evaluateWordReading(targetWord, readingInput);
     if (res.ok) {
-      onVocabUnassisted?.([targetWord.jp]);
+      onVocabUnassisted([targetWord.jp]);
     } else {
-      onVocabLookup?.(targetWord.jp);
+      onVocabLookup(targetWord.jp);
     }
     finish(res.ok, res.msg);
   };
 
   const learned = isKanjiLearned(progressMap[kanji.char]);
-  const progressPct = Math.round(((index + (feedback ? 1 : 0)) / Math.max(1, cards.length)) * 100);
+  const progressPct = Math.round(((index + (feedback ? 1 : 0)) / Math.max(1, total)) * 100);
 
   const handleNext = () => {
     stopSpeaking();
@@ -257,7 +303,7 @@ export function SessionView({
           <div className="progress-track" style={{ flex: 1 }}>
             <div className="progress-fill" style={{ width: `${progressPct}%` }} />
           </div>
-          <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {cards.length}</span>
+          <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {total}</span>
         </div>
 
         <article className="card stack">
@@ -353,7 +399,7 @@ export function SessionView({
         <div className="progress-track" style={{ flex: 1 }}>
           <div className="progress-fill" style={{ width: `${progressPct}%` }} />
         </div>
-        <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {cards.length}</span>
+        <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {total}</span>
       </div>
 
       <article className="card stack">
