@@ -73,12 +73,14 @@ import {
 import { applyColorScheme, COLOR_SCHEME_STORAGE_KEY } from './utils/theme';
 import {
   mergeRemoteKnownVocab,
+  mergeVocabKnowledge,
   pushKnownVocabNow,
   recordVocabLookup,
   recordVocabUnassistedExposure,
   scheduleKnownVocabSync,
   setVocabKnownManual,
   subscribeKnownVocab,
+  subscribeOtherAppVocab,
 } from './utils/vocabSync';
 
 type Tab = 'home' | 'reading' | 'library' | 'vocab';
@@ -179,12 +181,17 @@ export function App() {
   useEffect(() => {
     void getRedirectResult(auth).catch(() => undefined);
     let unsubVocab: (() => void) | null = null;
+    let unsubOtherVocab: (() => void) | null = null;
     let unsubCloud: (() => void) | null = null;
     const unsub = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       if (unsubVocab) {
         unsubVocab();
         unsubVocab = null;
+      }
+      if (unsubOtherVocab) {
+        unsubOtherVocab();
+        unsubOtherVocab = null;
       }
       if (unsubCloud) {
         unsubCloud();
@@ -216,6 +223,12 @@ export function App() {
             return vocabKnowledge === prev.vocabKnowledge ? prev : { ...prev, vocabKnowledge };
           });
         });
+        unsubOtherVocab = subscribeOtherAppVocab(nextUser.uid, (vocab) => {
+          setState((prev) => {
+            const vocabKnowledge = mergeVocabKnowledge(prev.vocabKnowledge, vocab);
+            return vocabKnowledge === prev.vocabKnowledge ? prev : { ...prev, vocabKnowledge };
+          });
+        });
         void ensureDailySyncCode(nextUser.uid)
           .then((code) => setDailySyncCode(code))
           .catch((err) => console.warn('Daily sync code init deferred:', err));
@@ -227,6 +240,7 @@ export function App() {
     return () => {
       unsub();
       if (unsubVocab) unsubVocab();
+      if (unsubOtherVocab) unsubOtherVocab();
       if (unsubCloud) unsubCloud();
     };
   }, []);
