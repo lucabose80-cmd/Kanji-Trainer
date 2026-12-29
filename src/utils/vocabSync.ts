@@ -186,38 +186,81 @@ export function extractKnownAndLearningLists(
   return { known: Array.from(known).sort(), learning: Array.from(learning).sort() };
 }
 
+/**
+ * Adds words from the shared lists that are missing here. The lists have no timestamps, so for a word
+ * with an own entry `mergeVocabKnowledge` decides. Returns the same `local` reference without changes.
+ */
 export function mergeRemoteKnownVocab(
   local: Record<string, VocabProgress>,
   remote: KnownVocabPayload,
 ): Record<string, VocabProgress> {
   const next = { ...local };
-  const now = remote.updatedAt || new Date().toISOString();
-  // Ohne inhaltliche Änderung dieselbe Referenz zurückgeben, sonst löst jeder
-  // eigene Snapshot den nächsten Push aus (Endlosschleife).
   let changed = false;
-  for (const key of remote.known) {
-    const prev = next[key];
-    if (prev?.known && prev.exposures >= 3 && prev.lookups === 0) continue;
+  const add = (raw: string, known: boolean) => {
+    const key = raw.trim();
+    if (!key || next[key]) return;
     changed = true;
-    next[key] = {
-      exposures: Math.max(prev?.exposures ?? 0, 3),
-      lookups: 0,
-      known: true,
-      lastSeenAt: prev?.lastSeenAt ?? now,
-    };
-  }
-  for (const key of remote.learning) {
-    const prev = next[key];
-    if (prev?.known || (prev?.exposures ?? 0) >= 1) continue;
+    next[key] = { exposures: known ? 3 : 1, lookups: 0, known, lastSeenAt: null };
+  };
+  remote.known.forEach((key) => add(key, true));
+  remote.learning.forEach((key) => add(key, false));
+  return changed ? next : local;
+}
+
+/** The later action wins, so a word that was looked up or marked as unknown again stays unknown. */
+export function mergeVocabKnowledge(
+  local: Record<string, VocabProgress>,
+  remote: Record<string, VocabProgress>,
+): Record<string, VocabProgress> {
+  const next = { ...local };
+  let changed = false;
+  for (const [raw, r] of Object.entries(remote)) {
+    const key = raw.trim();
+    if (!key || !r || typeof r !== 'object') continue;
+    const l = next[key];
+    const lTime = l?.lastSeenAt ?? '';
+    const rTime = r.lastSeenAt ?? '';
+    if (l && lTime > rTime) continue;
+    const merged: VocabProgress =
+      l && lTime === rTime
+        ? {
+            exposures: Math.max(l.exposures ?? 0, r.exposures ?? 0),
+            lookups: Math.max(l.lookups ?? 0, r.lookups ?? 0),
+            known: Boolean(l.known || r.known),
+            lastSeenAt: l.lastSeenAt,
+          }
+        : r;
+    if (
+      l &&
+      l.exposures === merged.exposures &&
+      l.lookups === merged.lookups &&
+      l.known === merged.known &&
+      l.lastSeenAt === merged.lastSeenAt
+    ) {
+      continue;
+    }
+    next[key] = merged;
     changed = true;
-    next[key] = {
-      exposures: Math.max(prev?.exposures ?? 0, 1),
-      lookups: prev?.lookups ?? 0,
-      known: false,
-      lastSeenAt: prev?.lastSeenAt ?? now,
-    };
   }
   return changed ? next : local;
+}
+
+/**
+ * Follows the vocabulary in the backup of the Bunpou-Trainer app. Unlike the plain lists in `shared/knownVocab`
+ * it carries timestamps, so forgetting a word there counts here as well.
+ */
+export function subscribeOtherAppVocab(
+  uid: string,
+  onChange: (vocab: Record<string, VocabProgress>) => void,
+): Unsubscribe {
+  return onSnapshot(
+    doc(db, 'users', uid, 'apps', 'bunpou-trainer'),
+    (snap) => {
+      const vocab: unknown = snap.exists() ? snap.data().vocabKnowledge : null;
+      if (vocab && typeof vocab === 'object') onChange(vocab as Record<string, VocabProgress>);
+    },
+    (err) => console.warn('Vocab listener paused/offline:', err),
+  );
 }
 
 let lastRemoteLists: { uid: string; signature: string } | null = null;
