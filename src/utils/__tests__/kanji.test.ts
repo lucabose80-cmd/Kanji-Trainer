@@ -5,18 +5,18 @@ import { evaluateWordReading, evaluateWrittenReadings } from '../readingEvaluato
 import { convertRomajiToHiragana } from '../romajiToKana';
 
 describe('Kanji curriculum integrity', () => {
-  it('contains 729 unique Kanji with complete metadata, zero missing own-word Kanji, and real words', () => {
+  it('contains 968 unique Kanji with complete metadata, zero missing own-word Kanji, and real words', () => {
     const n5 = KANJI_LIST.filter((k) => k.level === 'N5');
     const n4 = KANJI_LIST.filter((k) => k.level === 'N4');
     expect(n5.length).toBeGreaterThanOrEqual(130);
     expect(n4.length).toBeGreaterThanOrEqual(160);
     // Every kanji of the usual N4 lists is there; the rest is marked as extra.
     for (const ch of '主死洋堂回民県低区門') expect(n4.some((k) => k.char === ch), ch).toBe(true);
-    expect(KANJI_LIST.filter((k) => k.level === 'Extra').length).toBe(430);
+    expect(KANJI_LIST.filter((k) => k.level === 'Extra').length).toBe(669);
     expect(KANJI_LIST.findIndex((k) => k.level === 'Extra')).toBe(n5.length + n4.length);
     const unique = new Set(KANJI_LIST.map((k) => k.char));
     expect(unique.size).toBe(KANJI_LIST.length);
-    expect(unique.size).toBe(729);
+    expect(unique.size).toBe(968);
     for (const ch of '林草虫力夕村玉王石竹糸貝数内') {
       expect(unique.has(ch), `Missing classic N5 Kanji ${ch}`).toBe(true);
     }

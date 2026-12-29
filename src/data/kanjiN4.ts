@@ -11,7 +11,7 @@ type RawKanji = [
   string,
 ];
 
-function hydrate(level: KanjiLevel, rows: RawKanji[]): KanjiEntry[] {
+export function hydrate(level: KanjiLevel, rows: RawKanji[]): KanjiEntry[] {
   return rows.map(([char, category, m, on, kun, strokes, mnemonicDe, wordsRaw]) => ({
     char,
     level,
