@@ -1,4 +1,5 @@
 import { KanjiCategoryId, KanjiEntry, KanjiLevel } from '../types/kanji';
+import { KANJI_BUNPOU } from './kanjiBunpou';
 import { KANJI_EXTRA } from './kanjiExtra';
 import { KANJI_BEYOND_N4, KANJI_N4 } from './kanjiN4';
 import { KANJI_N5 } from './kanjiN5';
@@ -31,7 +32,7 @@ export const LEVEL_LABELS: Record<'all' | KanjiLevel, string> = {
 const extraN5 = KANJI_EXTRA.filter((k) => k.level === 'N5').sort((a, b) => a.strokes - b.strokes);
 const extraN4 = KANJI_EXTRA.filter((k) => k.level === 'N4').sort((a, b) => a.strokes - b.strokes);
 
-const beyondN4 = [...KANJI_BEYOND_N4, ...KANJI_EXTRA.filter((k) => k.level === 'Extra')].sort(
+const beyondN4 = [...KANJI_BEYOND_N4, ...KANJI_BUNPOU, ...KANJI_EXTRA.filter((k) => k.level === 'Extra')].sort(
   (a, b) => a.strokes - b.strokes,
 );
 
