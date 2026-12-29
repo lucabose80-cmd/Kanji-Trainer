@@ -1,12 +1,15 @@
 import { CheckCircle2, Flame, PenTool, Play, Target, Zap } from 'lucide-react';
 import { KANJI_CATEGORIES, KANJI_LEVELS, KANJI_LIST, LEVEL_LABELS } from '../data';
 import { JlptLevel, KanjiCategoryId, KanjiLevel, UserState } from '../types/kanji';
+import { GrammarAppReadiness } from '../utils/examReadiness';
 import { getDueKanjiCount, getWeakKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
 import { getTodayKey } from '../utils/storage';
+import { ExamReadinessCard } from './ExamReadinessCard';
 import { WeeklySummaryStrip } from './WeeklySummaryStrip';
 
 interface HomeViewProps {
   state: UserState;
+  grammarReadiness: GrammarAppReadiness | null;
   onChangeLevel: (lvl: 'all' | KanjiLevel) => void;
   onStartDaily: () => void;
   onStartQuick5: () => void;
@@ -18,6 +21,7 @@ interface HomeViewProps {
 
 export function HomeView({
   state,
+  grammarReadiness,
   onChangeLevel,
   onStartDaily,
   onStartQuick5,
@@ -83,6 +87,8 @@ export function HomeView({
           <Play size={18} /> Tages-Session · {dueCount > 0 ? `${dueCount} fällig` : `${dailyGoal} Kanji`}
         </button>
       </section>
+
+      <ExamReadinessCard progress={state.progress} vocabKnowledge={state.vocabKnowledge} other={grammarReadiness} />
 
       <section className="quick-actions">
         <button type="button" className="quick-card" onClick={onStartQuick5}>
