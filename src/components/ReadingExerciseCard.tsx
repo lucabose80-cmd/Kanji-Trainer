@@ -2,6 +2,7 @@ import { BookOpenCheck, CheckCircle2, Eye, EyeOff, RotateCcw, X, XCircle } from 
 import { ReactNode, useRef, useState } from 'react';
 import { TtsSpeed } from '../types/kanji';
 import { checkTokenReading, countableWords, ReadingExercise, ReadingToken, stripRuby } from '../utils/readingText';
+import { describeSoundChanges } from '../utils/soundChange';
 import { stopSpeaking } from '../utils/tts';
 import { JapaneseInput } from './JapaneseInput';
 import { SpeakButton } from './SpeakButton';
@@ -22,6 +23,12 @@ interface ReadingExerciseCardProps {
 
 function tokenText(t: ReadingToken): string {
   return t.inKana ? t.reading ?? t.text : t.text;
+}
+
+/** Erklärt eine veränderte Lesung an dieser Stelle im Text. */
+function SoundChangeNote({ token }: { token: ReadingToken }) {
+  const changes = token.reading && !token.inKana ? describeSoundChanges(token.text, token.reading) : '';
+  return changes ? <div style={{ fontSize: '0.84rem' }}>Lautwechsel: {changes}</div> : null;
 }
 
 function unsureLabel(count: number): string {
@@ -156,6 +163,7 @@ export function ReadingExerciseCard({
               <span>
                 <strong>{openToken.word?.jp ?? openToken.text}</strong> ({openToken.word?.reading ?? openToken.reading})
                 {openToken.word && ` · ${openToken.word.de}`}
+                <SoundChangeNote token={openToken} />
               </span>
               <button type="button" className="icon-btn" style={{ width: 26, height: 26 }} onClick={() => setOpenToken(null)} aria-label="Hinweis schließen">
                 <X size={14} />
@@ -238,6 +246,7 @@ export function ReadingExerciseCard({
                 {results[index] ? <CheckCircle2 size={20} color="var(--matcha)" /> : <XCircle size={20} color="var(--hanko)" />}
                 <span>{results[index] ? 'Richtig!' : 'Richtige Lesung:'} {tokens[target].text} = {tokens[target].reading}</span>
               </div>
+              <SoundChangeNote token={tokens[target]} />
               {tokens[target].word && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.88rem' }}>
                   <span>{tokens[target].word.jp} ({tokens[target].word.reading}) · {tokens[target].word.de}</span>

@@ -10,6 +10,7 @@ import {
   evaluateWrittenReadings,
   getAllKanjiReadings,
 } from '../utils/readingEvaluator';
+import { describeSoundChanges } from '../utils/soundChange';
 import {
   formatReadingsForTts,
   getKanjiReadingsSpeakText,
@@ -20,6 +21,7 @@ import {
 import { DailyExtraCard } from './DailyExtraCard';
 import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
+import { SoundChangeInfo } from './SoundChangeInfo';
 import { SpeakButton } from './SpeakButton';
 
 const TYPE_LABELS = {
@@ -78,7 +80,7 @@ export function SessionView({
   const [introducedChars, setIntroducedChars] = useState<Set<string>>(() => new Set());
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [selectedReadings, setSelectedReadings] = useState<string[]>([]);
-  const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [feedback, setFeedback] = useState<{ ok: boolean; msg: string; note?: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
   const lastAutoSpokenKeyRef = useRef<string | null>(null);
@@ -215,8 +217,8 @@ export function SessionView({
         ? formatReadingsForTts(getAllKanjiReadings(kanji))
         : getKanjiReadingsSpeakText(kanji);
 
-  const finish = (ok: boolean, msg: string) => {
-    setFeedback({ ok, msg });
+  const finish = (ok: boolean, msg: string, note?: string) => {
+    setFeedback({ ok, msg, note });
     setAnsweredCount((c) => c + 1);
     if (ok) setCorrectCount((c) => c + 1);
     onResult(kanji.char, ok);
@@ -244,7 +246,7 @@ export function SessionView({
   const handleCheckReading = () => {
     if (feedback || !readingInput.trim()) return;
     const res = evaluateWrittenReadings(kanji, readingInput);
-    finish(res.ok, res.msg);
+    finish(res.ok, res.msg, res.note);
   };
 
   const handleCheckWordReading = () => {
@@ -255,7 +257,8 @@ export function SessionView({
     } else {
       onVocabLookup(targetWord.jp);
     }
-    finish(res.ok, res.msg);
+    const changes = describeSoundChanges(targetWord.jp, targetWord.reading);
+    finish(res.ok, res.msg, changes && `Lautwechsel: ${changes}`);
   };
 
   const learned = isKanjiLearned(progressMap[kanji.char]);
@@ -357,6 +360,8 @@ export function SessionView({
               </div>
             ))}
           </div>
+
+          <SoundChangeInfo char={kanji.char} ttsSpeed={ttsSpeed} />
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button
@@ -607,6 +612,7 @@ export function SessionView({
               {feedback.ok ? <CheckCircle2 size={20} color="var(--matcha)" /> : <XCircle size={20} color="var(--hanko)" />}
               <span>{feedback.msg}</span>
             </div>
+            {feedback.note && <div style={{ fontSize: '0.88rem' }}>{feedback.note}</div>}
             <div style={{ fontSize: '0.88rem' }}>
               <strong>{kanji.char}</strong> · {kanji.meaningDe.join(', ')} · On: {kanji.onyomi.join('・') || '–'} · Kun: {kanji.kunyomi.join('・') || '–'}
             </div>
