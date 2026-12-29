@@ -164,7 +164,7 @@ export function SettingsDialog({
         <div className="setting-row">
           <div>
             <strong>Tagesziel</strong>
-            <div className="muted" style={{ fontSize: '0.8rem' }}>Kanji pro Session</div>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>Aufgaben pro Tag</div>
           </div>
           <div className="segmented">
             {[6, 10, 15, 20].map((goal) => (

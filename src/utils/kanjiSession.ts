@@ -332,6 +332,7 @@ export function recordKanjiResult(
 
 export function toggleKanjiLearned(state: UserState, char: string, learned: boolean): UserState {
   const prev = getKanjiProgress(state.progress, char);
+  const now = new Date().toISOString();
   return {
     ...state,
     progress: {
@@ -340,7 +341,21 @@ export function toggleKanjiLearned(state: UserState, char: string, learned: bool
         ...prev,
         manualLearned: learned,
         srsStage: learned ? Math.max(prev.srsStage, 3) : Math.min(prev.srsStage, 2),
+        // Der Abgleich nimmt den jüngeren Stand, sonst käme ein Abwählen von anderen Geräten zurück.
+        lastPracticedAt: now,
       },
     },
+    updatedAt: now,
   };
+}
+
+/** Übernimmt die geteilte Liste nur für Kanji ohne eigenen Stand, der eigene ist immer genauer. */
+export function importLearnedKanji(state: UserState, chars: string[]): UserState {
+  const missing = chars.filter((ch) => !state.progress[ch]);
+  if (missing.length === 0) return state;
+  const progress = { ...state.progress };
+  for (const ch of missing) {
+    progress[ch] = { ...getKanjiProgress({}, ch), manualLearned: true, srsStage: 3 };
+  }
+  return { ...state, progress };
 }
