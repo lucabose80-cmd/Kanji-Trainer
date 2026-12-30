@@ -11,7 +11,7 @@ import {
   UserState,
 } from '../types/kanji';
 import { getAllKanjiReadings, normalizeReading } from './readingEvaluator';
-import { getPossibleSoundForms } from './soundChange';
+import { findSoundChanges, getPossibleSoundForms, getPracticeWords } from './soundChange';
 import { getTodayKey, getYesterdayKey } from './storage';
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -171,6 +171,17 @@ function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[
   return shuffle([...correct, ...distractors]);
 }
 
+/** Jedes zweite Mal ein Wort, in dem sich die Lesung dieses Kanji verändert (三百), sonst eines der Karte. */
+function pickWordIndex(k: KanjiEntry, turn: number, preferChanged: boolean): number {
+  const changed = getPracticeWords(k).flatMap((w, i) =>
+    findSoundChanges(w.jp, w.reading)?.some((c) => c.char === k.char) ? [i] : [],
+  );
+  if (changed.length > 0 && (preferChanged || Math.random() < 0.5)) {
+    return changed[Math.floor(Math.random() * changed.length)];
+  }
+  return turn % Math.max(1, k.words.length);
+}
+
 export function buildKanjiSession(
   config: {
     mode: 'daily' | 'draw' | 'weak' | 'category' | 'single';
@@ -201,7 +212,7 @@ export function buildKanjiSession(
       { id: `${k.char}-m`, char: k.char, type: 'meaning', choices: buildChoices(k, allKanji, 'meaning') },
       { id: `${k.char}-ar`, char: k.char, type: 'all_readings', choices: buildAllReadingChoices(k, allKanji) },
       { id: `${k.char}-r`, char: k.char, type: 'reading' },
-      { id: `${k.char}-wr`, char: k.char, type: 'word_reading', wordIndex: 0 },
+      { id: `${k.char}-wr`, char: k.char, type: 'word_reading', wordIndex: pickWordIndex(k, 0, true) },
       { id: `${k.char}-d`, char: k.char, type: 'draw' },
     ];
   }
@@ -264,7 +275,7 @@ export function buildKanjiSession(
       char: k.char,
       type,
       ...(type === 'word_reading'
-        ? { wordIndex: idx % Math.max(1, k.words.length) }
+        ? { wordIndex: config.checkLevel ? idx % Math.max(1, k.words.length) : pickWordIndex(k, idx, false) }
         : {}),
       ...(type === 'meaning' || type === 'context'
         ? { choices: buildChoices(k, allKanji, type) }

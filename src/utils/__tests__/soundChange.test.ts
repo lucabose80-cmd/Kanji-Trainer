@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { SHARED_VOCAB_LIST } from '../../data/sharedVocab';
 import { buildKanjiSession } from '../kanjiSession';
-import { evaluateWrittenReadings, getAllKanjiReadings, normalizeReading } from '../readingEvaluator';
-import { describeSoundChanges, findSoundChanges, getPossibleSoundForms, getSoundChangeExamples } from '../soundChange';
+import { evaluateWordReading, evaluateWrittenReadings, getAllKanjiReadings, normalizeReading } from '../readingEvaluator';
+import { describeSoundChanges, findSoundChanges, getPossibleSoundForms, getPracticeWords, getSoundChangeExamples } from '../soundChange';
 
 const find = (char: string) => KANJI_LIST.find((k) => k.char === char)!;
 
@@ -59,5 +59,28 @@ describe('Lautwechsel in Zusammensetzungen', () => {
       const wrong = choices!.filter((r) => !own.has(r)).map(normalizeReading);
       for (const form of getPossibleSoundForms(k.char)) expect(wrong, k.char).not.toContain(form);
     }
+  });
+});
+
+describe('Wörter mit Lautwechsel abfragen', () => {
+  const asked = (char: string) => {
+    const words = getPracticeWords(find(char));
+    return Array.from({ length: 200 }, () => {
+      const card = buildKanjiSession({ mode: 'single', levelFilter: 'all', singleChar: char }, {}).find((c) => c.type === 'word_reading')!;
+      return words[card.wordIndex!].jp;
+    });
+  };
+
+  it('fragt bei „Wort lesen“ alle Wörter ab, in denen sich dieses Kanji verändert', () => {
+    expect(new Set(asked('百'))).toEqual(new Set(['三百', '六百', '八百']));
+    expect(new Set(asked('千'))).toEqual(new Set(['三千']));
+    expect(new Set(asked('母'))).toEqual(new Set(['母']));
+  });
+
+  it('kennt gleichwertige Lesungen der Zählwörter', () => {
+    const word = (jp: string) => SHARED_VOCAB_LIST.find((v) => v.jp === jp)!;
+    expect(evaluateWordReading(word('十本'), 'じっぽん').ok).toBe(true);
+    expect(evaluateWordReading(word('三階'), 'さんかい').ok).toBe(true);
+    expect(evaluateWordReading(word('六百'), 'ろくひゃく').ok).toBe(false);
   });
 });
