@@ -55,6 +55,11 @@ export function isKanjiLearned(p?: KanjiProgress): boolean {
   return p.manualLearned || p.srsStage >= 3;
 }
 
+/** Schon vorgestellt und mindestens einmal beantwortet; alles andere darf in keiner Aufgabe stecken. */
+export function isKanjiStarted(p?: KanjiProgress): boolean {
+  return isKanjiLearned(p) || (!!p && p.correctCount + p.wrongCount > 0);
+}
+
 /** Bis zu dieser Stufe (von 5) steht die Lesung im Vokabel-Quiz schon vor der Antwort dabei. */
 const READING_SHOWN_UNTIL_STAGE = 3;
 
@@ -191,15 +196,34 @@ function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[
   return shuffle([...correct, ...distractors]);
 }
 
-/** Jedes zweite Mal ein Wort, in dem sich die Lesung dieses Kanji verändert (三百), sonst eines der Karte. */
-function pickWordIndex(k: KanjiEntry, turn: number, preferChanged: boolean): number {
-  const changed = getPracticeWords(k).flatMap((w, i) =>
-    findSoundChanges(w.jp, w.reading)?.some((c) => c.char === k.char) ? [i] : [],
+/**
+ * Jedes zweite Mal ein Wort, in dem sich die Lesung dieses Kanji verändert (三百), sonst eines der Karte.
+ * Wörter mit einem Kanji, das noch nicht dran war, fallen weg; ohne passendes Wort kommt null zurück.
+ */
+function pickWordIndex(
+  k: KanjiEntry,
+  turn: number,
+  preferChanged: boolean,
+  progressMap: Record<string, KanjiProgress>,
+): number | null {
+  const words = getPracticeWords(k);
+  const fair = words.flatMap((w, i) =>
+    Array.from(w.jp).every(
+      (c) => c === k.char || c === '々' || !/\p{Script=Han}/u.test(c) || isKanjiStarted(progressMap[c]),
+    )
+      ? [i]
+      : [],
+  );
+  if (fair.length === 0) return null;
+  const changed = fair.filter((i) =>
+    findSoundChanges(words[i].jp, words[i].reading)?.some((c) => c.char === k.char),
   );
   if (changed.length > 0 && (preferChanged || Math.random() < 0.5)) {
     return changed[Math.floor(Math.random() * changed.length)];
   }
-  return turn % Math.max(1, k.words.length);
+  const onCard = fair.filter((i) => i < k.words.length);
+  const pool = onCard.length > 0 ? onCard : fair;
+  return pool[turn % pool.length];
 }
 
 export function buildKanjiSession(
@@ -228,11 +252,14 @@ export function buildKanjiSession(
 
   if (config.mode === 'single' && config.singleChar) {
     const k = pool[0];
+    const wordIndex = pickWordIndex(k, 0, true, progressMap);
     return [
       { id: `${k.char}-m`, char: k.char, type: 'meaning', choices: buildChoices(k, allKanji, 'meaning') },
       { id: `${k.char}-ar`, char: k.char, type: 'all_readings', choices: buildAllReadingChoices(k, allKanji) },
       { id: `${k.char}-r`, char: k.char, type: 'reading' },
-      { id: `${k.char}-wr`, char: k.char, type: 'word_reading', wordIndex: pickWordIndex(k, 0, true) },
+      ...(wordIndex === null
+        ? []
+        : [{ id: `${k.char}-wr`, char: k.char, type: 'word_reading' as const, wordIndex }]),
       { id: `${k.char}-d`, char: k.char, type: 'draw' },
     ];
   }
@@ -289,14 +316,18 @@ export function buildKanjiSession(
     const prog = getKanjiProgress(progressMap, k.char);
     // Bisherige Antworten verschieben die Reihenfolge, sonst käme an erster Stelle immer dieselbe Aufgabenart.
     const turn = idx + (prog.srsStage > 0 ? prog.correctCount + prog.wrongCount : 0);
-    const type: KanjiQuizType = pickQuizTypeForStage(k, prog.srsStage, config.checkLevel ? idx : turn);
+    const wanted = pickQuizTypeForStage(k, prog.srsStage, config.checkLevel ? idx : turn);
+    const wordIndex = config.checkLevel
+      ? idx % Math.max(1, k.words.length)
+      : pickWordIndex(k, idx, false, progressMap);
+    // Stecken in allen Wörtern noch neue Kanji, wird stattdessen die Lesung des Kanji selbst geübt.
+    const type: KanjiQuizType =
+      wanted === 'word_reading' && wordIndex === null ? (prog.srsStage <= 1 ? 'all_readings' : 'reading') : wanted;
     return {
       id: `${k.char}-${type}-${idx}`,
       char: k.char,
       type,
-      ...(type === 'word_reading'
-        ? { wordIndex: config.checkLevel ? idx % Math.max(1, k.words.length) : pickWordIndex(k, idx, false) }
-        : {}),
+      ...(type === 'word_reading' && wordIndex !== null ? { wordIndex } : {}),
       ...(type === 'meaning' || type === 'context'
         ? { choices: buildChoices(k, allKanji, type) }
         : {}),

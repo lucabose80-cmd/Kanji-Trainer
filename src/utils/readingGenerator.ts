@@ -4,7 +4,7 @@ import { JlptLevel, KanjiProgress } from '../types/kanji';
 import { fitTextToProgress } from './readingText';
 
 const CANDIDATES = 120;
-/** Unter so vielen lesbaren Kanji-Wörtern lohnt sich ein Text nicht, solange es bessere gibt. */
+/** Unter so vielen bekannten Kanji-Wörtern lohnt sich ein Text nicht, solange es bessere gibt. */
 const MIN_SHOWN_WORDS = 4;
 
 /** Feste Texte, die ohne Änderung zum Lernstand passen. */
@@ -52,10 +52,16 @@ export function generateKanjiReading(
     return { text, fit: fitTextToProgress(text.textJp, progress) };
   }).filter((c) => c.text.title !== avoidTitle);
 
-  let choice = candidates.filter(({ fit }) => fit.hiddenWords === 0 && fit.shownWords >= MIN_SHOWN_WORDS);
+  let choice = candidates.filter(({ fit }) => fit.hiddenWords === 0 && fit.askableWords >= MIN_SHOWN_WORDS);
   if (choice.length === 0) {
     const shownShare = ({ fit }: (typeof candidates)[number]) => fit.shownWords / (fit.shownWords + fit.hiddenWords);
-    choice = candidates.sort((a, b) => shownShare(b) - shownShare(a)).slice(0, 10);
+    // Erst genug Stellen, nach denen gefragt werden kann, dann möglichst wenig Hiragana.
+    const enough = ({ fit }: (typeof candidates)[number]) => Math.min(fit.askableWords, MIN_SHOWN_WORDS);
+    const best = Math.max(...candidates.map(enough));
+    choice = candidates
+      .filter((c) => enough(c) === best)
+      .sort((a, b) => shownShare(b) - shownShare(a))
+      .slice(0, 10);
   }
   const { text } = choice[Math.floor(rng() * choice.length)];
   return { ...text, id: `gen-kr-${Date.now()}-${Math.floor(rng() * 1e6)}`, genreDe: `Neu generiert · ${text.genreDe}` };

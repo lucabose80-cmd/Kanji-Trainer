@@ -63,10 +63,13 @@ describe('Lautwechsel in Zusammensetzungen', () => {
 });
 
 describe('Wörter mit Lautwechsel abfragen', () => {
-  const asked = (char: string) => {
+  const practiced = Object.fromEntries(
+    KANJI_LIST.map((k) => [k.char, { srsStage: 1, manualLearned: false, correctCount: 1, wrongCount: 0, lastPracticedAt: null, nextDueAt: null }]),
+  );
+  const asked = (char: string, progress: typeof practiced = practiced) => {
     const words = getPracticeWords(find(char));
     return Array.from({ length: 200 }, () => {
-      const card = buildKanjiSession({ mode: 'single', levelFilter: 'all', singleChar: char }, {}).find((c) => c.type === 'word_reading')!;
+      const card = buildKanjiSession({ mode: 'single', levelFilter: 'all', singleChar: char }, progress).find((c) => c.type === 'word_reading')!;
       return words[card.wordIndex!].jp;
     });
   };
@@ -75,6 +78,18 @@ describe('Wörter mit Lautwechsel abfragen', () => {
     expect(new Set(asked('百'))).toEqual(new Set(['三百', '六百', '八百']));
     expect(new Set(asked('千'))).toEqual(new Set(['三千']));
     expect(new Set(asked('母'))).toEqual(new Set(['母']));
+  });
+
+  it('nimmt nur Wörter, deren übrige Kanji schon dran waren', () => {
+    expect(new Set(asked('百', { 三: practiced.三 }))).toEqual(new Set(['三百']));
+    for (let i = 0; i < 30; i += 1) {
+      const progress = Object.fromEntries(KANJI_LIST.slice(0, 5 + i * 8).map((k) => [k.char, { ...practiced.三, srsStage: 1 + (i % 4) }]));
+      for (const card of buildKanjiSession({ mode: 'daily', levelFilter: 'all', count: 40 }, progress)) {
+        if (card.type !== 'word_reading') continue;
+        const word = getPracticeWords(find(card.char))[card.wordIndex!].jp;
+        for (const c of word) if (/\p{Script=Han}/u.test(c) && c !== '々' && c !== card.char) expect(progress[c], word).toBeDefined();
+      }
+    }
   });
 
   it('kennt gleichwertige Lesungen der Zählwörter', () => {
