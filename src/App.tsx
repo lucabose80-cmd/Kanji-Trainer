@@ -24,6 +24,7 @@ import { ApkUpdateInfo, checkForApkUpdate } from './utils/apkUpdateCheck';
 import {
   CloudSyncStatus,
   flushCloudStatePush,
+  mergeOtherAppState,
   mergeUserStateWithRemote,
   scheduleCloudStatePush,
   subscribeCloudState,
@@ -78,13 +79,13 @@ import {
   importUserStateJson,
   loadUserState,
   resetUserState,
+  restoreBackup,
   saveUserState,
 } from './utils/storage';
-import { loadCachedGrammarAppReadiness, subscribeGrammarAppReadiness } from './utils/examReadiness';
+import { loadCachedGrammarAppReadiness, readinessSinceReset, subscribeGrammarAppReadiness } from './utils/examReadiness';
 import { applyColorScheme, COLOR_SCHEME_STORAGE_KEY } from './utils/theme';
 import {
   mergeRemoteKnownVocab,
-  mergeVocabKnowledge,
   pushKnownVocabNow,
   recordVocabLookup,
   recordVocabUnassistedExposure,
@@ -243,19 +244,19 @@ export function App() {
         );
         void fetchRemoteKnownKanji(nextUser.uid).then((remoteKanji) => {
           if (remoteKanji.length === 0) return;
-          setState((prev) => importLearnedKanji(prev, remoteKanji));
+          // Nach dem Zurücksetzen zählt nur der eigene Stand, die Liste kann noch die alte sein.
+          setState((prev) => (prev.resetAt ? prev : importLearnedKanji(prev, remoteKanji)));
         });
         unsubVocab = subscribeKnownVocab(nextUser.uid, (payload) => {
           setState((prev) => {
+            // Die Liste kennt keine Zeiten und könnte gelöschte Wörter zurückbringen.
+            if (prev.resetAt) return prev;
             const vocabKnowledge = mergeRemoteKnownVocab(prev.vocabKnowledge, payload);
             return vocabKnowledge === prev.vocabKnowledge ? prev : { ...prev, vocabKnowledge };
           });
         });
-        unsubOtherVocab = subscribeOtherAppVocab(nextUser.uid, (vocab) => {
-          setState((prev) => {
-            const vocabKnowledge = mergeVocabKnowledge(prev.vocabKnowledge, vocab);
-            return vocabKnowledge === prev.vocabKnowledge ? prev : { ...prev, vocabKnowledge };
-          });
+        unsubOtherVocab = subscribeOtherAppVocab(nextUser.uid, (remote) => {
+          setState((prev) => mergeOtherAppState(prev, remote));
         });
         void ensureDailySyncCode(nextUser.uid)
           .then((code) => setDailySyncCode(code))
@@ -548,7 +549,7 @@ export function App() {
                 onStart={() => startSession({ mode: 'daily', levelFilter: 'all', catchUp: true })}
               />
             }
-            grammarReadiness={grammarReadiness}
+            grammarReadiness={readinessSinceReset(grammarReadiness, state.resetAt)}
             onChangeLevel={(lvl) => updateSettings({ levelFilter: lvl })}
             onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal, withExtras: true })}
             onStartQuick5={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: 5 })}
@@ -630,12 +631,15 @@ export function App() {
           a.click();
           URL.revokeObjectURL(url);
         }}
-        onImportBackup={(json) => setState(importUserStateJson(json))}
+        onImportBackup={(json) => {
+          const imported = importUserStateJson(json);
+          setState((prev) => restoreBackup(prev, imported));
+        }}
         onResetProgress={() => {
-          if (window.confirm('Gesamten Kanji-Fortschritt wirklich zurücksetzen?')) {
-            setState(resetUserState());
-            setSettingsOpen(false);
-          }
+          setState((prev) => resetUserState(prev));
+          setActiveSession(null);
+          setTab('home');
+          setSettingsOpen(false);
         }}
         onCheckUpdates={handleCheckUpdates}
         user={user}
