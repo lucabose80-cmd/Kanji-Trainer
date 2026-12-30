@@ -574,6 +574,7 @@ export function App() {
           <LibraryView state={state} onSelectKanji={setSelectedKanji} />
         ) : (
           <VocabView
+            progressMap={state.progress}
             vocabKnowledge={state.vocabKnowledge}
             ttsSpeed={state.settings.ttsSpeed}
             onToggleKnown={(key, known) =>

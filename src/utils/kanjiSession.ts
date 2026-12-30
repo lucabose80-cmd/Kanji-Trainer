@@ -51,6 +51,16 @@ export function isKanjiLearned(p?: KanjiProgress): boolean {
   return p.manualLearned || p.srsStage >= 3;
 }
 
+/** Bis zu dieser Stufe (von 5) steht die Lesung im Vokabel-Quiz schon vor der Antwort dabei. */
+const READING_SHOWN_UNTIL_STAGE = 3;
+
+/** Die Lesung hilft mit, bis alle Kanji des Worts darüber sind. Wörter ohne Kanji brauchen keine Hilfe. */
+export function needsReadingHelp(jp: string, map: Record<string, KanjiProgress>): boolean {
+  return Array.from(jp).some(
+    (c) => /\p{Script=Han}/u.test(c) && c !== '々' && getKanjiProgress(map, c).srsStage <= READING_SHOWN_UNTIL_STAGE,
+  );
+}
+
 export function getLearnedKanjiArray(map: Record<string, KanjiProgress>): string[] {
   return Object.entries(map)
     .filter(([, prog]) => isKanjiLearned(prog))

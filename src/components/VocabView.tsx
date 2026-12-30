@@ -1,8 +1,9 @@
 import { CheckCircle2, HelpCircle, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { getKanjiByChar, KANJI_LEVELS, LEVEL_LABELS } from '../data';
-import { KanjiLevel, TtsSpeed, VocabProgress } from '../types/kanji';
+import { KanjiLevel, KanjiProgress, TtsSpeed, VocabProgress } from '../types/kanji';
 import { triggerHaptic } from '../utils/haptics';
+import { needsReadingHelp } from '../utils/kanjiSession';
 import { getVocabProgress, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
 import { KanaCheatSheetModal } from './KanaCheatSheetModal';
 import { SpeakButton } from './SpeakButton';
@@ -10,6 +11,7 @@ import { SpeakButton } from './SpeakButton';
 type StatusFilter = 'all' | 'known' | 'learning' | 'new';
 
 interface VocabViewProps {
+  progressMap: Record<string, KanjiProgress>;
   vocabKnowledge: Record<string, VocabProgress>;
   ttsSpeed: TtsSpeed;
   onToggleKnown: (key: string, known: boolean) => void;
@@ -82,6 +84,7 @@ export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel
 }
 
 export function VocabView({
+  progressMap,
   vocabKnowledge,
   ttsSpeed,
   onToggleKnown,
@@ -157,6 +160,10 @@ export function VocabView({
   };
 
   const currentQuizQ = quizQuestions[quizIdx];
+  // Auch Anhören verrät die Lesung, deshalb kommt beides erst mit der Antwort.
+  const showQuizReading =
+    !!currentQuizQ &&
+    (!!quizPicked || currentQuizQ.reading === currentQuizQ.key || needsReadingHelp(currentQuizQ.key, progressMap));
   const quizDone = quizActive && quizQuestions.length > 0 && quizIdx >= quizQuestions.length;
 
   const handleQuizPick = (choice: string) => {
@@ -230,11 +237,13 @@ export function VocabView({
                 <span className="eyebrow">
                   Vokabel-Quiz · {quizIdx + 1} / {quizQuestions.length}
                 </span>
-                <SpeakButton text={currentQuizQ.reading || currentQuizQ.key} speed={ttsSpeed} compact />
+                {showQuizReading && (
+                  <SpeakButton text={currentQuizQ.reading || currentQuizQ.key} speed={ttsSpeed} compact />
+                )}
               </div>
               <div style={{ fontSize: '1.5rem', fontWeight: 700, textAlign: 'center', padding: '8px 0' }}>
                 {currentQuizQ.key}
-                {currentQuizQ.reading && (
+                {showQuizReading && currentQuizQ.reading && (
                   <div className="muted" style={{ fontSize: '0.88rem', fontWeight: 400, marginTop: 2 }}>
                     {currentQuizQ.reading}
                   </div>
