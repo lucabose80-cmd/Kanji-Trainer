@@ -1,4 +1,4 @@
-import { KeyboardEvent, useState } from 'react';
+import { KeyboardEvent, useRef, useState } from 'react';
 import { convertRomajiToHiragana } from '../utils/romajiToKana';
 
 interface JapaneseInputProps {
@@ -23,6 +23,7 @@ export function JapaneseInput({
   disabled = false,
 }: JapaneseInputProps) {
   const [isComposing, setIsComposing] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
@@ -37,7 +38,10 @@ export function JapaneseInput({
       className="jp-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!disabled) onSubmit();
+        if (disabled) return;
+        // Nach einem Tipp auf „Prüfen“ bleibt die Tastatur offen, falls noch eine Eingabe folgt
+        inputRef.current?.focus();
+        onSubmit();
       }}
     >
       <label htmlFor={id} className="visually-hidden">
@@ -45,6 +49,7 @@ export function JapaneseInput({
       </label>
       <div className="jp-input-row">
         <input
+          ref={inputRef}
           id={id}
           type="text"
           className="jp-input"

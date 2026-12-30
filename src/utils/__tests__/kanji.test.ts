@@ -89,6 +89,38 @@ describe('readingEvaluator', () => {
     expect(evaluateWrittenReadings(yon, [...getAllKanjiReadings(yon), 'よ'].join(' ')).ok).toBe(true);
   });
 
+  it('prüft Lesungen auch einzeln nacheinander', () => {
+    const find = (char: string) => KANJI_LIST.find((k) => k.char === char)!;
+    const ichi = find('一');
+    const first = evaluateWrittenReadings(ichi, 'ichi');
+    expect(first).toMatchObject({ ok: false, found: ['イチ'], extra: [], note: '' });
+    const again = evaluateWrittenReadings(ichi, 'いち', first.found);
+    expect(again).toMatchObject({ ok: false, found: ['イチ'], extra: [], note: 'いち hast du schon.' });
+    const second = evaluateWrittenReadings(ichi, 'hitotsu', first.found);
+    expect(second).toMatchObject({ ok: false, found: ['イチ', 'ひと(つ)'], extra: [] });
+    expect(evaluateWrittenReadings(ichi, 'itsu', second.found)).toMatchObject({ ok: true, missing: [] });
+    expect(evaluateWrittenReadings(ichi, 'san', second.found)).toMatchObject({ ok: false, extra: ['さん'] });
+
+    // Eine schon gezeigte Lesung füllt nicht die zweite mit gleichem Stamm
+    const mawa = evaluateWrittenReadings(find('回'), 'まわ');
+    expect(mawa.found).toHaveLength(1);
+    const shown = evaluateWrittenReadings(find('回'), mawa.found[0], mawa.found);
+    expect(shown).toMatchObject({ found: mawa.found, extra: [] });
+
+    for (const k of KANJI_LIST) {
+      const all = getAllKanjiReadings(k);
+      for (const order of [all, [...all].reverse()]) {
+        let found: string[] = [];
+        for (const r of order) {
+          const res = evaluateWrittenReadings(k, r, found);
+          expect(res.extra, `${k.char} ${r}`).toEqual([]);
+          found = res.found;
+        }
+        expect([...found].sort(), k.char).toEqual([...all].sort());
+      }
+    }
+  });
+
   it('evaluates contextual word readings accurately', () => {
     const ichi = KANJI_LIST.find((k) => k.char === '一')!;
     const dayWord = ichi.words.find((w) => w.jp === '一日') ?? ichi.words[0];
