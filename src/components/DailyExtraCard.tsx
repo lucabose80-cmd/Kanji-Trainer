@@ -7,6 +7,7 @@ import { isGeneratedPassage } from '../utils/readingGenerator';
 import { stopSpeaking } from '../utils/tts';
 import { ReadingExerciseCard } from './ReadingExerciseCard';
 import { SpeakButton } from './SpeakButton';
+import { WordStageNote } from './WordStageNote';
 
 interface DailyExtraCardProps {
   extra: DailyExtra;
@@ -90,9 +91,12 @@ function VocabQuizCard({
         const showReading = Boolean(picked) || isKana || needsReadingHelp(q.word.jp, progressMap);
         return (
           <div key={q.id} className="stack" style={{ gap: 8 }}>
-            <strong style={{ fontSize: '0.94rem' }}>
-              {qi + 1}. {q.promptDe}
-            </strong>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+              <strong style={{ fontSize: '0.94rem' }}>
+                {qi + 1}. {q.promptDe}
+              </strong>
+              <WordStageNote word={q.word.jp} progressMap={progressMap} />
+            </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <strong style={{ fontSize: '1.5rem' }}>{q.word.jp}</strong>
               {showReading && !isKana && <span className="muted">{q.word.reading}</span>}
