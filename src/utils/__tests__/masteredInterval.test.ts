@@ -11,12 +11,12 @@ const gapDays = (s: UserState) => (Date.parse(s.progress['水'].nextDueAt!) - Da
 const answer = (s: UserState, ok: boolean) => recordKanjiResult(s, '水', ok);
 const goToDue = (s: UserState) => vi.setSystemTime(Date.parse(s.progress['水'].nextDueAt!));
 
-/** Bis Stufe 5 immer genau bei Fälligkeit richtig beantwortet. */
+/** Bis Stufe 5 immer bei Fälligkeit richtig beantwortet, frühestens am nächsten Tag. */
 function reachTop(): UserState {
   vi.setSystemTime(new Date(2027, 0, 4, 12));
   let s = createDefaultState();
   for (let i = 0; i < 5; i += 1) {
-    if (i > 0) goToDue(s);
+    if (i > 0) vi.setSystemTime(Math.max(Date.now() + DAY, Date.parse(s.progress['水'].nextDueAt!)));
     s = answer(s, true);
   }
   expect(s.progress['水'].srsStage).toBe(5);

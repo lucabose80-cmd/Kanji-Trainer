@@ -3,7 +3,7 @@ import { CheckCircle2, Flame, PenTool, Play, Target, Zap } from 'lucide-react';
 import { KANJI_CATEGORIES, KANJI_LEVELS, KANJI_LIST, LEVEL_LABELS } from '../data';
 import { JlptLevel, KanjiCategoryId, KanjiLevel, UserState } from '../types/kanji';
 import { GrammarAppReadiness } from '../utils/examReadiness';
-import { getDueKanjiCount, getWeakKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
+import { countNewToday, getDueKanjiCount, getWeakKanjiCount, isKanjiLearned } from '../utils/kanjiSession';
 import { getTodayKey } from '../utils/storage';
 import { ExamReadinessCard } from './ExamReadinessCard';
 import { WeeklySummaryStrip } from './WeeklySummaryStrip';
@@ -33,7 +33,8 @@ export function HomeView({
   onStartLevelCheck,
   onStartCategory,
 }: HomeViewProps) {
-  const { levelFilter, dailyGoal } = state.settings;
+  const { levelFilter, dailyGoal, newPerDay } = state.settings;
+  const newLimitReached = newPerDay > 0 && countNewToday(state.progress) >= newPerDay;
   const dueCount = getDueKanjiCount(KANJI_LIST, state.progress, levelFilter);
   const weakCount = getWeakKanjiCount(KANJI_LIST, state.progress, levelFilter);
   const levelKanji = KANJI_LIST.filter((k) => levelFilter === 'all' || k.level === levelFilter);
@@ -90,6 +91,11 @@ export function HomeView({
         <button type="button" className="btn-primary" onClick={onStartDaily}>
           <Play size={18} /> Tages-Session · {dueCount > 0 ? `${dueCount} fällig` : `${dailyGoal} Kanji`}
         </button>
+        {newLimitReached && (
+          <p className="muted" style={{ margin: 0, fontSize: '0.84rem' }}>
+            Heute hast du schon {newPerDay} neue Kanji gelernt. Bis morgen wiederholst du, was du kennst. Die Grenze änderst du in den Einstellungen.
+          </p>
+        )}
       </section>
 
       <ExamReadinessCard progress={state.progress} vocabKnowledge={state.vocabKnowledge} other={grammarReadiness} />

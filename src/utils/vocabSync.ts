@@ -3,7 +3,7 @@ import { KANJI_LIST } from '../data';
 import { SHARED_VOCAB_LIST } from '../data/sharedVocab';
 import { db } from '../firebase';
 import { KanjiLevel, VocabProgress } from '../types/kanji';
-import { countUnassisted, KNOWN_AFTER, knownFromList, mergeVocabEntry, restartAfterLookup, restartManually } from './sharedVocabCount';
+import { countQuizAnswer, countUnassisted, isVocabDue as isEntryDue, KNOWN_AFTER, knownFromList, mergeVocabEntry, restartAfterLookup, restartManually } from './sharedVocabCount';
 
 export const KNOWN_VOCAB_CACHE_KEY = 'known_vocab_cache';
 
@@ -85,6 +85,11 @@ export function isVocabKnown(map: Record<string, VocabProgress>, key: string): b
   return entry.known || entry.exposures >= KNOWN_AFTER;
 }
 
+/** Gekonnt, aber jetzt zur Wiederholung dran. */
+export function isVocabDue(map: Record<string, VocabProgress>, key: string): boolean {
+  return isEntryDue(map[key]);
+}
+
 export function countKnownVocab(map: Record<string, VocabProgress>): number {
   return Object.keys(map).filter((k) => isVocabKnown(map, k)).length;
 }
@@ -95,6 +100,15 @@ export function recordVocabLookup(
 ): Record<string, VocabProgress> {
   const clean = key.trim();
   return clean ? { ...map, [clean]: restartAfterLookup(map[clean]) } : map;
+}
+
+export function recordVocabQuiz(
+  map: Record<string, VocabProgress>,
+  key: string,
+  isCorrect: boolean,
+): Record<string, VocabProgress> {
+  const clean = key.trim();
+  return clean ? { ...map, [clean]: countQuizAnswer(map[clean], isCorrect) } : map;
 }
 
 export function recordVocabUnassistedExposure(

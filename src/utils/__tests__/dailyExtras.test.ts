@@ -48,6 +48,20 @@ describe('Übung am Ende der Tages-Session', () => {
     }
   });
 
+  it('stellt fällige Wörter immer nach vorn, höchstens sechs auf einmal', () => {
+    const due = Object.fromEntries(
+      Object.entries(words(60)).map(([key, p], i) => [
+        key,
+        i < 8 ? { ...p, exposures: 3, known: true, lastSeenAt: `2026-01-0${i + 1}T10:00:00.000Z` } : p,
+      ]),
+    );
+    for (const extras of Array.from({ length: 10 }, () => buildDailyExtras(input({ progress: kanji(100), vocabKnowledge: due })))) {
+      const vocab = extras[0];
+      expect(vocab.kind).toBe('vocab');
+      if (vocab.kind === 'vocab') expect(vocab.questions.map((q) => q.word.jp)).toEqual(Object.keys(due).slice(0, 6));
+    }
+  });
+
   it('nimmt feste Texte, bis sie gelöst sind, und erzeugt danach neue', () => {
     const progress = kanji(133);
     const next = (readingProgress: DailyExtraInput['readingProgress']) => {
@@ -74,8 +88,8 @@ describe('Aufgabenarten in der Tages-Session', () => {
           buildKanjiSession({ mode: 'daily', levelFilter: 'all', count: 5 }, { 水: learned(stage, answers + stage) })[0].type,
         ),
       );
-    expect(typesAt(3)).toEqual(new Set(['reading', 'word_reading', 'draw']));
-    expect(typesAt(2)).toEqual(new Set(['all_readings', 'word_reading', 'reading']));
+    expect(typesAt(3)).toEqual(new Set(['reading', 'word_reading', 'draw', 'meaning']));
+    expect(typesAt(2)).toEqual(new Set(['all_readings', 'word_reading', 'reading', 'meaning']));
   });
 });
 

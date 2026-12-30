@@ -1,3 +1,5 @@
+import type { DayStart } from '../utils/dailyStage';
+
 export type JlptLevel = 'N5' | 'N4';
 
 /** `Extra` = above the usual N4 lists, not needed for the exam. */
@@ -32,6 +34,8 @@ export interface KanjiProgress {
   wrongCount: number;
   lastPracticedAt: string | null;
   nextDueAt: string | null;
+  /** Fehlt in Ständen älterer Versionen. */
+  dayStart?: DayStart;
 }
 
 export interface DailyStats {
@@ -55,6 +59,15 @@ export interface VocabProgress {
   resetAt?: string | null;
   /** Ohne Hilfe gelesen, je App; die Summe ist `exposures`. */
   seen?: { before: number; kanji: number; bunpou: number };
+  /** Letzte bestandene Wiederholung, sobald das Wort gekonnt ist. */
+  review?: VocabReview | null;
+}
+
+export interface VocabReview {
+  /** Wie viele Wiederholungen in Folge geklappt haben; davon hängt der nächste Abstand ab. */
+  step: number;
+  dueAt: string;
+  at: string;
 }
 
 export interface HistoryDayStats {
@@ -73,6 +86,8 @@ export interface AppSettings {
   romajiConverterEnabled: boolean;
   vocabHelpMode: VocabHelpMode;
   dailyGoal: number;
+  /** So viele neue Kanji stellt die Tages-Session höchstens am Tag vor; 0 = ohne Grenze. */
+  newPerDay: number;
   levelFilter: 'all' | KanjiLevel;
   colorScheme: ColorSchemePreference;
   ttsSpeed: TtsSpeed;

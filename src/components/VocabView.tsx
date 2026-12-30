@@ -4,7 +4,8 @@ import { getKanjiByChar, KANJI_LEVELS, LEVEL_LABELS } from '../data';
 import { KanjiLevel, KanjiProgress, TtsSpeed, VocabProgress } from '../types/kanji';
 import { triggerHaptic } from '../utils/haptics';
 import { needsReadingHelp } from '../utils/kanjiSession';
-import { getVocabProgress, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
+import { getVocabProgress, isVocabDue, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
+import { getVocabDueAt } from '../utils/sharedVocabCount';
 import { KanaCheatSheetModal } from './KanaCheatSheetModal';
 import { SpeakButton } from './SpeakButton';
 
@@ -17,8 +18,7 @@ interface VocabViewProps {
   onToggleKnown: (key: string, known: boolean) => void;
   synced: boolean;
   hapticsEnabled?: boolean;
-  onVocabUnassisted?: (keys: string[]) => void;
-  onVocabLookup?: (key: string) => void;
+  onVocabQuiz: (key: string, isCorrect: boolean) => void;
   onRecordAnswer?: (correct: boolean) => void;
 }
 
@@ -29,6 +29,8 @@ export interface VocabRow {
   level: KanjiLevel | 'SYNC';
   status: 'known' | 'learning' | 'new';
   progress: VocabProgress;
+  /** Gekonnt, aber jetzt zur Wiederholung dran. */
+  due?: boolean;
 }
 
 interface VocabQuizQuestion {
@@ -48,21 +50,23 @@ export function getGlossParts(de: string): string[] {
     .filter(Boolean);
 }
 
+const getSortDate = ({ due, progress }: VocabRow) => (due ? getVocabDueAt(progress) : progress.lastSeenAt) ?? '';
+
 /** Mehr noch nie gesehene Wörter stellt ein Quiz nicht auf einmal vor. */
 const MAX_NEW_QUIZ_WORDS = 5;
 
 export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number, count = 10, maxNew = count): VocabQuizQuestion[] {
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
-  const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
+  const rank = (r: VocabRow) => (r.due ? 0 : r.status === 'learning' ? 1 : r.status === 'new' ? 2 : 3);
   // Innerhalb einer Stufe das am längsten nicht Gesehene zuerst; gleich Altes mischen,
   // sonst fragt jedes Quiz dieselben ersten neuen Wörter ab
   const sorted = pool
     .map((row) => ({ row, order: Math.random() }))
     .sort(
       (a, b) =>
-        rank(a.row.status) - rank(b.row.status) ||
-        (a.row.progress.lastSeenAt ?? '').localeCompare(b.row.progress.lastSeenAt ?? '') ||
+        rank(a.row) - rank(b.row) ||
+        getSortDate(a.row).localeCompare(getSortDate(b.row)) ||
         a.order - b.order,
     )
     .map((entry) => entry.row);
@@ -94,8 +98,7 @@ export function VocabView({
   onToggleKnown,
   synced,
   hapticsEnabled = false,
-  onVocabUnassisted,
-  onVocabLookup,
+  onVocabQuiz,
   onRecordAnswer,
 }: VocabViewProps) {
   const [filter, setFilter] = useState<StatusFilter>('all');
@@ -118,7 +121,8 @@ export function VocabView({
       const progress = getVocabProgress(vocabKnowledge, item.jp);
       const known = isVocabKnown(vocabKnowledge, item.jp);
       const status = known ? 'known' : progress.exposures > 0 || progress.lookups > 0 ? 'learning' : 'new';
-      byKey.set(item.jp, { key: item.jp, reading: item.reading, de: item.de, level: item.level, status, progress });
+      const due = isVocabDue(vocabKnowledge, item.jp);
+      byKey.set(item.jp, { key: item.jp, reading: item.reading, de: item.de, level: item.level, status, progress, due });
     }
 
     for (const [key, progress] of Object.entries(vocabKnowledge)) {
@@ -137,6 +141,7 @@ export function VocabView({
       known: rows.filter((r) => r.status === 'known').length,
       learning: rows.filter((r) => r.status === 'learning').length,
       new: rows.filter((r) => r.status === 'new').length,
+      due: rows.filter((r) => r.due).length,
     }),
     [rows],
   );
@@ -178,12 +183,8 @@ export function VocabView({
     if (!currentQuizQ || quizPicked) return;
     const ok = choice === currentQuizQ.de;
     setQuizPicked(choice);
-    if (ok) {
-      setQuizScore((s) => s + 1);
-      onVocabUnassisted?.([currentQuizQ.key]);
-    } else {
-      onVocabLookup?.(currentQuizQ.key);
-    }
+    if (ok) setQuizScore((s) => s + 1);
+    onVocabQuiz(currentQuizQ.key, ok);
     onRecordAnswer?.(ok);
     triggerHaptic(ok ? 'success' : 'error', hapticsEnabled);
   };
@@ -195,6 +196,7 @@ export function VocabView({
           <h1>Vokabel-Status</h1>
           <p className="muted">
             {counts.known} bekannt · {counts.learning} am Lernen · {counts.new} neu
+            {counts.due > 0 && ` · ${counts.due} zur Wiederholung`}
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>

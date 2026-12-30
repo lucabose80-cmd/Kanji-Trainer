@@ -107,7 +107,7 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['洋', 'nature', 'Ozean|Westlich', 'ヨウ', '', 9, 'Wasser (氵) mit Wellen wie Schafwolle (羊): das weite Meer.', '洋服:ようふく:westliche Kleidung;西洋:せいよう:der Westen;東洋:とうよう:der Osten / Asien'],
   ['堂', 'society', 'Halle|Saal', 'ドウ', '', 11, 'Ein großes Dach über festem Boden (土): eine Halle.', '食堂:しょくどう:Kantine / Speisesaal'],
   ['回', 'actions', 'Drehen|-mal', 'カイ', 'まわ(る)|まわ(す)', 6, 'Ein Kreis im Kreis: Es dreht sich.', '回る:まわる:sich drehen;回す:まわす:etwas drehen;一回:いっかい:einmal'],
-  ['民', 'people', 'Volk|Bürger', 'ミン', 'たみ', 5, 'Merke dir „Volk“ über 市民 (しみん, Bürger einer Stadt).', '市民:しみん:Bürger;国民:こくみん:Volk / Staatsbürger'],
+  ['民', 'people', 'Volk|Bürger', 'ミン', 'たみ', 5, 'Viele Familien (氏) unter einem Dach: das Volk.', '市民:しみん:Bürger;国民:こくみん:Volk / Staatsbürger'],
   ['県', 'society', 'Präfektur', 'ケン', '', 9, 'Das Auge (目) des Beamten wacht über die ganze Präfektur.', '県:けん:Präfektur'],
   ['低', 'basics', 'Niedrig|Tief', 'テイ', 'ひく(い)', 7, 'Ein Mensch (亻) bückt sich bis zum Boden (一).', '低い:ひくい:niedrig'],
   ['区', 'society', 'Bezirk|Stadtteil', 'ク', '', 4, 'Ein abgesteckter Kasten auf dem Stadtplan: der Bezirk.', '区:く:Stadtbezirk'],

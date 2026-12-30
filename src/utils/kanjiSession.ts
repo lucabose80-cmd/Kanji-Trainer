@@ -10,6 +10,7 @@ import {
   KanjiSessionCard,
   UserState,
 } from '../types/kanji';
+import { getDayStart, getNextStage } from './dailyStage';
 import { getMasteredInterval } from './masteredInterval';
 import { getAllKanjiReadings, normalizeReading } from './readingEvaluator';
 import { findSoundChanges, getPossibleSoundForms, getPracticeWords } from './soundChange';
@@ -138,6 +139,12 @@ function shareMeaning(a: KanjiEntry, b: KanjiEntry): boolean {
   return b.meaningDe.some((m) => own.has(getQuizMeaning(m).toLowerCase()));
 }
 
+/** Kanji, die heute zum ersten Mal geübt wurden. */
+export function countNewToday(progressMap: Record<string, KanjiProgress>, now = Date.now()): number {
+  const today = getTodayKey(new Date(now));
+  return Object.values(progressMap).filter((p) => p.dayStart?.isNew && p.dayStart.day === today).length;
+}
+
 export function getWeakKanjiCount(
   allKanji: KanjiEntry[],
   progressMap: Record<string, KanjiProgress>,
@@ -233,6 +240,8 @@ export function buildKanjiSession(
     categoryId?: KanjiCategoryId;
     singleChar?: string;
     count?: number;
+    /** Neue Kanji pro Tag; fehlt sie oder ist sie 0, gibt es keine Grenze. */
+    newPerDay?: number;
     checkLevel?: JlptLevel;
   },
   progressMap: Record<string, KanjiProgress>,
@@ -279,10 +288,16 @@ export function buildKanjiSession(
       return isKanjiDue(p, now) || isKanjiWeak(p);
     })
     .sort(byAge);
-  const fresh = pool.filter((k) => {
-    const p = getKanjiProgress(progressMap, k.char);
-    return p.correctCount === 0 && p.wrongCount === 0 && !p.manualLearned;
-  });
+  const newLeft =
+    config.mode === 'daily' && config.newPerDay
+      ? Math.max(0, config.newPerDay - countNewToday(progressMap, now))
+      : Infinity;
+  const fresh = pool
+    .filter((k) => {
+      const p = getKanjiProgress(progressMap, k.char);
+      return p.correctCount === 0 && p.wrongCount === 0 && !p.manualLearned;
+    })
+    .slice(0, newLeft);
   const rest = pool
     .filter((k) => {
       if (weakOrDue.includes(k)) return false;
@@ -306,9 +321,10 @@ export function buildKanjiSession(
       return (['all_readings', 'context', 'word_reading'] as const)[idx % 3];
     }
     if (srsStage === 2) {
-      return (['all_readings', 'word_reading', 'reading'] as const)[idx % 3];
+      return (['all_readings', 'word_reading', 'reading', 'meaning'] as const)[idx % 4];
     }
-    const hardCycle: KanjiQuizType[] = ['reading', 'word_reading', 'draw'];
+    // Vor allem Lesungen; die Bedeutung kommt ab und zu dran, damit sie nicht verloren geht.
+    const hardCycle: KanjiQuizType[] = ['reading', 'word_reading', 'draw', 'reading', 'word_reading', 'meaning'];
     return hardCycle[idx % hardCycle.length];
   };
 
@@ -390,10 +406,17 @@ export function recordKanjiResult(
 ): UserState {
   const prev = getKanjiProgress(state.progress, char);
   const now = Date.now();
-  const nextStage = isCorrect
-    ? Math.min(5, prev.srsStage + 1)
-    : Math.max(0, prev.srsStage - 1);
-  const intervalMs = isCorrect ? getCorrectIntervalMs(prev, nextStage, now) : 2 * HOUR_MS;
+  const isNew = !isKanjiStarted(prev);
+  const dayStart = getDayStart(prev.dayStart, getTodayKey(new Date(now)), prev.srsStage, isNew);
+  const nextStage = getNextStage(prev.srsStage, dayStart, isCorrect);
+  // Zusätzliches Üben am selben Tag hebt die Stufe nicht noch einmal und verschiebt auch den Termin nicht.
+  const isExtra = isCorrect && nextStage === prev.srsStage && nextStage < 5;
+  const intervalMs = isExtra
+    ? INTERVAL_HOURS[Math.max(1, nextStage)] * HOUR_MS
+    : isCorrect
+      ? getCorrectIntervalMs(prev, nextStage, now)
+      : 2 * HOUR_MS;
+  const keepsDue = isExtra && !isKanjiDue(prev, now) && prev.nextDueAt;
 
   const updated: KanjiProgress = {
     ...prev,
@@ -401,7 +424,8 @@ export function recordKanjiResult(
     correctCount: prev.correctCount + (isCorrect ? 1 : 0),
     wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
     lastPracticedAt: new Date(now).toISOString(),
-    nextDueAt: new Date(now + intervalMs).toISOString(),
+    nextDueAt: keepsDue || new Date(now + intervalMs).toISOString(),
+    dayStart,
   };
 
   return {
@@ -413,6 +437,7 @@ export function recordKanjiResult(
 export function toggleKanjiLearned(state: UserState, char: string, learned: boolean): UserState {
   const prev = getKanjiProgress(state.progress, char);
   const now = new Date().toISOString();
+  const srsStage = learned ? Math.max(prev.srsStage, 3) : Math.min(prev.srsStage, 2);
   return {
     ...state,
     progress: {
@@ -420,7 +445,8 @@ export function toggleKanjiLearned(state: UserState, char: string, learned: bool
       [char]: {
         ...prev,
         manualLearned: learned,
-        srsStage: learned ? Math.max(prev.srsStage, 3) : Math.min(prev.srsStage, 2),
+        srsStage,
+        dayStart: { day: getTodayKey(), stage: srsStage, isNew: false },
         // Der Abgleich nimmt den jüngeren Stand, sonst käme ein Abwählen von anderen Geräten zurück.
         lastPracticedAt: now,
       },

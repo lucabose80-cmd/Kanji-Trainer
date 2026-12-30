@@ -11,6 +11,7 @@ import { generateKanjiReading, getFittingPassages } from './readingGenerator';
 import { buildReadingExercise, ReadingExercise } from './readingText';
 import {
   getVocabProgress,
+  isVocabDue,
   isVocabKnown,
   KANJI_VOCAB_LIST,
 } from './vocabSync';
@@ -50,6 +51,8 @@ export interface DailyExtraInput {
 /** Ab so vielen gelernten Kanji kommen Lesetexte dazu. */
 export const READING_UNLOCK = 15;
 const QUIZ_QUESTIONS = 3;
+/** So viele fällige Wörter kommen höchstens in einer Session dran. */
+const MAX_DUE_QUESTIONS = 6;
 const MIN_READING_QUESTIONS = 3;
 
 function buildVocabExtra(
@@ -62,11 +65,11 @@ function buildVocabExtra(
     const seen = progress.known || progress.exposures > 0 || progress.lookups > 0;
     if (!seen || (levelFilter !== 'all' && item.level !== levelFilter)) return [];
     const status = isVocabKnown(vocabKnowledge, item.jp) ? 'known' : 'learning';
-    return [{ key: item.jp, reading: item.reading, de: item.de, level: item.level, status, progress }];
+    return [{ key: item.jp, reading: item.reading, de: item.de, level: item.level, status, progress, due: isVocabDue(vocabKnowledge, item.jp) }];
   });
   const questions = buildVocabQuiz(rows, levelFilter, Math.floor(rng() * 10_000))
     .filter((q) => q.choices.length >= 3)
-    .slice(0, QUIZ_QUESTIONS);
+    .slice(0, Math.max(QUIZ_QUESTIONS, Math.min(MAX_DUE_QUESTIONS, rows.filter((r) => r.due).length)));
   if (questions.length < QUIZ_QUESTIONS) return null;
   return {
     id: 'extra-vocab',
@@ -98,13 +101,20 @@ function buildReadingExtra(
   return { id: `extra-${passage.id}`, kind: 'reading', exercise };
 }
 
-/** Wählt eine Übung, die zum Lernstand passt; passen beide Arten, entscheidet der Zufall. */
+/** Wählt eine Übung, die zum Lernstand passt. Fällige Wörter kommen immer dran, dann ist ein Text die Zugabe. */
 export function buildDailyExtras(
   input: DailyExtraInput,
   rng: () => number = Math.random,
 ): DailyExtra[] {
   const vocab = () => buildVocabExtra(input, rng);
   const reading = () => buildReadingExtra(input, rng);
+  const hasDue = KANJI_VOCAB_LIST.some(
+    (item) => (input.levelFilter === 'all' || item.level === input.levelFilter) && isVocabDue(input.vocabKnowledge, item.jp),
+  );
+  if (hasDue) {
+    const both = [vocab(), rng() < 0.5 ? reading() : null];
+    return both.filter((extra) => extra !== null);
+  }
   const [first, second] = rng() < 0.5 ? [vocab, reading] : [reading, vocab];
   const extra = first() ?? second();
   return extra ? [extra] : [];
