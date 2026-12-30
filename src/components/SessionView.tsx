@@ -18,6 +18,7 @@ import {
   stopSpeaking,
   unlockWebTts,
 } from '../utils/tts';
+import { CatchUpSummary } from './CatchUpSummary';
 import { DailyExtraCard } from './DailyExtraCard';
 import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
@@ -50,6 +51,8 @@ interface SessionViewProps {
   onExit: () => void;
   onRestart: () => void;
   levelCheckLevel?: JlptLevel;
+  /** Aufhol-Runde nach einer Pause: so viel ist danach noch zu prüfen. */
+  catchUpPending?: number;
   onPassLevelCheck?: (level: JlptLevel) => void;
   onVocabLookup: (key: string) => void;
   onVocabUnassisted: (keys: string[]) => void;
@@ -71,6 +74,7 @@ export function SessionView({
   onExit,
   onRestart,
   levelCheckLevel,
+  catchUpPending,
   onPassLevelCheck,
   onVocabLookup,
   onVocabUnassisted,
@@ -83,6 +87,7 @@ export function SessionView({
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string; note?: string } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
+  const [forgotten, setForgotten] = useState<string[]>([]);
   const lastAutoSpokenKeyRef = useRef<string | null>(null);
   const checkSavedRef = useRef(false);
 
@@ -142,6 +147,19 @@ export function SessionView({
     onRestart();
   };
 
+  if (isFinished && catchUpPending !== undefined) {
+    return (
+      <CatchUpSummary
+        answered={answeredCount}
+        correct={correctCount}
+        forgotten={forgotten}
+        pendingCount={catchUpPending}
+        onContinue={handleRestart}
+        onExit={handleExit}
+      />
+    );
+  }
+
   if (isFinished) {
     const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
     const passedCheck = Boolean(levelCheckLevel && pct >= 80);
@@ -196,7 +214,10 @@ export function SessionView({
             if (ok) setCorrectCount((c) => c + 1);
             onPracticeAnswer(ok);
           }}
-          onVocabLookup={onVocabLookup}
+          onVocabLookup={(key) => {
+            if (extra.kind === 'vocab') setForgotten((prev) => [...prev, key]);
+            onVocabLookup(key);
+          }}
           onVocabUnassisted={onVocabUnassisted}
           onCompletePassage={onCompletePassage}
           onNext={() => {
@@ -221,6 +242,7 @@ export function SessionView({
     setFeedback({ ok, msg, note });
     setAnsweredCount((c) => c + 1);
     if (ok) setCorrectCount((c) => c + 1);
+    else setForgotten((prev) => [...prev, kanji.char]);
     onResult(kanji.char, ok);
     if (autoSpeak && feedbackSpeakText) {
       speakJapanese(feedbackSpeakText, ttsSpeed);
@@ -259,6 +281,16 @@ export function SessionView({
     }
     const changes = describeSoundChanges(targetWord.jp, targetWord.reading);
     finish(res.ok, res.msg, changes && `Lautwechsel: ${changes}`);
+  };
+
+  const handleForgotten = () => {
+    if (feedback) return;
+    if (targetWord) {
+      onVocabLookup(targetWord.jp);
+      finish(false, `Richtige Lesung: ${targetWord.reading}`);
+    } else {
+      finish(false, `Richtige Antwort: ${getQuizMeaning(kanji.meaningDe[0])}`);
+    }
   };
 
   const learned = isKanjiLearned(progressMap[kanji.char]);
@@ -604,6 +636,12 @@ export function SessionView({
               </div>
             )}
           </>
+        )}
+
+        {catchUpPending !== undefined && !feedback && (
+          <button type="button" className="btn-secondary" onClick={handleForgotten}>
+            Weiß ich nicht mehr
+          </button>
         )}
 
         {feedback && (

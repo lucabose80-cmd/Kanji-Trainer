@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { CheckCircle2, Flame, PenTool, Play, Target, Zap } from 'lucide-react';
 import { KANJI_CATEGORIES, KANJI_LEVELS, KANJI_LIST, LEVEL_LABELS } from '../data';
 import { JlptLevel, KanjiCategoryId, KanjiLevel, UserState } from '../types/kanji';
@@ -9,6 +10,7 @@ import { WeeklySummaryStrip } from './WeeklySummaryStrip';
 
 interface HomeViewProps {
   state: UserState;
+  catchUpCard: ReactNode;
   grammarReadiness: GrammarAppReadiness | null;
   onChangeLevel: (lvl: 'all' | KanjiLevel) => void;
   onStartDaily: () => void;
@@ -21,6 +23,7 @@ interface HomeViewProps {
 
 export function HomeView({
   state,
+  catchUpCard,
   grammarReadiness,
   onChangeLevel,
   onStartDaily,
@@ -41,6 +44,7 @@ export function HomeView({
 
   return (
     <div className="stack">
+      {catchUpCard}
       <section className="card hero-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <span className="eyebrow">JLPT N5 &amp; N4 · Zeichen &amp; Sync</span>
