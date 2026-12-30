@@ -88,6 +88,7 @@ import {
   mergeRemoteKnownVocab,
   pushKnownVocabNow,
   recordVocabLookup,
+  recordVocabQuiz,
   recordVocabUnassistedExposure,
   scheduleKnownVocabSync,
   setVocabKnownManual,
@@ -391,6 +392,13 @@ export function App() {
     }));
   }, []);
 
+  const handleVocabQuiz = useCallback((key: string, isCorrect: boolean) => {
+    setState((prev) => ({
+      ...prev,
+      vocabKnowledge: recordVocabQuiz(prev.vocabKnowledge, key, isCorrect),
+    }));
+  }, []);
+
   const handleVocabUnassisted = useCallback((keys: string[]) => {
     setState((prev) => ({
       ...prev,
@@ -514,11 +522,13 @@ export function App() {
             romajiEnabled={state.settings.romajiConverterEnabled}
             ttsSpeed={state.settings.ttsSpeed}
             autoSpeak={state.settings.autoSpeak}
-            onResult={(char, ok) => {
+            onResult={(char, ok, isRepeat) => {
               triggerHaptic(ok ? 'success' : 'error', state.settings.hapticsEnabled);
               if (activeSession.startConfig.catchUp) {
                 catchUp.update(countCatchUpAnswer(ok));
                 setState((prev) => recordCatchUpKanji(prev, char, ok));
+              } else if (isRepeat) {
+                handlePracticeAnswer(ok);
               } else {
                 setState((prev) => recordKanjiResult(prev, char, ok));
               }
@@ -536,6 +546,7 @@ export function App() {
               )
             }
             onVocabLookup={handleVocabLookup}
+            onVocabQuiz={handleVocabQuiz}
             onVocabUnassisted={handleVocabUnassisted}
           />
         ) : tab === 'home' ? (
@@ -551,8 +562,8 @@ export function App() {
             }
             grammarReadiness={readinessSinceReset(grammarReadiness, state.resetAt)}
             onChangeLevel={(lvl) => updateSettings({ levelFilter: lvl })}
-            onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal, withExtras: true })}
-            onStartQuick5={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: 5 })}
+            onStartDaily={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: state.settings.dailyGoal, newPerDay: state.settings.newPerDay, withExtras: true })}
+            onStartQuick5={() => startSession({ mode: 'daily', levelFilter: state.settings.levelFilter, count: 5, newPerDay: state.settings.newPerDay })}
             onStartDraw={() => startSession({ mode: 'draw', levelFilter: state.settings.levelFilter, count: 6 })}
             onStartWeak={() => startSession({ mode: 'weak', levelFilter: state.settings.levelFilter, count: 8 })}
             onStartLevelCheck={(lvl) => startSession({ mode: 'daily', levelFilter: lvl, count: 15, checkLevel: lvl })}
@@ -585,8 +596,7 @@ export function App() {
             }
             synced={!!user}
             hapticsEnabled={state.settings.hapticsEnabled}
-            onVocabUnassisted={handleVocabUnassisted}
-            onVocabLookup={handleVocabLookup}
+            onVocabQuiz={handleVocabQuiz}
             onRecordAnswer={handlePracticeAnswer}
           />
         )}

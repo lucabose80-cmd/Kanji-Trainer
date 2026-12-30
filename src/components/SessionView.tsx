@@ -47,7 +47,8 @@ interface SessionViewProps {
   romajiEnabled: boolean;
   ttsSpeed: TtsSpeed;
   autoSpeak: boolean;
-  onResult: (char: string, isCorrect: boolean) => void;
+  /** `isRepeat`: Wiederholung nach einem Fehler, sie zählt nur als Übung. */
+  onResult: (char: string, isCorrect: boolean, isRepeat: boolean) => void;
   onToggleLearned: (char: string, learned: boolean) => void;
   onExit: () => void;
   onRestart: () => void;
@@ -56,11 +57,12 @@ interface SessionViewProps {
   catchUpPending?: number;
   onPassLevelCheck?: (level: JlptLevel) => void;
   onVocabLookup: (key: string) => void;
+  onVocabQuiz: (key: string, isCorrect: boolean) => void;
   onVocabUnassisted: (keys: string[]) => void;
 }
 
 export function SessionView({
-  cards,
+  cards: initialCards,
   extras,
   onPracticeAnswer,
   onCompletePassage,
@@ -78,8 +80,10 @@ export function SessionView({
   catchUpPending,
   onPassLevelCheck,
   onVocabLookup,
+  onVocabQuiz,
   onVocabUnassisted,
 }: SessionViewProps) {
+  const [cards, setCards] = useState(initialCards);
   const [index, setIndex] = useState(0);
   const [readingInput, setReadingInput] = useState('');
   const [foundReadings, setFoundReadings] = useState<string[]>([]);
@@ -99,6 +103,7 @@ export function SessionView({
   const total = cards.length + extras.length;
   const extra = index >= cards.length ? extras[index - cards.length] : undefined;
   const isFinished = index >= total;
+  const isRepeat = index >= initialCards.length && !extra;
   const kProg = kanji ? progressMap[kanji.char] : undefined;
   const needsKanjiIntro =
     !levelCheckLevel &&
@@ -218,9 +223,10 @@ export function SessionView({
             if (ok) setCorrectCount((c) => c + 1);
             onPracticeAnswer(ok);
           }}
-          onVocabLookup={(key) => {
-            if (extra.kind === 'vocab') setForgotten((prev) => [...prev, key]);
-            onVocabLookup(key);
+          onVocabLookup={onVocabLookup}
+          onVocabQuiz={(key, ok) => {
+            if (!ok) setForgotten((prev) => [...prev, key]);
+            onVocabQuiz(key, ok);
           }}
           onVocabUnassisted={onVocabUnassisted}
           onCompletePassage={onCompletePassage}
@@ -244,10 +250,16 @@ export function SessionView({
 
   const finish = (ok: boolean, msg: string, note?: string) => {
     setFeedback({ ok, msg, note });
-    setAnsweredCount((c) => c + 1);
-    if (ok) setCorrectCount((c) => c + 1);
-    else setForgotten((prev) => [...prev, kanji.char]);
-    onResult(kanji.char, ok);
+    // Für das Ergebnis zählt nur der erste Versuch.
+    if (!isRepeat) {
+      setAnsweredCount((c) => c + 1);
+      if (ok) setCorrectCount((c) => c + 1);
+      else setForgotten((prev) => [...prev, kanji.char]);
+    }
+    if (!ok && !isRepeat && !levelCheckLevel && catchUpPending === undefined) {
+      setCards((prev) => [...prev, { ...card, id: `${card.id}-again` }]);
+    }
+    onResult(kanji.char, ok, isRepeat);
     if (autoSpeak && feedbackSpeakText) {
       speakJapanese(feedbackSpeakText, ttsSpeed);
     }
@@ -463,6 +475,7 @@ export function SessionView({
           <div style={{ display: 'flex', gap: 6 }}>
             <span className={`badge badge-${kanji.level.toLowerCase()}`}>{LEVEL_LABELS[kanji.level]}</span>
             <span className="badge" style={{ background: 'var(--surface-2)' }}>{TYPE_LABELS[card.type]}</span>
+            {isRepeat && <span className="badge" style={{ background: 'var(--surface-2)' }}>Noch einmal</span>}
           </div>
           <button
             type="button"

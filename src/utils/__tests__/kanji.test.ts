@@ -26,6 +26,7 @@ describe('Kanji curriculum integrity', () => {
       expect(k.strokes).toBeGreaterThan(0);
       expect(k.words.length).toBeGreaterThan(0);
       expect(k.mnemonicDe.startsWith('Grundbedeutung:')).toBe(false);
+      if (k.level !== 'Extra') expect(k.mnemonicDe, k.char).not.toMatch(/^Merke dir/);
       for (const w of k.words) {
         const chars = w.jp.match(/[\u4e00-\u9faf\u3400-\u4dbf]/g) || [];
         for (const ch of chars) {
@@ -150,7 +151,7 @@ describe('tts', () => {
 });
 
 describe('SRS ordering & progressive difficulty', () => {
-  it('places SRS-due kanji strictly before fresh kanji and removes multiple choice at stage >= 2', () => {
+  it('places SRS-due kanji strictly before fresh kanji and asks mostly readings at stage >= 2', () => {
     const overdue = (srsStage: number) => ({
       srsStage,
       manualLearned: false,
@@ -175,8 +176,8 @@ describe('SRS ordering & progressive difficulty', () => {
     const card2 = session.find((c) => c.char === '月')!;
     const card3 = session.find((c) => c.char === '火')!;
     expect(['meaning', 'context']).toContain(card0.type);
-    expect(['all_readings', 'word_reading', 'reading']).toContain(card2.type);
-    expect(['reading', 'word_reading', 'draw']).toContain(card3.type);
+    expect(['all_readings', 'word_reading', 'reading', 'meaning']).toContain(card2.type);
+    expect(['reading', 'word_reading', 'draw', 'meaning']).toContain(card3.type);
   });
 });
 

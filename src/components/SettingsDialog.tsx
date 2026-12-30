@@ -178,6 +178,20 @@ export function SettingsDialog({
 
         <div className="setting-row">
           <div>
+            <strong>Neue Kanji pro Tag</strong>
+            <div className="muted" style={{ fontSize: '0.8rem' }}>Höchstens so viele in Tages-Session und Sprint</div>
+          </div>
+          <div className="segmented">
+            {[5, 10, 20, 0].map((limit) => (
+              <button key={limit} type="button" className={settings.newPerDay === limit ? 'active' : ''} onClick={() => onUpdateSettings({ newPerDay: limit })}>
+                {limit || 'Alle'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="setting-row">
+          <div>
             <strong>Sprachtempo (ja-JP)</strong>
             <div className="muted" style={{ fontSize: '0.8rem' }}>Standard für Sprachausgabe</div>
           </div>

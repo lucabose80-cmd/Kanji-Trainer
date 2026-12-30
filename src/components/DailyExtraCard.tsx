@@ -17,6 +17,7 @@ interface DailyExtraCardProps {
   nextLabel: string;
   onAnswer: (correct: boolean) => void;
   onVocabLookup: (key: string) => void;
+  onVocabQuiz: (key: string, isCorrect: boolean) => void;
   onVocabUnassisted: (keys: string[]) => void;
   onCompletePassage: (passageId: string, score: number, total: number) => void;
   onNext: () => void;
@@ -60,8 +61,7 @@ function VocabQuizCard({
   ttsSpeed,
   nextLabel,
   onAnswer,
-  onVocabLookup,
-  onVocabUnassisted,
+  onVocabQuiz,
   onNext,
 }: Omit<DailyExtraCardProps, 'extra' | 'romajiEnabled' | 'onCompletePassage'> & { extra: VocabExtra }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -72,8 +72,7 @@ function VocabQuizCard({
     const ok = choice === q.answer;
     setAnswers({ ...answers, [q.id]: choice });
     onAnswer(ok);
-    if (ok) onVocabUnassisted([q.word.jp]);
-    else onVocabLookup(q.word.jp);
+    onVocabQuiz(q.word.jp, ok);
   };
 
   return (

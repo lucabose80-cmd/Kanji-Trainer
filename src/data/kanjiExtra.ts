@@ -67,7 +67,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Nicht“ über 不安 (ふあん, Unruhe / Angst) und 不思議 (ふしぎ).",
+    "mnemonicDe": "Ein Vogel stößt gegen die Decke (一): Es geht nicht.",
     "words": [
       {
         "jp": "不安",
@@ -97,7 +97,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "よ"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Welt“ im Alltagswort 世界 (せかい, Welt).",
+    "mnemonicDe": "Drei miteinander verbundene Zehner (十): dreißig Jahre, eine Generation.",
     "words": [
       {
         "jp": "世界",
@@ -366,7 +366,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "か(わる)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Ersetzen“ über 電気代 (でんきだい, Stromrechnung) und 水道代 (すいどうだい).",
+    "mnemonicDe": "Ein Mensch (亻) stellt sich an die Stelle eines Pfahls (弋): Er ersetzt ihn.",
     "words": [
       {
         "jp": "電気代",
@@ -398,7 +398,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Ab“ im Alltagswort 以内 (いない, innerhalb von).",
+    "mnemonicDe": "Rechts steht ein Mensch (人) an der Startlinie: Ab hier zählt es.",
     "words": [
       {
         "jp": "以内",
@@ -472,7 +472,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "からだ"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Körper“ über 体力 (たいりょく, Ausdauer / Körperkraft) und 体重 (たいじゅう).",
+    "mnemonicDe": "Der Ursprung (本) des Menschen (亻) ist sein Körper.",
     "words": [
       {
         "jp": "体力",
@@ -506,7 +506,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "なん"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Was“ im Alltagswort 何 (なに, Was).",
+    "mnemonicDe": "Ein Mensch (亻) fragt, ob es möglich ist (可): Was denn?",
     "words": [
       {
         "jp": "何",
@@ -531,7 +531,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "つく(る)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Machen“ über 作る (つくる, machen / kochen) und 作文 (さくぶん).",
+    "mnemonicDe": "Links ein Mensch (亻), rechts sein Gerüst: Er stellt etwas her.",
     "words": [
       {
         "jp": "作る",
@@ -559,7 +559,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "つか(う)"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Benutzen“ über 使う (つかう, benutzen) und 大使館 (たいしかん).",
+    "mnemonicDe": "Ein Mensch (亻) schickt einen Beamten (吏) los: Er benutzt ihn für eine Aufgabe.",
     "words": [
       {
         "jp": "使う",
@@ -637,7 +637,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "たよ(り)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Bequem“ über 便利 (べんり, praktisch / bequem) und 郵便局 (ゆうびんきょく).",
+    "mnemonicDe": "Ein Mensch (亻) ändert (更) etwas, bis es bequem ist.",
     "words": [
       {
         "jp": "便利",
@@ -741,7 +741,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "か(りる)"
     ],
     "strokes": 10,
-    "mnemonicDe": "Merke dir „Ausleihen“ im Alltagswort 借りる (かりる, ausleihen).",
+    "mnemonicDe": "Ein Mensch (亻) leiht sich etwas aus und denkt noch lange an früher (昔).",
     "words": [
       {
         "jp": "借りる",
@@ -913,7 +913,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "もと"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Ursprung“ im Alltagswort 元気 (げんき, gesund / munter).",
+    "mnemonicDe": "Ein Mensch steht fest auf zwei Beinen (儿): gesund und munter.",
     "words": [
       {
         "jp": "元気",
@@ -937,7 +937,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ひか(る)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Licht“ über 観光 (かんこう, Sightseeing) und 光る (ひかる).",
+    "mnemonicDe": "Strahlen über einem Menschen (儿), der eine Fackel trägt: Licht.",
     "words": [
       {
         "jp": "観光",
@@ -999,7 +999,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "おおやけ"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Öffentlich“ im Alltagswort 公園 (こうえん, Park).",
+    "mnemonicDe": "Eigenes (ム) wird aufgeteilt (八) und gehört allen: öffentlich.",
     "words": [
       {
         "jp": "公園",
@@ -1046,7 +1046,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "うち"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Innen“ über 以内 (いない, innerhalb von) und 案内 (あんない).",
+    "mnemonicDe": "Ein Mensch (人) tritt in einen Raum (冂): innen.",
     "words": [
       {
         "jp": "以内",
@@ -1137,7 +1137,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "わ(かる)"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Teil“ über 半分 (はんぶん, Hälfte) und 五分 (ごふん).",
+    "mnemonicDe": "Mit dem Messer (刀) auseinander (八) geschnitten: ein Teil.",
     "words": [
       {
         "jp": "半分",
@@ -1171,7 +1171,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "わか(れる)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Getrennt“ über 特別 (とくべつ, besonders) und 別々 (べつべつ).",
+    "mnemonicDe": "Rechts trennt das Messer (刂) die Teile: getrennt.",
     "words": [
       {
         "jp": "特別",
@@ -1354,7 +1354,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ちから"
     ],
     "strokes": 2,
-    "mnemonicDe": "Merke dir „Kraft“ über 体力 (たいりょく, Ausdauer / Körperkraft) und 力 (ちから).",
+    "mnemonicDe": "Ein angespannter Arm mit Muskeln: Kraft.",
     "words": [
       {
         "jp": "体力",
@@ -1508,7 +1508,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "きた"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Norden“ im Alltagswort 北 (きた, Norden).",
+    "mnemonicDe": "Zwei Menschen sitzen Rücken an Rücken, weil es im Norden kalt ist.",
     "words": [
       {
         "jp": "北",
@@ -1529,7 +1529,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Mittag“ über 午前 (ごぜん, Vormittag) und 午後 (ごご).",
+    "mnemonicDe": "Eine Kuh (牛) zieht den Kopf ein und döst: Es ist Mittag.",
     "words": [
       {
         "jp": "午前",
@@ -1557,7 +1557,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "なか(ば)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Halb“ über 半分 (はんぶん, Hälfte) und 半 (はん).",
+    "mnemonicDe": "Der senkrechte Strich teilt alles in zwei Hälften.",
     "words": [
       {
         "jp": "半分",
@@ -1611,7 +1611,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "みなみ"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Süden“ im Alltagswort 南 (みなみ, Süden).",
+    "mnemonicDe": "Ein Zelt mit Spitze (十), der Eingang zeigt zur Sonne: nach Süden.",
     "words": [
       {
         "jp": "南",
@@ -1751,7 +1751,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "さ(る)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Vergehen“ im Alltagswort 去年 (きょねん, letztes Jahr).",
+    "mnemonicDe": "Jemand lässt den Boden (土) hinter sich: Er geht weg.",
     "words": [
       {
         "jp": "去年",
@@ -1880,7 +1880,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "くち"
     ],
     "strokes": 3,
-    "mnemonicDe": "Merke dir „Mund“ über 人口 (じんこう, Bevölkerung) und 出口 (でぐち).",
+    "mnemonicDe": "Das Bild eines offenen Mundes.",
     "words": [
       {
         "jp": "人口",
@@ -1937,7 +1937,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Gestell“ über 台所 (だいどころ, Küche) und 台風 (たいふう).",
+    "mnemonicDe": "Auf einem Sockel (口) steht etwas (ム): ein Gestell.",
     "words": [
       {
         "jp": "台所",
@@ -2015,7 +2015,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "みぎ"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Rechts“ im Alltagswort 右 (みぎ, rechts).",
+    "mnemonicDe": "Die Hand, die zum Mund (口) führt: rechts.",
     "words": [
       {
         "jp": "右",
@@ -2121,7 +2121,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あ(う)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Passen“ über 合格 (ごうかく, Bestehen (Prüfung)) und 都合 (つごう).",
+    "mnemonicDe": "Der Deckel passt genau auf die Öffnung (口).",
     "words": [
       {
         "jp": "合格",
@@ -2155,7 +2155,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "おな(じ)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Gleich“ im Alltagswort 同僚 (どうりょう, Kollege).",
+    "mnemonicDe": "Unter einem Dach (冂) sprechen alle mit einem (一) Mund (口): das Gleiche.",
     "words": [
       {
         "jp": "同僚",
@@ -2179,7 +2179,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "な"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Name“ über 名前 (なまえ, Name) und 有名 (ゆうめい).",
+    "mnemonicDe": "Am dunklen Abend (夕) ruft der Mund (口) den Namen, weil man nichts sieht.",
     "words": [
       {
         "jp": "名前",
@@ -2315,7 +2315,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あじ"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Geschmack“ über 意味 (いみ, Bedeutung) und 趣味 (しゅみ).",
+    "mnemonicDe": "Der Mund (口) probiert, was noch nicht (未) fertig ist: der Geschmack.",
     "words": [
       {
         "jp": "意味",
@@ -2442,7 +2442,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "しな"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Ware“ über 返品 (へんぴん, Rückgabe) und 品質 (ひんしつ).",
+    "mnemonicDe": "Drei gestapelte Kisten (口): Ware.",
     "words": [
       {
         "jp": "返品",
@@ -2474,7 +2474,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 10,
-    "mnemonicDe": "Merke dir „Mitglied“ über 社員 (しゃいん, Angestellter) und 店員 (てんいん).",
+    "mnemonicDe": "Ein Mund (口), der Geld (貝) verdient: ein Angestellter.",
     "words": [
       {
         "jp": "社員",
@@ -2507,7 +2507,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "と(う)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Frage“ über 質問 (しつもん, Frage) und 問題 (もんだい).",
+    "mnemonicDe": "Ein Mund (口) am Tor (門) stellt eine Frage.",
     "words": [
       {
         "jp": "質問",
@@ -2663,7 +2663,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "はか(る)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Karte“ über 地図 (ちず, Landkarte) und 図書館 (としょかん).",
+    "mnemonicDe": "In einen Rahmen (囗) sind Punkte und Linien eingezeichnet: eine Karte.",
     "words": [
       {
         "jp": "地図",
@@ -2720,7 +2720,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Erde“ über 地図 (ちず, Landkarte) und 地球 (ちきゅう).",
+    "mnemonicDe": "Erde (土), über die sich eine Schlange (也) windet: der Boden.",
     "words": [
       {
         "jp": "地図",
@@ -2812,7 +2812,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ば"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Ort“ über 工場 (こうじょう, Fabrik) und 場所 (ばしょ).",
+    "mnemonicDe": "Über dem Boden (土) steht die Sonne (日): ein offener Platz.",
     "words": [
       {
         "jp": "工場",
@@ -2996,7 +2996,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "こえ"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Stimme“ im Alltagswort 声 (こえ, Stimme).",
+    "mnemonicDe": "Ein Krieger (士) steht auf der Mauer und erhebt die Stimme.",
     "words": [
       {
         "jp": "声",
@@ -3019,7 +3019,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "う(る)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Verkaufen“ im Alltagswort 売る (うる, verkaufen).",
+    "mnemonicDe": "Ein Mann (士) steht mit zwei Beinen (儿) hinter seiner Theke (冖) und verkauft.",
     "words": [
       {
         "jp": "売る",
@@ -3076,7 +3076,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ゆう"
     ],
     "strokes": 3,
-    "mnemonicDe": "Merke dir „Abend“ über 夕方 (ゆうがた, früher Abend) und 夕食 (ゆうしょく).",
+    "mnemonicDe": "Der Mond schaut hinter einer Wolke hervor: Es wird Abend.",
     "words": [
       {
         "jp": "夕方",
@@ -3104,7 +3104,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "おお(い)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Viele“ im Alltagswort 多い (おおい, viel / zahlreich).",
+    "mnemonicDe": "Abend (夕) für Abend (夕): Das werden viele.",
     "words": [
       {
         "jp": "多い",
@@ -3128,7 +3128,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "よ"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Nacht“ im Alltagswort 夜 (よる, Nacht).",
+    "mnemonicDe": "Ein Mensch (亻) schläft unter dem Dach (亠), draußen steht der Mond (夕): Nacht.",
     "words": [
       {
         "jp": "夜",
@@ -3153,7 +3153,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ふと(い)"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Dick“ im Alltagswort 太い (ふとい, dick).",
+    "mnemonicDe": "Groß (大), und es kommt noch ein Punkt dazu: dick.",
     "words": [
       {
         "jp": "太い",
@@ -3239,7 +3239,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "す(き)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Mögen“ im Alltagswort 好き (すき, mögen).",
+    "mnemonicDe": "Eine Frau (女) und ihr Kind (子) mögen sich.",
     "words": [
       {
         "jp": "好き",
@@ -3285,7 +3285,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "はじ(める)"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Beginnen“ über 始める (はじめる, beginnen) und 始まる (はじまる).",
+    "mnemonicDe": "Mit der Mutter (女) beginnt alles.",
     "words": [
       {
         "jp": "始める",
@@ -3534,7 +3534,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "むろ"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Zimmer“ über 教室 (きょうしつ, Klassenzimmer) und 会議室 (かいぎしつ).",
+    "mnemonicDe": "Unter dem Dach (宀) angekommen (至): im Zimmer.",
     "words": [
       {
         "jp": "教室",
@@ -3791,7 +3791,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "すこ(し)"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Wenig“ über 少し (すこし, ein wenig) und 少ない (すくない).",
+    "mnemonicDe": "Klein (小), und noch ein Stück wird abgeschnitten: wenig.",
     "words": [
       {
         "jp": "少し",
@@ -3878,7 +3878,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "や"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Laden“ über 部屋 (へや, Zimmer) und 本屋 (ほんや).",
+    "mnemonicDe": "Man kommt an (至) und steht unter einem Vordach (尸): ein Laden.",
     "words": [
       {
         "jp": "部屋",
@@ -3981,7 +3981,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 3,
-    "mnemonicDe": "Merke dir „Handwerk“ im Alltagswort 工場 (こうじょう, Fabrik).",
+    "mnemonicDe": "Ein Werkzeug, das oben und unten gerade Linien zieht: Handwerk.",
     "words": [
       {
         "jp": "工場",
@@ -4004,7 +4004,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ひだり"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Links“ im Alltagswort 左 (ひだり, links).",
+    "mnemonicDe": "Die Hand, die das Werkzeug (工) festhält: links.",
     "words": [
       {
         "jp": "左",
@@ -4051,7 +4051,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いち"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Stadt“ über 市役所 (しやくしょ, Rathaus) und 市 (し).",
+    "mnemonicDe": "Unter dem Dach (亠) hängt ein Tuch (巾): ein Marktstand in der Stadt.",
     "words": [
       {
         "jp": "市役所",
@@ -4240,7 +4240,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ひろ(い)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Breit“ über 広い (ひろい, breit / geräumig) und 広告 (こうこく).",
+    "mnemonicDe": "Unter dem Dach (广) streckt jemand den Arm (ム) aus: Hier ist es geräumig.",
     "words": [
       {
         "jp": "広い",
@@ -4294,7 +4294,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "たび"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Mal“ im Alltagswort 一度 (いちど, einmal).",
+    "mnemonicDe": "Unter dem Dach (广) misst eine Hand (又) nach: der Grad, noch ein Mal.",
     "words": [
       {
         "jp": "一度",
@@ -4443,7 +4443,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "た(てる)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Bauen“ im Alltagswort 建てる (たてる, bauen).",
+    "mnemonicDe": "Erst zeichnet der Pinsel (聿) den Plan, dann geht es voran (廴): bauen.",
     "words": [
       {
         "jp": "建てる",
@@ -4488,7 +4488,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ひ(く)"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Ziehen“ über 引く (ひく, ziehen) und 割引 (わりびき).",
+    "mnemonicDe": "Ein Bogen (弓), und rechts die Sehne, die man zieht.",
     "words": [
       {
         "jp": "引く",
@@ -4521,7 +4521,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "よわ(い)"
     ],
     "strokes": 10,
-    "mnemonicDe": "Merke dir „Schwach“ im Alltagswort 弱い (よわい, schwach).",
+    "mnemonicDe": "Zwei Bögen (弓) mit zerfransten Sehnen: schwach.",
     "words": [
       {
         "jp": "弱い",
@@ -4810,7 +4810,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "こころ"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Herz“ über 安心 (あんしん, Erleichterung) und 心配 (しんぱい).",
+    "mnemonicDe": "Das Bild eines Herzens mit seinen Kammern.",
     "words": [
       {
         "jp": "安心",
@@ -4921,7 +4921,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いそ(ぐ)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Eilen“ über 急ぐ (いそぐ, sich beeilen) und 急行 (きゅうこう).",
+    "mnemonicDe": "Das Herz (心) klopft, weil man sich beeilen muss.",
     "words": [
       {
         "jp": "急ぐ",
@@ -5050,7 +5050,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "わる(い)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Schlecht“ im Alltagswort 悪い (わるい, schlecht).",
+    "mnemonicDe": "Ein Herz (心) nur zweiter Klasse (亜): böse.",
     "words": [
       {
         "jp": "悪い",
@@ -5119,7 +5119,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 13,
-    "mnemonicDe": "Merke dir „Sinn“ über 意味 (いみ, Bedeutung) und 意見 (いけん).",
+    "mnemonicDe": "Ein Klang (音) im Herzen (心): der Sinn, die Absicht.",
     "words": [
       {
         "jp": "意味",
@@ -5298,7 +5298,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ところ"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Ort“ über 台所 (だいどころ, Küche) und 場所 (ばしょ).",
+    "mnemonicDe": "Neben der Tür (戸) hat die Axt (斤) ihren festen Ort.",
     "words": [
       {
         "jp": "台所",
@@ -5331,7 +5331,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "て"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Hand“ über 手紙 (てがみ, Brief) und 上手 (じょうず).",
+    "mnemonicDe": "Das Bild einer Hand mit ausgestreckten Fingern.",
     "words": [
       {
         "jp": "手紙",
@@ -5509,7 +5509,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "も(つ)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Halten“ über 持つ (もつ, halten / tragen) und 気持ち (きもち).",
+    "mnemonicDe": "Eine Hand (扌) hält etwas vor dem Tempel (寺).",
     "words": [
       {
         "jp": "持つ",
@@ -5986,7 +5986,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "かぞ(える)"
     ],
     "strokes": 13,
-    "mnemonicDe": "Merke dir „Zahl“ über 数学 (すうがく, Mathematik) und 数字 (すうじ).",
+    "mnemonicDe": "Eine Frau (女) klopft (攵) Reiskörner (米) heraus und zählt sie: die Zahl.",
     "words": [
       {
         "jp": "数学",
@@ -6045,7 +6045,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ふみ"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Satz“ über 文化 (ぶんか, Kultur) und 注文 (ちゅうもん).",
+    "mnemonicDe": "Unter einem Deckel (亠) kreuzen sich Linien: Aus Strichen wird Schrift, ein Satz.",
     "words": [
       {
         "jp": "文化",
@@ -6113,7 +6113,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "かた"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Richtung“ über 夕方 (ゆうがた, früher Abend) und 仕方 (しかた).",
+    "mnemonicDe": "Ein Wegweiser, dessen Arm in eine Richtung zeigt.",
     "words": [
       {
         "jp": "夕方",
@@ -6144,7 +6144,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あか(るい)"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Hell“ über 明日 (あした, morgen) und 明るい (あかるい).",
+    "mnemonicDe": "Sonne (日) und Mond (月) zusammen: hell.",
     "words": [
       {
         "jp": "明日",
@@ -6271,7 +6271,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 18,
-    "mnemonicDe": "Merke dir „Wochentag“ über 月曜日 (げつようび, Montag) und 火曜日 (かようび).",
+    "mnemonicDe": "Die Sonne (日) zieht weiter wie ein Vogel (隹): der nächste Wochentag.",
     "words": [
       {
         "jp": "月曜日",
@@ -6377,7 +6377,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あ(る)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Haben“ über 有名 (ゆうめい, berühmt) und 有料 (ゆうりょう).",
+    "mnemonicDe": "Eine Hand hält ein Stück Fleisch (月): Man hat etwas.",
     "words": [
       {
         "jp": "有名",
@@ -6403,7 +6403,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Kleidung“ im Alltagswort 服 (ふく, Kleidung).",
+    "mnemonicDe": "Links der Körper (月), rechts zieht eine Hand (又) etwas darüber: Kleidung.",
     "words": [
       {
         "jp": "服",
@@ -6517,7 +6517,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "むら"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Dorf“ im Alltagswort 村 (むら, Dorf).",
+    "mnemonicDe": "Zwischen Bäumen (木) nach Maß (寸) gebaute Häuser: ein Dorf.",
     "words": [
       {
         "jp": "村",
@@ -6587,7 +6587,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "はやし"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Wäldchen“ im Alltagswort 林 (はやし, Wäldchen / Hain).",
+    "mnemonicDe": "Zwei Bäume (木): ein Wäldchen.",
     "words": [
       {
         "jp": "林",
@@ -6753,7 +6753,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "もり"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Wald“ im Alltagswort 森 (もり, Wald).",
+    "mnemonicDe": "Drei Bäume (木): ein Wald.",
     "words": [
       {
         "jp": "森",
@@ -6819,7 +6819,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "わざ"
     ],
     "strokes": 13,
-    "mnemonicDe": "Merke dir „Geschäft“ über 授業 (じゅぎょう, Unterricht) und 残業 (ざんぎょう).",
+    "mnemonicDe": "Ein zackiges Holzgestell, auf dem sich die Arbeit stapelt: das Geschäft.",
     "words": [
       {
         "jp": "授業",
@@ -6958,7 +6958,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "と(まる)"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Anhalten“ über 止む (やむ, aufhören (Regen)) und 止まる (とまる).",
+    "mnemonicDe": "Das Bild eines Fußes, der stehen bleibt.",
     "words": [
       {
         "jp": "止む",
@@ -6993,7 +6993,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ただ(しい)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Richtig“ im Alltagswort 正しい (ただしい, richtig / korrekt).",
+    "mnemonicDe": "Genau an der Linie (一) stehen bleiben (止): richtig.",
     "words": [
       {
         "jp": "正しい",
@@ -7235,7 +7235,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いけ"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Teich“ über 電池 (でんち, Batterie) und 池 (いけ).",
+    "mnemonicDe": "Wasser (氵), in dem sich eine Schlange (也) windet: ein Teich.",
     "words": [
       {
         "jp": "電池",
@@ -7448,7 +7448,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "そそ(ぐ)"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Gießen“ über 注文 (ちゅうもん, Bestellung) und 注意 (ちゅうい).",
+    "mnemonicDe": "Der Hausherr (主) gießt Wasser (氵) ein, voller Aufmerksamkeit.",
     "words": [
       {
         "jp": "注文",
@@ -7504,7 +7504,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あら(う)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Waschen“ über 洗濯 (せんたく, Wäsche waschen) und 洗う (あらう).",
+    "mnemonicDe": "Zuerst (先) kommt Wasser (氵) darüber: waschen.",
     "words": [
       {
         "jp": "洗濯",
@@ -8331,7 +8331,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "うし"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Kuh“ über 牛乳 (ぎゅうにゅう, Milch) und 牛肉 (ぎゅうにく).",
+    "mnemonicDe": "Der Kopf einer Kuh, oben steht ein Horn heraus.",
     "words": [
       {
         "jp": "牛乳",
@@ -8361,7 +8361,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "もの"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Ding“ über 果物 (くだもの, Obst) und 荷物 (にもつ).",
+    "mnemonicDe": "Links die Kuh (牛): früher das wertvollste Ding auf dem Hof.",
     "words": [
       {
         "jp": "果物",
@@ -8392,7 +8392,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 10,
-    "mnemonicDe": "Merke dir „Besonders“ über 特別 (とくべつ, besonders) und 特急 (とっきゅう).",
+    "mnemonicDe": "Eine Kuh (牛) im Tempel (寺): Das ist etwas Besonderes.",
     "words": [
       {
         "jp": "特別",
@@ -8420,7 +8420,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いぬ"
     ],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „Hund“ im Alltagswort 犬 (いぬ, Hund).",
+    "mnemonicDe": "Groß (大) mit einem Punkt als Ohr: ein Hund.",
     "words": [
       {
         "jp": "犬",
@@ -8536,7 +8536,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "たま"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Kugel“ über 玉ねぎ (たまねぎ, Zwiebel) und お年玉 (おとしだま).",
+    "mnemonicDe": "Ein König (王) mit einem Punkt unten: sein Juwel.",
     "words": [
       {
         "jp": "玉ねぎ",
@@ -8562,7 +8562,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 4,
-    "mnemonicDe": "Merke dir „König“ im Alltagswort 王子 (おうじ, Prinz).",
+    "mnemonicDe": "Der König verbindet Himmel, Mensch und Erde, die drei waagerechten Striche.",
     "words": [
       {
         "jp": "王子",
@@ -8707,7 +8707,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "う(む)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Produzieren“ im Alltagswort お土産 (おみやげ, Souvenir / Mitbringsel).",
+    "mnemonicDe": "Unter einem Dach kommt Leben (生) zur Welt: Geburt, produzieren.",
     "words": [
       {
         "jp": "お土産",
@@ -8731,7 +8731,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "もち(いる)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Benutzen“ im Alltagswort 台所用品 (だいどころようひん, Küchenutensilien).",
+    "mnemonicDe": "Das Bild eines Eimers, den man jeden Tag benutzt.",
     "words": [
       {
         "jp": "台所用品",
@@ -8754,7 +8754,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "た"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Reisfeld“ über 田中 (たなか, Tanaka (Name)) und 田舎 (いなか).",
+    "mnemonicDe": "Ein Reisfeld von oben, durch Wege geteilt.",
     "words": [
       {
         "jp": "田中",
@@ -8839,7 +8839,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Welt“ im Alltagswort 世界 (せかい, Welt).",
+    "mnemonicDe": "Zwischen (介) den Feldern (田) verlaufen Grenzen: So ist die Welt aufgeteilt.",
     "words": [
       {
         "jp": "世界",
@@ -8976,7 +8976,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Abfahren“ über 出発 (しゅっぱつ, Abfahrt / Abreise) und 発音 (はつおん).",
+    "mnemonicDe": "Zwei Füße (癶) stoßen sich vom Boden ab: Abfahrt.",
     "words": [
       {
         "jp": "出発",
@@ -9030,7 +9030,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "しろ(い)"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Weiß“ über 白い (しろい, weiß) und 面白い (おもしろい).",
+    "mnemonicDe": "Die Sonne (日) mit einem ersten Strahl darüber: weißes Licht.",
     "words": [
       {
         "jp": "白い",
@@ -9104,7 +9104,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "め"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Auge“ über 真面目 (まじめ, ernsthaft / fleißig) und 目 (め).",
+    "mnemonicDe": "Ein Auge, hochkant gestellt.",
     "words": [
       {
         "jp": "真面目",
@@ -9262,7 +9262,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "みじか(い)"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Kurz“ im Alltagswort 短い (みじかい, kurz).",
+    "mnemonicDe": "Pfeil (矢) und Bohne (豆) sind beide kurz.",
     "words": [
       {
         "jp": "短い",
@@ -9286,7 +9286,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いし"
     ],
     "strokes": 5,
-    "mnemonicDe": "Merke dir „Stein“ über 石けん (せっけん, Seife) und 石 (いし).",
+    "mnemonicDe": "Unter der Klippe (厂) liegt ein Brocken (口): ein Stein.",
     "words": [
       {
         "jp": "石けん",
@@ -9339,7 +9339,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "と(ぐ)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Forschen“ im Alltagswort 研究 (けんきゅう, Forschung).",
+    "mnemonicDe": "Am Stein (石) schleifen, bis alles glatt ist: genau forschen.",
     "words": [
       {
         "jp": "研究",
@@ -9611,7 +9611,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "きわ(める)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Forschen“ im Alltagswort 研究 (けんきゅう, Forschung).",
+    "mnemonicDe": "Neun (九) Gänge tief in die Höhle (穴) hinein: forschen.",
     "words": [
       {
         "jp": "研究",
@@ -9657,7 +9657,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "たけ"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Bambus“ im Alltagswort 竹 (たけ, Bambus).",
+    "mnemonicDe": "Zwei Bambushalme mit hängenden Blättern.",
     "words": [
       {
         "jp": "竹",
@@ -9749,7 +9749,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "こた(える)"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Antwort“ im Alltagswort 答え (こたえ, Antwort).",
+    "mnemonicDe": "Auf Bambus (竹) geschrieben, und es passt (合): die Antwort.",
     "words": [
       {
         "jp": "答え",
@@ -9920,7 +9920,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いと"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Faden“ im Alltagswort 糸 (いと, Faden / Garn).",
+    "mnemonicDe": "Ein gedrehter Strang, unten hängen die Fadenenden.",
     "words": [
       {
         "jp": "糸",
@@ -10029,7 +10029,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "かみ"
     ],
     "strokes": 10,
-    "mnemonicDe": "Merke dir „Papier“ über 手紙 (てがみ, Brief) und 紙 (かみ).",
+    "mnemonicDe": "Aus Fasern (糸) gemacht, rechts 氏, das wie 紙 auch し gelesen wird: Papier.",
     "words": [
       {
         "jp": "手紙",
@@ -10113,7 +10113,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "お(わる)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Ende“ über 終電 (しゅうでん, letzter Zug) und 終わる (おわる).",
+    "mnemonicDe": "Der Faden (糸) reicht bis zum Winter (冬), dann ist das Jahr zu Ende.",
     "words": [
       {
         "jp": "終電",
@@ -10518,7 +10518,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "みみ"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Ohr“ im Alltagswort 耳 (みみ, Ohr).",
+    "mnemonicDe": "Das Bild eines Ohrs mit Ohrläppchen.",
     "words": [
       {
         "jp": "耳",
@@ -10737,7 +10737,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "みずか(ら)"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Selbst“ über 自由 (じゆう, frei / Freiheit) und 自然 (しぜん).",
+    "mnemonicDe": "Das Bild einer Nase: In Japan zeigt man auf die Nase, wenn man sich selbst meint.",
     "words": [
       {
         "jp": "自由",
@@ -10840,7 +10840,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "いろ"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Farbe“ über 景色 (けしき, Landschaft / Aussicht) und 色 (いろ).",
+    "mnemonicDe": "Oben ein gebeugter Mensch, unten eine bunt schillernde Schlange (巴): Farbe.",
     "words": [
       {
         "jp": "景色",
@@ -10897,7 +10897,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Englisch“ im Alltagswort 英語 (えいご, Englisch).",
+    "mnemonicDe": "Eine Blüte (艹) genau in der Mitte (央): herausragend. Später auch das Zeichen für England.",
     "words": [
       {
         "jp": "英語",
@@ -10921,7 +10921,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "くさ"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Gras“ im Alltagswort 草 (くさ, Gras / Kraut).",
+    "mnemonicDe": "Pflanzen (艹), die schon früh (早) aus dem Boden kommen: Gras.",
     "words": [
       {
         "jp": "草",
@@ -11095,7 +11095,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "むし"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Insekt“ im Alltagswort 虫 (むし, Insekt / Käfer).",
+    "mnemonicDe": "Ein Insekt mit großem Kopf und gebogenem Schwanz.",
     "words": [
       {
         "jp": "虫",
@@ -11240,7 +11240,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "にし"
     ],
     "strokes": 6,
-    "mnemonicDe": "Merke dir „Westen“ im Alltagswort 西 (にし, Westen).",
+    "mnemonicDe": "Ein Vogel sitzt im Nest, wenn die Sonne im Westen untergeht.",
     "words": [
       {
         "jp": "西",
@@ -11385,7 +11385,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "い(う)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Sagen“ über 言葉 (ことば, Wort / Sprache) und 言う (いう).",
+    "mnemonicDe": "Worte steigen als Linien aus dem Mund (口).",
     "words": [
       {
         "jp": "言葉",
@@ -11414,7 +11414,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "はか(る)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Messen“ über 時計 (とけい, Uhr) und 会計 (かいけい).",
+    "mnemonicDe": "Mit Worten (言) bis zehn (十) zählen: messen.",
     "words": [
       {
         "jp": "時計",
@@ -11631,7 +11631,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "と(く)"
     ],
     "strokes": 14,
-    "mnemonicDe": "Merke dir „Erklären“ über 小説 (しょうせつ, Roman) und 説明会 (せつめいかい).",
+    "mnemonicDe": "Mit Worten (言) erklärt es der große Bruder (兄).",
     "words": [
       {
         "jp": "小説",
@@ -11891,7 +11891,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "かい"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Muschel“ im Alltagswort 貝 (かい, Muschel).",
+    "mnemonicDe": "Oben die geriffelte Schale (目), unten schauen zwei Füßchen heraus: eine Muschel.",
     "words": [
       {
         "jp": "貝",
@@ -11967,7 +11967,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "か(す)"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Verleihen“ im Alltagswort 貸す (かす, verleihen).",
+    "mnemonicDe": "Statt (代) der Sache kommt Geld (貝): Man verleiht etwas.",
     "words": [
       {
         "jp": "貸す",
@@ -12101,7 +12101,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 15,
-    "mnemonicDe": "Merke dir „Qualität“ über 質問 (しつもん, Frage) und 品質 (ひんしつ).",
+    "mnemonicDe": "Zwei Äxte (斤) klopfen auf die Muschel (貝): Stimmt die Qualität?",
     "words": [
       {
         "jp": "質問",
@@ -12129,7 +12129,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あか(い)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Rot“ im Alltagswort 赤い (あかい, rot).",
+    "mnemonicDe": "Erde (土) über dem Feuer glüht rot.",
     "words": [
       {
         "jp": "赤い",
@@ -12210,7 +12210,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あし"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Fuß“ über 足りる (たりる, ausreichen) und 足 (あし).",
+    "mnemonicDe": "Oben das Knie (口), unten der Fuß: das Bein.",
     "words": [
       {
         "jp": "足りる",
@@ -12292,7 +12292,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ころ(ぶ)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Rollen“ über 運転 (うんてん, Fahren) und 転ぶ (ころぶ).",
+    "mnemonicDe": "Der Wagen (車) wirbelt Staubwolken (云) auf: Die Räder rollen.",
     "words": [
       {
         "jp": "運転",
@@ -12325,7 +12325,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "かる(い)"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Leicht“ im Alltagswort 軽い (かるい, leicht).",
+    "mnemonicDe": "Links der Wagen (車), heute ohne Ladung: leicht.",
     "words": [
       {
         "jp": "軽い",
@@ -12447,7 +12447,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ちか(い)"
     ],
     "strokes": 7,
-    "mnemonicDe": "Merke dir „Nah“ über 最近 (さいきん, in letzter Zeit) und 近く (ちかく).",
+    "mnemonicDe": "Mit der Axt (斤) eine Abkürzung auf dem Weg (辶) schlagen: Schon ist es nah.",
     "words": [
       {
         "jp": "最近",
@@ -12538,7 +12538,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "おく(る)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Senden“ im Alltagswort 送る (おくる, senden / schicken).",
+    "mnemonicDe": "Etwas kommt auf den Weg (辶): Man schickt es los.",
     "words": [
       {
         "jp": "送る",
@@ -12586,7 +12586,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "とお(る)"
     ],
     "strokes": 10,
-    "mnemonicDe": "Merke dir „Durchgehen“ über 交通 (こうつう, Verkehr) und 通う (かよう).",
+    "mnemonicDe": "Ein Weg (辶), den alle benutzen (用): Hier kommt man durch.",
     "words": [
       {
         "jp": "交通",
@@ -12671,7 +12671,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "すす(む)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Voranschreiten“ im Alltagswort 進む (すすむ, voranschreiten).",
+    "mnemonicDe": "Ein Vogel (隹) auf dem Weg (辶) läuft nie rückwärts: Er schreitet voran.",
     "words": [
       {
         "jp": "進む",
@@ -12772,7 +12772,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "みち"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Weg“ über 水道 (すいどう, Leitungswasser) und 片道 (かたみち).",
+    "mnemonicDe": "Ein Kopf (首) auf dem Weg (辶) schaut, wohin die Straße führt.",
     "words": [
       {
         "jp": "水道",
@@ -12856,7 +12856,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "とお(い)"
     ],
     "strokes": 13,
-    "mnemonicDe": "Merke dir „Weit entfernt“ im Alltagswort 遠い (とおい, weit entfernt).",
+    "mnemonicDe": "Ein langer Weg (辶), für den man ein Reisekleid anzieht: weit entfernt.",
     "words": [
       {
         "jp": "遠い",
@@ -13101,7 +13101,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "おも(い)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Schwer“ über 重い (おもい, schwer) und 体重 (たいじゅう).",
+    "mnemonicDe": "Tausend (千) Dörfer (里) aufeinander: schwer.",
     "words": [
       {
         "jp": "重い",
@@ -13196,7 +13196,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 14,
-    "mnemonicDe": "Merke dir „Silber“ über 銀行 (ぎんこう, Bank) und 銀行口座 (ぎんこうこうざ).",
+    "mnemonicDe": "Metall (金), dem zu gut (良) ein Punkt fehlt: Silber, der zweite Platz.",
     "words": [
       {
         "jp": "銀行",
@@ -13301,7 +13301,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "なが(い)"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Lang“ über 社長 (しゃちょう, Firmenchef) und 部長 (ぶちょう).",
+    "mnemonicDe": "Ein alter Mensch mit langem, wehendem Haar: lang, und oft auch der Chef.",
     "words": [
       {
         "jp": "社長",
@@ -13334,7 +13334,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "し(める)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Schließen“ über 閉める (しめる, schließen) und 閉まる (しまる).",
+    "mnemonicDe": "Ein Balken (才) verriegelt das Tor (門): geschlossen.",
     "words": [
       {
         "jp": "閉める",
@@ -13363,7 +13363,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ひらく"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Öffnen“ über 開く (あく, sich öffnen) und 開ける (あける).",
+    "mnemonicDe": "Zwei Hände (廾) heben den Riegel vom Tor (門): offen.",
     "words": [
       {
         "jp": "開く",
@@ -13540,7 +13540,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あつ(める)"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Sammeln“ über 集める (あつめる, sammeln) und 集まる (あつまる).",
+    "mnemonicDe": "Vögel (隹) sammeln sich auf einem Baum (木).",
     "words": [
       {
         "jp": "集める",
@@ -13690,7 +13690,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あお(い)"
     ],
     "strokes": 8,
-    "mnemonicDe": "Merke dir „Blau“ im Alltagswort 青い (あおい, blau).",
+    "mnemonicDe": "Oben sprießt es frisch, unten steht der Mond (月): Blau, früher auch Grün.",
     "words": [
       {
         "jp": "青い",
@@ -13714,7 +13714,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "おもて"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Gesicht“ über 面接 (めんせつ, Vorstellungsgespräch) und 面白い (おもしろい).",
+    "mnemonicDe": "In der Mitte das Auge (目), ringsum der Umriss: ein Gesicht.",
     "words": [
       {
         "jp": "面接",
@@ -13793,7 +13793,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "あたま"
     ],
     "strokes": 16,
-    "mnemonicDe": "Merke dir „Kopf“ über 頭痛 (ずつう, Kopfschmerzen) und 頭 (あたま).",
+    "mnemonicDe": "Rund wie eine Bohne (豆), rechts das Zeichen für Kopf (頁).",
     "words": [
       {
         "jp": "頭痛",
@@ -13844,7 +13844,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 18,
-    "mnemonicDe": "Merke dir „Thema“ über 宿題 (しゅくだい, Hausaufgabe) und 問題 (もんだい).",
+    "mnemonicDe": "Links das Richtige (是), rechts der Kopf (頁): ein Thema zum Nachdenken.",
     "words": [
       {
         "jp": "宿題",
@@ -13877,7 +13877,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "かお"
     ],
     "strokes": 18,
-    "mnemonicDe": "Merke dir „Gesicht“ im Alltagswort 顔 (かお, Gesicht).",
+    "mnemonicDe": "Links ein schöner junger Mann (彦), rechts der Kopf (頁): das Gesicht.",
     "words": [
       {
         "jp": "顔",
@@ -13951,7 +13951,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "と(ぶ)"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Fliegen“ im Alltagswort 飛行機 (ひこうき, Flugzeug).",
+    "mnemonicDe": "Ein Vogel schlägt mit den Flügeln und steigt auf: fliegen.",
     "words": [
       {
         "jp": "飛行機",
@@ -13975,7 +13975,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "めし"
     ],
     "strokes": 12,
-    "mnemonicDe": "Merke dir „Reis“ im Alltagswort ご飯 (ごはん, Reis / Essen).",
+    "mnemonicDe": "Links das Essen (食), rechts 反, das auch はん gelesen wird: ご飯.",
     "words": [
       {
         "jp": "ご飯",
@@ -14043,7 +14043,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [],
     "strokes": 16,
-    "mnemonicDe": "Merke dir „Gebäude“ über 旅館 (りょかん, japanisches Gasthaus) und 図書館 (としょかん).",
+    "mnemonicDe": "Links Essen (食), rechts das Amt (官): ein großes Gebäude für Gäste.",
     "words": [
       {
         "jp": "旅館",
@@ -14077,7 +14077,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "くび"
     ],
     "strokes": 9,
-    "mnemonicDe": "Merke dir „Hals“ im Alltagswort 首 (くび, Hals / Nacken).",
+    "mnemonicDe": "Oben stehen die Haare ab, unten das Gesicht: der Kopf auf dem Hals.",
     "words": [
       {
         "jp": "首",
@@ -14188,7 +14188,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "とり"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Vogel“ im Alltagswort 鳥 (とり, Vogel).",
+    "mnemonicDe": "Ein Vogel mit Kopf, Federkleid und Krallen (灬).",
     "words": [
       {
         "jp": "鳥",
@@ -14284,7 +14284,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "くろ(い)"
     ],
     "strokes": 11,
-    "mnemonicDe": "Merke dir „Schwarz“ im Alltagswort 黒い (くろい, schwarz).",
+    "mnemonicDe": "Das Feuer (灬) rußt das ganze Dorf (里) ein: schwarz.",
     "words": [
       {
         "jp": "黒い",

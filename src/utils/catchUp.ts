@@ -110,11 +110,17 @@ export function recordCatchUpKanji(state: UserState, char: string, isCorrect: bo
   const next = recordKanjiResult(state, char, isCorrect);
   if (isCorrect) return next;
   const entry = getKanjiProgress(next.progress, char);
+  const srsStage = Math.min(entry.srsStage, 2);
   return {
     ...next,
     progress: {
       ...next.progress,
-      [char]: { ...entry, manualLearned: false, srsStage: Math.min(entry.srsStage, 2) },
+      [char]: {
+        ...entry,
+        manualLearned: false,
+        srsStage,
+        dayStart: { day: getTodayKey(), stage: srsStage, isNew: false },
+      },
     },
   };
 }

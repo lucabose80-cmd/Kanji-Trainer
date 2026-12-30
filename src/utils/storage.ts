@@ -43,6 +43,7 @@ export function createDefaultState(): UserState {
       romajiConverterEnabled: true,
       vocabHelpMode: 'dynamic',
       dailyGoal: 10,
+      newPerDay: 10,
       levelFilter: 'all',
       colorScheme: 'system',
       ttsSpeed: 'normal',
@@ -59,6 +60,7 @@ function sanitizeSettings(
   return {
     ...defaults,
     ...(incoming ?? {}),
+    newPerDay: typeof incoming?.newPerDay === 'number' ? incoming.newPerDay : defaults.newPerDay,
     ttsSpeed: incoming?.ttsSpeed === 'slow' || incoming?.ttsSpeed === 'normal' ? incoming.ttsSpeed : 'normal',
     autoSpeak: typeof incoming?.autoSpeak === 'boolean' ? incoming.autoSpeak : true,
     hapticsEnabled: typeof incoming?.hapticsEnabled === 'boolean' ? incoming.hapticsEnabled : true,
