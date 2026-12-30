@@ -126,7 +126,7 @@ export function getWeakKanjiCount(
   }).length;
 }
 
-function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 'context'): string[] {
+export function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'meaning' | 'context'): string[] {
   // Kanji mit gleicher Bedeutung (z. B. 晩/夕) wären ebenfalls richtig oder doppelt.
   const others: KanjiEntry[] = [];
   for (const k of shuffle(pool)) {

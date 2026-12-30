@@ -46,7 +46,7 @@ export function getGlossParts(de: string): string[] {
     .filter(Boolean);
 }
 
-export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number): VocabQuizQuestion[] {
+export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number, count = 10): VocabQuizQuestion[] {
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
   const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
@@ -61,7 +61,7 @@ export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel
         a.order - b.order,
     )
     .map((entry) => entry.row);
-  const picked = sorted.slice(0, Math.min(10, sorted.length));
+  const picked = sorted.slice(0, count);
   return picked.map((item, qi) => {
     const distractors: string[] = [];
     const taken = new Set(getGlossParts(item.de));
