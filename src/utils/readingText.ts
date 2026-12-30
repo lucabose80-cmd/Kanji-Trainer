@@ -1,7 +1,7 @@
 import { getKanjiByChar } from '../data';
 import { KanjiReadingPassage } from '../data/readingBank';
 import { KanjiProgress } from '../types/kanji';
-import { getKanjiProgress, isKanjiLearned } from './kanjiSession';
+import { getKanjiProgress, isKanjiLearned, isKanjiStarted } from './kanjiSession';
 import { ALTERNATIVE_WORD_READINGS, normalizeReading } from './readingEvaluator';
 import { KANJI_VOCAB_LIST } from './vocabSync';
 
@@ -60,11 +60,17 @@ function kanjiOf(text: string): string[] {
   return [...new Set(text)].filter((ch) => KANJI.test(ch));
 }
 
+function isAskable(text: string, progress: Record<string, KanjiProgress>): boolean {
+  return kanjiOf(text).every((ch) => isKanjiStarted(progress[ch]));
+}
+
 export interface TextFit {
   /** Unsichere Kanji, die stehen bleiben; alle Wörter mit weiteren unsicheren Kanji kommen in Hiragana. */
   kept: string[];
   hiddenWords: number;
   shownWords: number;
+  /** Wörter, deren Kanji alle schon einmal dran waren; nur nach ihnen wird gefragt. */
+  askableWords: number;
 }
 
 /** Prüft, wie gut ein Text zum Lernstand passt. `hiddenWords === 0` heißt: passt, wie er ist. */
@@ -83,7 +89,8 @@ export function fitTextToProgress(ruby: string, progress: Record<string, KanjiPr
       if (next.size <= MAX_UNSURE_KANJI) chars.forEach((ch) => kept.add(ch));
     });
   const hiddenWords = words.filter((s) => missing(s).some((ch) => !kept.has(ch))).length;
-  return { kept: [...kept], hiddenWords, shownWords: words.length - hiddenWords };
+  const askable = new Set(words.filter((s) => isAskable(s.text, progress)).map((s) => `${s.text}|${s.reading}`));
+  return { kept: [...kept], hiddenWords, shownWords: words.length - hiddenWords, askableWords: askable.size };
 }
 
 /** Muster aus der Grammatik, die auch in der Vokabelliste stehen; 前に heißt im Text meist nicht „bevor“. */
@@ -250,11 +257,11 @@ export function buildReadingExercise(
     .map((t, index) => ({ t, index }))
     .filter(({ t }) => {
       const key = `${t.text}|${t.reading}`;
-      if (!t.reading || t.inKana || asked.has(key)) return false;
+      if (!t.reading || t.inKana || !isAskable(t.text, progress) || asked.has(key)) return false;
       asked.add(key);
       return true;
     })
-    // Unsichere Kanji immer, danach die am längsten nicht geübten.
+    // Unsichere Kanji zuerst, danach die am längsten nicht geübten.
     .sort((a, b) => Number(b.t.unsure) - Number(a.t.unsure) || lastPracticed(a.t).localeCompare(lastPracticed(b.t)))
     .slice(0, MAX_QUESTIONS)
     .map(({ index }) => index)

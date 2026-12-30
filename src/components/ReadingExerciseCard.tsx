@@ -219,16 +219,23 @@ export function ReadingExerciseCard({
               ))}
             </div>
           )}
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => {
-              setOpenToken(null);
-              setStep('quiz');
-            }}
-          >
-            Lesungen abfragen ({total})
-          </button>
+          {total > 0 ? (
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => {
+                setOpenToken(null);
+                setStep('quiz');
+              }}
+            >
+              Lesungen abfragen ({total})
+            </button>
+          ) : (
+            <p className="muted" style={{ margin: 0 }}>
+              Zu diesem Text gibt es noch keine Abfrage: Du hast noch keines seiner Kanji geübt. Lerne zuerst ein paar
+              Kanji in der Tages-Session.
+            </p>
+          )}
         </>
       )}
 

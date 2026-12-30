@@ -48,7 +48,10 @@ export function getGlossParts(de: string): string[] {
     .filter(Boolean);
 }
 
-export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number, count = 10): VocabQuizQuestion[] {
+/** Mehr noch nie gesehene Wörter stellt ein Quiz nicht auf einmal vor. */
+const MAX_NEW_QUIZ_WORDS = 5;
+
+export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number, count = 10, maxNew = count): VocabQuizQuestion[] {
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
   const rank = (s: VocabRow['status']) => (s === 'learning' ? 0 : s === 'new' ? 1 : 2);
@@ -63,7 +66,8 @@ export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel
         a.order - b.order,
     )
     .map((entry) => entry.row);
-  const picked = sorted.slice(0, count);
+  const tooNew = sorted.filter((row) => row.status === 'new').slice(maxNew);
+  const picked = sorted.filter((row) => !tooNew.includes(row)).slice(0, count);
   return picked.map((item, qi) => {
     const distractors: string[] = [];
     const taken = new Set(getGlossParts(item.de));
@@ -102,6 +106,7 @@ export function VocabView({
   const [quizActive, setQuizActive] = useState(false);
   const [quizSeed, setQuizSeed] = useState(1);
   const [quizQuestions, setQuizQuestions] = useState<VocabQuizQuestion[]>([]);
+  const [quizNewWords, setQuizNewWords] = useState<VocabQuizQuestion[]>([]);
   const [quizIdx, setQuizIdx] = useState(0);
   const [quizPicked, setQuizPicked] = useState<string | null>(null);
   const [quizScore, setQuizScore] = useState(0);
@@ -152,7 +157,10 @@ export function VocabView({
   const startQuiz = () => {
     const nextSeed = quizSeed + 1;
     setQuizSeed(nextSeed);
-    setQuizQuestions(buildVocabQuiz(rows, levelFilter, nextSeed));
+    const questions = buildVocabQuiz(rows, levelFilter, nextSeed, 10, MAX_NEW_QUIZ_WORDS);
+    const isNew = new Set(rows.filter((r) => r.status === 'new').map((r) => r.key));
+    setQuizQuestions(questions);
+    setQuizNewWords(questions.filter((q) => isNew.has(q.key)));
     setQuizIdx(0);
     setQuizPicked(null);
     setQuizScore(0);
@@ -196,7 +204,7 @@ export function VocabView({
             style={{ padding: '6px 11px', fontSize: '0.78rem' }}
             onClick={() => (quizActive ? setQuizActive(false) : startQuiz())}
           >
-            <HelpCircle size={14} /> {quizActive ? 'Quiz schließen' : 'Vokabel-Quiz (10)'}
+            <HelpCircle size={14} /> {quizActive ? 'Quiz schließen' : 'Vokabel-Quiz'}
           </button>
           <button
             type="button"
@@ -214,6 +222,25 @@ export function VocabView({
         <section className="card stack" style={{ gap: 12 }}>
           {quizQuestions.length === 0 ? (
             <p className="muted">Zu wenig Vokabeln für ein Quiz in diesem Filter.</p>
+          ) : quizNewWords.length > 0 ? (
+            <>
+              <h2 style={{ margin: 0 }}>{quizNewWords.length === 1 ? 'Neues Wort' : 'Neue Wörter'}</h2>
+              <p className="muted" style={{ margin: 0, fontSize: '0.86rem' }}>
+                Schau sie dir kurz an, danach fragt das Quiz sie ab.
+              </p>
+              {quizNewWords.map((q) => (
+                <div key={q.key} style={{ background: 'var(--surface-2)', padding: '8px 12px', borderRadius: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <span>
+                    <strong>{q.key}</strong>{q.reading && q.reading !== q.key && ` · ${q.reading}`}
+                    <span className="muted" style={{ display: 'block', fontSize: '0.88rem' }}>{q.de}</span>
+                  </span>
+                  <SpeakButton text={q.reading || q.key} speed={ttsSpeed} compact />
+                </div>
+              ))}
+              <button type="button" className="btn-primary" onClick={() => setQuizNewWords([])}>
+                Quiz starten
+              </button>
+            </>
           ) : quizDone ? (
             <div className="stack" style={{ gap: 10, textAlign: 'center', alignItems: 'center' }}>
               <h2 style={{ margin: 0 }}>

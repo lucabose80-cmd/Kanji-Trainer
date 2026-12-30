@@ -78,8 +78,16 @@ describe('Lesetexte passen zum Kanji-Lernstand', () => {
 });
 
 describe('Abfrage der Lesungen im Text', () => {
-  it('fragt unsichere Kanji immer ab und nimmt die Lesung aus dem Text', () => {
+  it('fragt nicht nach Kanji, die noch nie dran waren', () => {
     const { 起: _, ...progress } = everything;
+    const { tokens, questions, unsureKanji } = exerciseFor(KANJI_READING_BANK[0].textJp, progress);
+    expect(unsureKanji).toEqual(['起']);
+    expect(questions).toHaveLength(5);
+    expect(questions).not.toContain(tokens.findIndex((t) => t.text === '起'));
+  });
+
+  it('fragt unsichere Kanji immer ab und nimmt die Lesung aus dem Text', () => {
+    const progress = { ...everything, 起: { ...learned, srsStage: 1 } };
     const { tokens, questions, unsureKanji } = exerciseFor(KANJI_READING_BANK[0].textJp, progress);
     expect(unsureKanji).toEqual(['起']);
     expect(questions).toHaveLength(5);
