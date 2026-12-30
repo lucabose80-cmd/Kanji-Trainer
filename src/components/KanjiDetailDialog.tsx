@@ -5,6 +5,7 @@ import { KanjiEntry, TtsSpeed } from '../types/kanji';
 import { formatReadingsForTts, stopSpeaking } from '../utils/tts';
 import { DrawingPad } from './DrawingPad';
 import { ModalDialog } from './ModalDialog';
+import { SoundChangeInfo } from './SoundChangeInfo';
 import { SpeakButton } from './SpeakButton';
 
 interface KanjiDetailDialogProps {
@@ -97,6 +98,8 @@ export function KanjiDetailDialog({
               </div>
             ))}
           </div>
+
+          <SoundChangeInfo char={kanji.char} ttsSpeed={ttsSpeed} />
 
           <div className="stack" style={{ gap: 8 }}>
             <div className="eyebrow">Zeichen-Pad</div>
