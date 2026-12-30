@@ -92,16 +92,20 @@ export function evaluateAllReadings(
 /**
  * Prüft frei geschriebene Lesungen, ohne Kun und On zu unterscheiden. Reihenfolge und Kana-Art sind egal,
  * die Endung in Klammern darf fehlen. Jede Eingabe deckt genau eine Lesung ab.
+ * `found` sind die Lesungen, die schon aus früheren Eingaben feststehen. Sie noch einmal zu schreiben ist kein Fehler.
  */
 export function evaluateWrittenReadings(
   kanji: KanjiEntry,
   input: string,
-): ReturnType<typeof evaluateAllReadings> & { note: string } {
+  found: string[] = [],
+): ReturnType<typeof evaluateAllReadings> & { found: string[]; note: string } {
   const entries = [
     ...new Set(input.split(/[\s、，,・･;；/／。]+/).map(normalizeReading).filter(Boolean)),
   ];
-  const open = new Set(getAllKanjiReadings(kanji));
-  const matched: string[] = [];
+  const open = new Set(getAllKanjiReadings(kanji).filter((r) => !found.includes(r)));
+  const matched = [...found];
+  const withoutEnding = (r: string) => r.replace(/\(.*?\)/g, '');
+  const repeated: string[] = [];
   const take = (entry: string, toForm: (reading: string) => string): boolean => {
     const hit = [...open].find((r) => normalizeReading(toForm(r)) === entry);
     if (!hit) return false;
@@ -113,14 +117,28 @@ export function evaluateWrittenReadings(
   // Erst vollständige Lesungen zuordnen, damit z. B. うた nicht als Stamm von うた(う) verbraucht wird
   const unmatched = entries
     .filter((e) => !take(e, (r) => r))
-    .filter((e) => !take(e, (r) => r.replace(/\(.*?\)/g, '')));
+    .filter((e) => {
+      if (!found.some((r) => [r, withoutEnding(r)].map(normalizeReading).includes(e))) return true;
+      repeated.push(e);
+      return false;
+    })
+    .filter((e) => !take(e, withoutEnding));
   // Gültige, aber nicht abgefragte Lesungen sind kein Fehler
   const changed = unmatched.filter((e) => isSoundForm(kanji.char, e));
-  const wrong = unmatched.filter((e) => !changed.includes(e) && !OTHER_VALID_READINGS[kanji.char]?.includes(e));
-  const note = changed.map((e) => explainSoundForm(kanji.char, e)).filter(Boolean).join(' ');
+  const other = unmatched.filter((e) => !changed.includes(e) && OTHER_VALID_READINGS[kanji.char]?.includes(e));
+  const wrong = unmatched.filter((e) => !changed.includes(e) && !other.includes(e));
+  const explained = changed.map((e) => explainSoundForm(kanji.char, e)).filter(Boolean).join(' ');
+  const note = [
+    explained && `${explained} Gefragt sind nur die Grundlesungen.`,
+    ...other.map((e) => `${e} gibt es auch, ist hier aber nicht gefragt.`),
+    ...repeated.map((e) => `${e} hast du schon.`),
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return {
     ...evaluateAllReadings(kanji, [...matched, ...wrong]),
-    note: note && `${note} Gefragt sind nur die Grundlesungen.`,
+    found: matched,
+    note,
   };
 }
