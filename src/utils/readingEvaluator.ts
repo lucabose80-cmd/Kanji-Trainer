@@ -17,15 +17,22 @@ export const ALTERNATIVE_WORD_READINGS: Record<string, string[]> = {
   何: ['なん'],
   十: ['とお'],
   開く: ['ひらく'],
-  十分: ['じっぷん'],
-  十個: ['じっこ'],
+  四分: ['よんふん'],
+  八分: ['はちふん'],
+  八本: ['はちほん'],
+  三階: ['さんかい'],
+  八階: ['はちかい'],
+  何階: ['なんかい'],
 };
 
 export function evaluateWordReading(
   word: KanjiWord,
   input: string,
 ): { ok: boolean; msg: string } {
-  const accepted = [word.reading, ...(ALTERNATIVE_WORD_READINGS[word.jp] ?? [])].map(normalizeReading);
+  // 十 wird vor einem Zählwort じゅっ oder じっ gelesen.
+  const accepted = [word.reading, word.reading.replace('じゅっ', 'じっ'), ...(ALTERNATIVE_WORD_READINGS[word.jp] ?? [])].map(
+    normalizeReading,
+  );
   const ok = accepted.includes(normalizeReading(input));
   return {
     ok,

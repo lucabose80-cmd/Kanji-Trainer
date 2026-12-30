@@ -1,8 +1,8 @@
 import { getKanjiByChar } from '../data';
 import { OTHER_VALID_READINGS } from '../data/otherReadings';
-import { SHARED_VOCAB_LIST } from '../data/sharedVocab';
+import { SHARED_VOCAB_LIST, SharedVocabItem } from '../data/sharedVocab';
 import { SOUND_FORMS } from '../data/soundForms';
-import { KanjiWord } from '../types/kanji';
+import { KanjiEntry, KanjiWord } from '../types/kanji';
 import { katakanaToHiragana } from './romajiToKana';
 
 const VOICED: Record<string, string> = Object.fromEntries(
@@ -96,29 +96,18 @@ export function describeSoundChanges(jp: string, reading: string): string {
   return (findSoundChanges(jp, reading) ?? []).map((c) => `${c.char} ${c.from} → ${c.to}`).join('、');
 }
 
-/** Häufige Zählwörter mit Lautwechsel, nur als Beispiele; sie stehen nicht in der gemeinsamen Vokabelliste. */
-const COUNTER_EXAMPLES: KanjiWord[] = (
-  [
-    ['三百', 'さんびゃく', 'dreihundert'],
-    ['六百', 'ろっぴゃく', 'sechshundert'],
-    ['八百', 'はっぴゃく', 'achthundert'],
-    ['三千', 'さんぜん', 'dreitausend'],
-    ['三本', 'さんぼん', 'drei lange Dinge / Flaschen'],
-    ['一本', 'いっぽん', 'ein langes Ding / eine Flasche'],
-    ['三分', 'さんぷん', 'drei Minuten'],
-    ['三匹', 'さんびき', 'drei kleine Tiere'],
-    ['一匹', 'いっぴき', 'ein kleines Tier'],
-    ['三杯', 'さんばい', 'drei Gläser / Tassen'],
-    ['一杯', 'いっぱい', 'ein Glas / eine Tasse'],
-    ['三階', 'さんがい', '2. Stock'],
-    ['三軒', 'さんげん', 'drei Häuser'],
-    ['人々', 'ひとびと', 'Leute'],
-    ['国々', 'くにぐに', 'Länder'],
-  ] as const
-).map(([jp, reading, de]) => ({ jp, reading, de }));
+/** Diese Wörter zeigen einen Lautwechsel am deutlichsten und stehen als Beispiel vor allen anderen. */
+const CLEAR_EXAMPLES = ['三百', '六百', '八百', '三千', '三本', '一本', '三分', '三匹', '一匹', '三杯', '一杯', '三階', '三軒', '人々', '国々'];
 
 /** Hier geben die Kanji nur den Klang wieder, ein Lautwechsel ist es nicht. */
 const NOT_AN_EXAMPLE = new Set(['素晴らしい']);
+
+const CHANGED_WORDS: { word: SharedVocabItem; changes: SoundChange[] }[] = SHARED_VOCAB_LIST.filter(
+  (word) => !NOT_AN_EXAMPLE.has(word.jp),
+).flatMap((word) => {
+  const changes = findSoundChanges(word.jp, word.reading) ?? [];
+  return changes.length > 0 ? [{ word, changes }] : [];
+});
 
 export interface SoundChangeExample extends SoundChange {
   word: KanjiWord;
@@ -128,9 +117,9 @@ let examplesByChar: Map<string, SoundChangeExample[]> | undefined;
 
 function collectExamples(): Map<string, SoundChangeExample[]> {
   const map = new Map<string, SoundChangeExample[]>();
-  for (const word of [...COUNTER_EXAMPLES, ...SHARED_VOCAB_LIST]) {
-    if (NOT_AN_EXAMPLE.has(word.jp)) continue;
-    for (const change of findSoundChanges(word.jp, word.reading) ?? []) {
+  const clear = CLEAR_EXAMPLES.flatMap((jp) => CHANGED_WORDS.find((c) => c.word.jp === jp) ?? []);
+  for (const { word, changes } of [...clear, ...CHANGED_WORDS]) {
+    for (const change of changes) {
       const list = map.get(change.char) ?? [];
       map.set(change.char, list);
       const same = list.findIndex((e) => e.to === change.to);
@@ -171,4 +160,19 @@ export function explainSoundForm(char: string, reading: string): string {
   if (!from) return '';
   const where = example ? `, etwa in ${example.word.jp} (${example.word.reading})` : ' in manchen Zusammensetzungen';
   return `${reading} ist ${from} mit Lautwechsel${where}.`;
+}
+
+/**
+ * Wörter für „Wort lesen“: zuerst die der Karte, danach alle Vokabeln, in denen sich die Lesung dieses Kanji verändert.
+ * Wörter über N4 kommen nur bei Kanji dazu, die selbst darüber liegen.
+ */
+export function getPracticeWords(kanji: KanjiEntry): KanjiWord[] {
+  const onCard = new Set(kanji.words.map((w) => w.jp));
+  const changed = CHANGED_WORDS.filter(
+    ({ word, changes }) =>
+      !onCard.has(word.jp) &&
+      (word.level !== 'Extra' || kanji.level === 'Extra') &&
+      changes.some((c) => c.char === kanji.char),
+  );
+  return [...kanji.words, ...changed.map(({ word }) => word)];
 }

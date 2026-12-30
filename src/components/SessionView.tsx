@@ -10,7 +10,7 @@ import {
   evaluateWrittenReadings,
   getAllKanjiReadings,
 } from '../utils/readingEvaluator';
-import { describeSoundChanges } from '../utils/soundChange';
+import { describeSoundChanges, getPracticeWords } from '../utils/soundChange';
 import {
   formatReadingsForTts,
   getKanjiReadingsSpeakText,
@@ -102,7 +102,7 @@ export function SessionView({
     !kProg?.manualLearned;
   const targetWord =
     card?.type === 'word_reading' && kanji
-      ? kanji.words[card.wordIndex ?? 0] ?? kanji.words[0]
+      ? getPracticeWords(kanji)[card.wordIndex ?? 0] ?? kanji.words[0]
       : undefined;
 
   useEffect(() => {
