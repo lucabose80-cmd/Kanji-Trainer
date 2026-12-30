@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { KanjiProgress, VocabProgress } from '../../types/kanji';
 import { buildDailyExtras, DailyExtraInput, READING_UNLOCK } from '../dailyExtras';
-import { buildKanjiSession } from '../kanjiSession';
+import { buildKanjiSession, needsReadingHelp } from '../kanjiSession';
 import { isGeneratedPassage } from '../readingGenerator';
 import { KANJI_VOCAB_LIST } from '../vocabSync';
 
@@ -76,5 +76,19 @@ describe('Aufgabenarten in der Tages-Session', () => {
       );
     expect(typesAt(3)).toEqual(new Set(['reading', 'word_reading', 'draw']));
     expect(typesAt(2)).toEqual(new Set(['all_readings', 'word_reading', 'reading']));
+  });
+});
+
+describe('Lesung im Vokabel-Quiz', () => {
+  it('steht bis Stufe 3 dabei und danach nicht mehr', () => {
+    expect(needsReadingHelp('水', {})).toBe(true);
+    expect(needsReadingHelp('水', { 水: learned(3) })).toBe(true);
+    expect(needsReadingHelp('水', { 水: learned(4) })).toBe(false);
+  });
+
+  it('bleibt, solange eines der Kanji noch darunter ist', () => {
+    expect(needsReadingHelp('食べ物', { 食: learned(5), 物: learned(2) })).toBe(true);
+    expect(needsReadingHelp('食べ物', { 食: learned(5), 物: learned(4) })).toBe(false);
+    expect(needsReadingHelp('人々', { 人: learned(4) })).toBe(false);
   });
 });

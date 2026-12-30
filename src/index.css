@@ -288,6 +288,11 @@ h2 { font-size: 1.2rem; line-height: 1.28; }
 .choice-btn.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
 .choice-btn.wrong { border-color: var(--hanko); background: var(--hanko-soft); color: var(--hanko); }
 
+/* Lesungen schreiben: ein Feld je gesuchter Lesung */
+.reading-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.reading-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 38px; padding: 4px 12px; border: 1.5px dashed var(--border); border-radius: 10px; font-family: var(--font-jp); font-weight: 700; }
+.reading-slot.found { border: 1.5px solid var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
+
 /* Lesetexte: antippbare Wörter und die gerade abgefragte Stelle */
 .reading-text { font-family: var(--font-jp); padding: 16px; border-radius: 12px; background: var(--surface-2); font-size: 1.2rem; line-height: 2.1; }
 .reading-word { background: none; border: none; border-bottom: 1px dotted var(--ink-muted); border-radius: 0; padding: 0; margin: 0; font: inherit; color: inherit; line-height: 1.25; cursor: pointer; }

@@ -82,6 +82,8 @@ export function SessionView({
 }: SessionViewProps) {
   const [index, setIndex] = useState(0);
   const [readingInput, setReadingInput] = useState('');
+  const [foundReadings, setFoundReadings] = useState<string[]>([]);
+  const [readingHint, setReadingHint] = useState('');
   const [introducedChars, setIntroducedChars] = useState<Set<string>>(() => new Set());
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [selectedReadings, setSelectedReadings] = useState<string[]>([]);
@@ -267,10 +269,18 @@ export function SessionView({
 
   const readingCount = getAllKanjiReadings(kanji).length;
 
-  const handleCheckReading = () => {
-    if (feedback || !readingInput.trim()) return;
-    const res = evaluateWrittenReadings(kanji, readingInput);
-    finish(res.ok, res.msg, res.note);
+  /** Jede Eingabe wird einzeln geprüft. Fertig ist die Karte, wenn alle Lesungen dastehen, eine falsch ist oder man aufgibt. */
+  const handleCheckReading = (giveUp = false) => {
+    if (feedback || (!giveUp && !readingInput.trim())) return;
+    const res = evaluateWrittenReadings(kanji, readingInput, foundReadings);
+    setFoundReadings(res.found);
+    if (res.ok || res.extra.length > 0 || giveUp) {
+      setReadingHint('');
+      finish(res.ok, res.msg, res.note);
+      return;
+    }
+    setReadingInput('');
+    setReadingHint(res.note);
   };
 
   const handleCheckWordReading = () => {
@@ -287,7 +297,9 @@ export function SessionView({
 
   const handleForgotten = () => {
     if (feedback) return;
-    if (targetWord) {
+    if (card.type === 'reading') {
+      handleCheckReading(true);
+    } else if (targetWord) {
       onVocabLookup(targetWord.jp);
       finish(false, `Richtige Lesung: ${targetWord.reading}`);
     } else {
@@ -306,6 +318,8 @@ export function SessionView({
     setIndex(nextIndex);
     // Zusammen mit dem Index zurücksetzen, damit die neue Karte nie kurz die alte Lösung zeigt
     setReadingInput('');
+    setFoundReadings([]);
+    setReadingHint('');
     setSelectedChoice(null);
     setSelectedReadings([]);
     setFeedback(null);
@@ -579,19 +593,47 @@ export function SessionView({
             </h2>
             {readingCount > 1 && (
               <p className="muted" style={{ textAlign: 'center', marginTop: -6, fontSize: '0.82rem' }}>
-                Reihenfolge egal · mit Leerzeichen oder Komma trennen
+                Eine nach der anderen, jeweils mit Enter · Reihenfolge egal
               </p>
+            )}
+            {readingCount > 1 && (
+              <div
+                className="reading-slots"
+                role="status"
+                aria-label={`${foundReadings.length} von ${readingCount} Lesungen gefunden: ${foundReadings.join(', ')}`}
+              >
+                {Array.from({ length: readingCount }, (_, i) => (
+                  <span key={i} className={foundReadings[i] ? 'reading-slot found' : 'reading-slot'}>
+                    {foundReadings[i] ?? ''}
+                  </span>
+                ))}
+              </div>
             )}
             <JapaneseInput
               id={`read-${card.id}`}
-              label={readingCount === 1 ? 'Kanji-Lesung' : 'Alle Kanji-Lesungen'}
+              label={readingCount === 1 ? 'Kanji-Lesung' : 'Nächste Kanji-Lesung'}
               value={readingInput}
-              onChange={setReadingInput}
-              onSubmit={handleCheckReading}
+              onChange={(next) => {
+                setReadingInput(next);
+                if (next) setReadingHint('');
+              }}
+              onSubmit={() => handleCheckReading()}
               romajiEnabled={romajiEnabled}
-              placeholder={readingCount === 1 ? undefined : 'Alle Lesungen …'}
+              placeholder={
+                readingCount === 1 ? undefined : foundReadings.length === 0 ? 'Erste Lesung …' : 'Nächste Lesung …'
+              }
               disabled={!!feedback}
             />
+            {readingHint && (
+              <p className="muted" role="status" style={{ fontSize: '0.88rem' }}>
+                {readingHint}
+              </p>
+            )}
+            {readingCount > 1 && !feedback && catchUpPending === undefined && (
+              <button type="button" className="btn-secondary" onClick={() => handleCheckReading(true)}>
+                {foundReadings.length === 0 ? 'Weiß ich nicht' : 'Mehr weiß ich nicht'}
+              </button>
+            )}
           </>
         )}
 
