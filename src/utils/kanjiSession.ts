@@ -11,6 +11,7 @@ import {
   UserState,
 } from '../types/kanji';
 import { getAllKanjiReadings, normalizeReading } from './readingEvaluator';
+import { getPossibleSoundForms } from './soundChange';
 import { getTodayKey, getYesterdayKey } from './storage';
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -144,6 +145,7 @@ function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[
   const takenNorm = new Set([
     ...correct.map(normalizeReading),
     ...(OTHER_VALID_READINGS[target.char] ?? []),
+    ...getPossibleSoundForms(target.char),
   ]);
   const targetSize = Math.max(6, Math.min(8, correct.length + 4));
   const distractors: string[] = [];

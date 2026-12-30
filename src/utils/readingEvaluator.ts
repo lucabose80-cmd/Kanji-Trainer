@@ -1,6 +1,7 @@
 import { OTHER_VALID_READINGS } from '../data/otherReadings';
 import { KanjiEntry, KanjiWord } from '../types/kanji';
 import { finalizeRomaji, katakanaToHiragana } from './romajiToKana';
+import { explainSoundForm, isSoundForm } from './soundChange';
 
 export function normalizeReading(r: string): string {
   return katakanaToHiragana(finalizeRomaji(r.trim())).replace(/[()（）・\-\s]/g, '');
@@ -88,7 +89,7 @@ export function evaluateAllReadings(
 export function evaluateWrittenReadings(
   kanji: KanjiEntry,
   input: string,
-): ReturnType<typeof evaluateAllReadings> {
+): ReturnType<typeof evaluateAllReadings> & { note: string } {
   const entries = [
     ...new Set(input.split(/[\s、，,・･;；/／。]+/).map(normalizeReading).filter(Boolean)),
   ];
@@ -107,7 +108,12 @@ export function evaluateWrittenReadings(
     .filter((e) => !take(e, (r) => r))
     .filter((e) => !take(e, (r) => r.replace(/\(.*?\)/g, '')));
   // Gültige, aber nicht abgefragte Lesungen sind kein Fehler
-  const wrong = unmatched.filter((e) => !OTHER_VALID_READINGS[kanji.char]?.includes(e));
+  const changed = unmatched.filter((e) => isSoundForm(kanji.char, e));
+  const wrong = unmatched.filter((e) => !changed.includes(e) && !OTHER_VALID_READINGS[kanji.char]?.includes(e));
+  const note = changed.map((e) => explainSoundForm(kanji.char, e)).filter(Boolean).join(' ');
 
-  return evaluateAllReadings(kanji, [...matched, ...wrong]);
+  return {
+    ...evaluateAllReadings(kanji, [...matched, ...wrong]),
+    note: note && `${note} Gefragt sind nur die Grundlesungen.`,
+  };
 }
