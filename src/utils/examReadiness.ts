@@ -8,7 +8,7 @@ import { isVocabKnown } from './vocabSync';
 
 /** Shares from 0 to 1 that only the Bunpou-Trainer knows; it adds them to its cloud backup. */
 export type GrammarAppShares = Record<'grammar' | 'reading' | 'listening', number>;
-export type GrammarAppReadiness = Record<JlptLevel, GrammarAppShares>;
+export type GrammarAppReadiness = Record<JlptLevel, GrammarAppShares> & { resetAt?: string | null };
 
 export interface ExamReadiness {
   /** 0 to 100, rounded down so that 100 means everything is done. */
@@ -43,10 +43,20 @@ export function examReadiness(
   return { percent: toPercent(sum), kanji, vocab };
 }
 
+/** After a reset the shares are still the old ones until the Bunpou-Trainer was opened again. */
+export function readinessSinceReset(
+  readiness: GrammarAppReadiness | null,
+  resetAt: string | null | undefined,
+): GrammarAppReadiness | null {
+  if (!readiness || (resetAt ?? '') <= (readiness.resetAt ?? '')) return readiness;
+  const none = { grammar: 0, reading: 0, listening: 0 };
+  return { N5: none, N4: none, resetAt };
+}
+
 const CACHE_KEY = 'bunpou_readiness_cache';
 
 export function parseGrammarAppReadiness(value: unknown): GrammarAppReadiness | null {
-  const data = value as Partial<Record<JlptLevel, Partial<GrammarAppShares>>> | null | undefined;
+  const data = value as (Partial<Record<JlptLevel, Partial<GrammarAppShares>>> & { resetAt?: string | null }) | null | undefined;
   if (!data?.N5 || !data.N4) return null;
   const share = (x: unknown) => (typeof x === 'number' && x > 0 ? Math.min(1, x) : 0);
   const shares = (s: Partial<GrammarAppShares>) => ({
@@ -54,7 +64,7 @@ export function parseGrammarAppReadiness(value: unknown): GrammarAppReadiness | 
     reading: share(s.reading),
     listening: share(s.listening),
   });
-  return { N5: shares(data.N5), N4: shares(data.N4) };
+  return { N5: shares(data.N5), N4: shares(data.N4), ...(data.resetAt ? { resetAt: data.resetAt } : {}) };
 }
 
 export function loadCachedGrammarAppReadiness(): GrammarAppReadiness | null {
@@ -74,7 +84,11 @@ export function subscribeGrammarAppReadiness(
     (snap) => {
       // Offline without a stored copy says nothing about the server.
       if (!snap.exists() && snap.metadata.fromCache) return;
-      const readiness = parseGrammarAppReadiness(snap.exists() ? snap.data().examReadiness : null);
+      const readiness = parseGrammarAppReadiness(
+        snap.exists() && snap.data().examReadiness
+          ? { ...snap.data().examReadiness, resetAt: snap.data().resetAt }
+          : null,
+      );
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(readiness));
       } catch {

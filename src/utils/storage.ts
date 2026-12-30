@@ -134,8 +134,16 @@ export function importUserStateJson(json: string): UserState {
   });
 }
 
-export function resetUserState(): UserState {
-  const fresh = createDefaultState();
+/** Fängt von vorne an, behält aber die Einstellungen. */
+export function resetUserState(prev: UserState): UserState {
+  const now = new Date().toISOString();
+  const fresh: UserState = { ...createDefaultState(), settings: prev.settings, resetAt: now, updatedAt: now };
   saveUserState(fresh);
   return fresh;
+}
+
+/** Ein Backup ersetzt den Stand, auch wenn es älter als das letzte Zurücksetzen ist. */
+export function restoreBackup(prev: UserState, imported: UserState): UserState {
+  const [a, b] = [prev.resetAt ?? null, imported.resetAt ?? null];
+  return { ...imported, resetAt: (a ?? '') > (b ?? '') ? a : b };
 }

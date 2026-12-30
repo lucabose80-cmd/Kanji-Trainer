@@ -67,6 +67,14 @@ export function knownFromList(): VocabProgress {
   return restarted(KNOWN_AFTER, 0, null);
 }
 
+/** Nach einem Zurücksetzen zählt nur, was danach gelesen wurde. */
+export function dropVocabBefore(
+  vocab: Record<string, VocabProgress>,
+  resetAt: string,
+): Record<string, VocabProgress> {
+  return Object.fromEntries(Object.entries(vocab).filter(([, e]) => (e?.lastSeenAt ?? '') > resetAt));
+}
+
 function later(a: string | null, b: string | null): string | null {
   return (a ?? '') >= (b ?? '') ? a : b;
 }
