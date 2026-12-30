@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { LEVEL_LABELS } from '../data';
-import { TtsSpeed } from '../types/kanji';
+import { KanjiProgress, TtsSpeed } from '../types/kanji';
 import { DailyExtra, DailyExtraQuestion, VocabExtra } from '../utils/dailyExtras';
+import { needsReadingHelp } from '../utils/kanjiSession';
 import { isGeneratedPassage } from '../utils/readingGenerator';
 import { stopSpeaking } from '../utils/tts';
 import { ReadingExerciseCard } from './ReadingExerciseCard';
@@ -9,6 +10,7 @@ import { SpeakButton } from './SpeakButton';
 
 interface DailyExtraCardProps {
   extra: DailyExtra;
+  progressMap: Record<string, KanjiProgress>;
   romajiEnabled: boolean;
   ttsSpeed: TtsSpeed;
   nextLabel: string;
@@ -20,8 +22,8 @@ interface DailyExtraCardProps {
 }
 
 /** Eine Übung aus „Lesen“ oder „Vokabeln“ in der Tages-Session. Für eine neue Übung `key` wechseln. */
-export function DailyExtraCard({ extra, romajiEnabled, onCompletePassage, ...props }: DailyExtraCardProps) {
-  if (extra.kind === 'vocab') return <VocabQuizCard extra={extra} {...props} />;
+export function DailyExtraCard({ extra, progressMap, romajiEnabled, onCompletePassage, ...props }: DailyExtraCardProps) {
+  if (extra.kind === 'vocab') return <VocabQuizCard extra={extra} progressMap={progressMap} {...props} />;
   const { passage } = extra.exercise;
   return (
     <ReadingExerciseCard
@@ -53,6 +55,7 @@ export function DailyExtraCard({ extra, romajiEnabled, onCompletePassage, ...pro
 
 function VocabQuizCard({
   extra,
+  progressMap,
   ttsSpeed,
   nextLabel,
   onAnswer,
@@ -82,6 +85,9 @@ function VocabQuizCard({
 
       {extra.questions.map((q, qi) => {
         const picked = answers[q.id];
+        const isKana = q.word.reading === q.word.jp;
+        // Auch Anhören verrät die Lesung, deshalb kommt beides erst mit der Antwort.
+        const showReading = Boolean(picked) || isKana || needsReadingHelp(q.word.jp, progressMap);
         return (
           <div key={q.id} className="stack" style={{ gap: 8 }}>
             <strong style={{ fontSize: '0.94rem' }}>
@@ -89,8 +95,8 @@ function VocabQuizCard({
             </strong>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <strong style={{ fontSize: '1.5rem' }}>{q.word.jp}</strong>
-              {q.word.reading !== q.word.jp && <span className="muted">{q.word.reading}</span>}
-              <SpeakButton text={q.word.reading || q.word.jp} speed={ttsSpeed} compact />
+              {showReading && !isKana && <span className="muted">{q.word.reading}</span>}
+              {showReading && <SpeakButton text={q.word.reading || q.word.jp} speed={ttsSpeed} compact />}
             </div>
             <div className="choices-grid">
               {q.choices.map((choice) => (
