@@ -8,14 +8,29 @@ import {
   ReadingPassageProgress,
   UserState,
 } from '../types/kanji';
-import { mergeVocabKnowledge } from './vocabSync';
+import { dropVocabBefore } from './sharedVocabCount';
+import { mergeVocabKnowledge, OtherAppState } from './vocabSync';
 
 export type CloudSyncStatus = 'local' | 'syncing' | 'synced' | 'offline';
 
 let cloudTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingPayload: { uid: string; state: UserState } | null = null;
-/** Erst nach dem ersten Stand aus der Cloud schreiben: Ein leeres neues Gerät würde ihn sonst überschreiben. */
+/**
+ * Nur beschreiben, solange der Stand vom Server aktuell ist. Vorher würde ein leeres neues Gerät ihn überschreiben
+ * oder ein lange nicht geöffnetes Gerät gelöschten Fortschritt zurückbringen.
+ */
 let readyUid: string | null = null;
+/** Letztes Zurücksetzen, das der Stand in der Cloud schon kennt. */
+let cloudResetAt = '';
+
+/** JSON mit sortierten Schlüsseln, weil Firestore die Reihenfolge nicht erhält. */
+function stableStringify(value: unknown): string {
+  return JSON.stringify(value, (_key, v: unknown) => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+    const rec = v as Record<string, unknown>;
+    return Object.fromEntries(Object.keys(rec).sort().map((k) => [k, rec[k]]));
+  }) ?? '';
+}
 
 function trimHistory(
   history: Record<string, HistoryDayStats>,
@@ -46,7 +61,49 @@ export function buildKanjiCloudPayload(state: UserState) {
     readingProgress: state.readingProgress ?? {},
     settings: state.settings,
     updatedAt: state.updatedAt ?? new Date().toISOString(),
+    // Nur mitschicken, wenn gesetzt: Ein Gerät, das nichts vom Zurücksetzen weiß, soll es nicht aufheben.
+    ...(state.resetAt ? { resetAt: state.resetAt } : {}),
   };
+}
+
+/** Entfernt Fortschritt, der vor einem Zurücksetzen auf einem anderen Gerät oder in der anderen App entstanden ist. */
+function dropProgressBefore<T extends Partial<UserState>>(state: T, resetAt: string): T {
+  const keepNewer = <E>(entries: Record<string, E> | undefined, getTime: (e: E) => string | null | undefined) =>
+    Object.fromEntries(Object.entries(entries ?? {}).filter(([, e]) => (getTime(e) ?? '') > resetAt));
+  return {
+    ...state,
+    vocabKnowledge: dropVocabBefore(state.vocabKnowledge ?? {}, resetAt),
+    progress: keepNewer(state.progress, (e) => e.lastPracticedAt),
+    readingProgress: keepNewer(state.readingProgress, (e) => e.completedAt),
+    seenIntroIds: [],
+    passedChecks: [],
+    history: {},
+    streakDays: 0,
+    lastActiveDate: null,
+    totalAnswered: 0,
+    totalCorrect: 0,
+    todayStats: state.todayStats ? { ...state.todayStats, answered: 0, correct: 0 } : undefined,
+    resetAt,
+  };
+}
+
+/** Kennt nur eine Seite das letzte Zurücksetzen, verliert die andere zuerst ihren älteren Fortschritt. */
+function alignResets(
+  local: UserState,
+  remote: Partial<UserState>,
+): [UserState, Partial<UserState>] {
+  const localReset = local.resetAt ?? '';
+  const remoteReset = remote.resetAt ?? '';
+  if (remoteReset > localReset) return [dropProgressBefore(local, remoteReset), remote];
+  if (localReset > remoteReset) return [local, dropProgressBefore(remote, localReset)];
+  return [local, remote];
+}
+
+/** Übernimmt Vokabeln und Zurücksetzen aus der anderen App. Ohne Änderung kommt dasselbe Objekt zurück. */
+export function mergeOtherAppState(localState: UserState, remoteState: OtherAppState): UserState {
+  const [local, remote] = alignResets(localState, remoteState);
+  const vocabKnowledge = mergeVocabKnowledge(local.vocabKnowledge, remote.vocabKnowledge ?? {});
+  return vocabKnowledge === local.vocabKnowledge ? local : { ...local, vocabKnowledge };
 }
 
 /** Der jüngere Stand zählt, damit eine abgelaufene Streak nicht aus der Cloud zurückkommt. */
@@ -72,9 +129,9 @@ export function mergeStreak(
 
 export function mergeUserStateWithRemote(
   localState: UserState,
-  remote: Partial<UserState>,
+  remoteState: Partial<UserState>,
 ): UserState {
-  const local = normalizeRollover(localState);
+  const [local, remote] = alignResets(normalizeRollover(localState), remoteState);
   const mergedProgress: Record<string, KanjiProgress> = { ...local.progress };
   if (remote.progress && typeof remote.progress === 'object') {
     for (const [char, r] of Object.entries(remote.progress)) {
@@ -165,7 +222,7 @@ export function mergeUserStateWithRemote(
   const remoteUpdated = typeof remote.updatedAt === 'string' ? remote.updatedAt : '';
   const remoteIsNewer = remoteUpdated > localUpdated;
 
-  return normalizeRollover({
+  const merged = normalizeRollover({
     ...local,
     progress: mergedProgress,
     vocabKnowledge: mergedVocab,
@@ -186,6 +243,8 @@ export function mergeUserStateWithRemote(
         : local.settings,
     updatedAt: remoteIsNewer ? remoteUpdated : local.updatedAt,
   });
+  // Unverändert: dasselbe Objekt zurückgeben, sonst löst jeder Abgleich einen neuen Upload aus.
+  return stableStringify(merged) === stableStringify(localState) ? localState : merged;
 }
 
 export function subscribeCloudState(
@@ -195,17 +254,23 @@ export function subscribeCloudState(
   onReady?: () => void,
 ): Unsubscribe {
   readyUid = null;
+  cloudResetAt = '';
   const ref = doc(db, 'users', uid, 'apps', 'kanji-trainer');
   return onSnapshot(
     ref,
+    { includeMetadataChanges: true },
     (snap) => {
-      if (!snap.exists() && snap.metadata.fromCache) {
-        onStatus?.('offline');
+      const remote = snap.exists() ? (snap.data() as Partial<UserState>) : null;
+      if (snap.metadata.fromCache) {
+        readyUid = null;
+        onStatus?.(navigator.onLine === false ? 'offline' : 'syncing');
+        if (remote) onRemote(remote);
         return;
       }
-      onStatus?.('synced');
-      if (snap.exists()) {
-        onRemote(snap.data() as Partial<UserState>);
+      if (!snap.metadata.hasPendingWrites) onStatus?.('synced');
+      cloudResetAt = remote?.resetAt ?? '';
+      if (remote) {
+        onRemote(remote);
       }
       if (readyUid !== uid) {
         readyUid = uid;
@@ -227,11 +292,11 @@ async function pushNow(
 ): Promise<void> {
   try {
     onStatus?.('syncing');
-    await setDoc(
-      doc(db, 'users', uid, 'apps', 'kanji-trainer'),
-      buildKanjiCloudPayload(state),
-      { merge: true },
-    );
+    const ref = doc(db, 'users', uid, 'apps', 'kanji-trainer');
+    const payload = buildKanjiCloudPayload(state);
+    // Nach dem Zurücksetzen muss der alte Stand ersetzt statt ergänzt werden.
+    if ((state.resetAt ?? '') > cloudResetAt) await setDoc(ref, payload);
+    else await setDoc(ref, payload, { merge: true });
     onStatus?.('synced');
   } catch (err) {
     console.warn('Cloud sync push deferred/offline:', err);
@@ -253,9 +318,11 @@ export function scheduleCloudStatePush(
   onStatus?.('syncing');
   if (readyUid !== uid) return;
   cloudTimer = setTimeout(() => {
+    cloudTimer = null;
+    // Inzwischen offline: bleibt vorgemerkt, bis der Server wieder antwortet.
+    if (readyUid !== uid) return;
     const job = pendingPayload;
     pendingPayload = null;
-    cloudTimer = null;
     if (job) {
       void pushNow(job.uid, job.state, onStatus);
     }

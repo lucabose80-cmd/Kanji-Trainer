@@ -95,6 +95,8 @@ export interface UserState {
   readingProgress: Record<string, ReadingPassageProgress>;
   lastSyncedAt: string | null;
   updatedAt: string;
+  /** Letztes Zurücksetzen, gilt für Kanji- und Bunpou-Trainer gemeinsam; älterer Fortschritt zählt nicht mehr. */
+  resetAt?: string | null;
   settings: AppSettings;
 }
 

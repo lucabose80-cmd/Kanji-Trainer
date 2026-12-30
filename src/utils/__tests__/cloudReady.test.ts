@@ -6,8 +6,8 @@ vi.mock('../../firebase', () => ({ db: {} }));
 vi.mock('firebase/firestore', () => ({
   doc: (...path: unknown[]) => path,
   setDoc: (...args: unknown[]) => setDoc(...args),
-  onSnapshot: (_ref: unknown, cb: (snap: unknown) => void) => {
-    listener = cb;
+  onSnapshot: (...args: unknown[]) => {
+    listener = args.find((a) => typeof a === 'function') as typeof listener;
     return () => undefined;
   },
 }));
