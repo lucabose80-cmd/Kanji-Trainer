@@ -75,6 +75,21 @@ export function isKanjiWeak(p: KanjiProgress): boolean {
   return p.wrongCount > 0 && p.srsStage <= 2;
 }
 
+function toTime(iso: string | null): number {
+  return iso ? new Date(iso).getTime() : 0;
+}
+
+/** Fälliges zuerst, das am längsten Fällige ganz vorn; danach, was am längsten nicht geübt wurde. */
+export function compareReviewAge(a: KanjiProgress, b: KanjiProgress, now = Date.now()): number {
+  const aDue = isKanjiDue(a, now);
+  if (aDue !== isKanjiDue(b, now)) return aDue ? -1 : 1;
+  return (
+    (aDue ? toTime(a.nextDueAt) - toTime(b.nextDueAt) : 0) ||
+    toTime(a.lastPracticedAt) - toTime(b.lastPracticedAt) ||
+    a.srsStage - b.srsStage
+  );
+}
+
 export function getDueKanjiCount(
   allKanji: KanjiEntry[],
   progressMap: Record<string, KanjiProgress>,
@@ -191,39 +206,32 @@ export function buildKanjiSession(
     ];
   }
 
+  const byAge = (a: KanjiEntry, b: KanjiEntry) =>
+    compareReviewAge(getKanjiProgress(progressMap, a.char), getKanjiProgress(progressMap, b.char), now);
+  // Heute Geübtes, das noch nicht wieder fällig ist, gilt als erledigt: Nach einem Abbruch
+  // geht es mit den übrigen Kanji weiter statt mit denselben.
+  const today = getTodayKey(new Date(now));
+  const isDoneToday = (p: KanjiProgress) =>
+    !isKanjiDue(p, now) && !!p.lastPracticedAt && getTodayKey(new Date(p.lastPracticedAt)) === today;
+
   const weakOrDue = pool
     .filter((k) => {
       const p = getKanjiProgress(progressMap, k.char);
+      if (config.mode !== 'weak' && isDoneToday(p)) return false;
       return isKanjiDue(p, now) || isKanjiWeak(p);
     })
-    .sort((a, b) => {
-      const pa = getKanjiProgress(progressMap, a.char);
-      const pb = getKanjiProgress(progressMap, b.char);
-      const aDue = isKanjiDue(pa, now) ? 0 : 1;
-      const bDue = isKanjiDue(pb, now) ? 0 : 1;
-      if (aDue !== bDue) return aDue - bDue;
-      if (pa.srsStage !== pb.srsStage) return pa.srsStage - pb.srsStage;
-      const ta = pa.nextDueAt ? new Date(pa.nextDueAt).getTime() : 0;
-      const tb = pb.nextDueAt ? new Date(pb.nextDueAt).getTime() : 0;
-      return ta - tb;
-    });
+    .sort(byAge);
   const fresh = pool.filter((k) => {
     const p = getKanjiProgress(progressMap, k.char);
     return p.correctCount === 0 && p.wrongCount === 0 && !p.manualLearned;
   });
   const rest = pool
     .filter((k) => {
+      if (weakOrDue.includes(k)) return false;
       const p = getKanjiProgress(progressMap, k.char);
-      return !isKanjiWeak(p) && !isKanjiDue(p, now) && (p.correctCount > 0 || p.wrongCount > 0 || p.manualLearned);
+      return p.correctCount > 0 || p.wrongCount > 0 || p.manualLearned;
     })
-    .sort((a, b) => {
-      const pa = getKanjiProgress(progressMap, a.char);
-      const pb = getKanjiProgress(progressMap, b.char);
-      const ta = pa.lastPracticedAt ? new Date(pa.lastPracticedAt).getTime() : 0;
-      const tb = pb.lastPracticedAt ? new Date(pb.lastPracticedAt).getTime() : 0;
-      if (ta !== tb) return ta - tb;
-      return pa.srsStage - pb.srsStage;
-    });
+    .sort(byAge);
 
   const selected = config.checkLevel
     ? shuffle(pool).slice(0, count)

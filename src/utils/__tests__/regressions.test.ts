@@ -155,4 +155,30 @@ describe('Tages-Session: Fälliges zuerst', () => {
   it('wiederholt heute schon Geübtes nicht vor der Zeit', () => {
     expect(isKanjiDue(entry(new Date(2026, 11, 28, 10), new Date(2026, 11, 28, 22)))).toBe(false);
   });
+
+  it('fragt am längsten Fälliges zuerst ab, egal wie gut es sitzt', () => {
+    const chars = KANJI_LIST.filter((k) => k.level === 'N5').slice(0, 6).map((k) => k.char);
+    const progress = Object.fromEntries(
+      chars.map((c, i) => [c, entry(new Date(2026, 11, 1), new Date(2026, 11, 20 + i), { srsStage: 5 - i })]),
+    );
+    const cards = buildKanjiSession({ mode: 'daily', levelFilter: 'N5', count: 4 }, progress);
+    expect(cards.map((c) => c.char)).toEqual(chars.slice(0, 4));
+  });
+
+  it('macht nach einem Abbruch mit den übrigen Kanji weiter', () => {
+    const shaky = KANJI_LIST.filter((k) => k.level === 'N5').slice(0, 10).map((k) => k.char);
+    let state = createDefaultState();
+    state.progress = Object.fromEntries(
+      shaky.map((c) => [c, entry(new Date(2026, 11, 26), new Date(2026, 11, 30), { srsStage: 0, wrongCount: 1 })]),
+    );
+    const config = { mode: 'daily', levelFilter: 'N5', count: 10 } as const;
+    const done = buildKanjiSession(config, state.progress).slice(0, 5).map((c) => c.char);
+    done.forEach((c, i) => {
+      state = recordKanjiResult(state, c, i % 2 === 0);
+    });
+    expect(state.todayStats.answered).toBe(5);
+    const next = buildKanjiSession(config, state.progress).map((c) => c.char);
+    expect(next.slice(0, 5).sort()).toEqual(shaky.filter((c) => !done.includes(c)).sort());
+    expect(next.some((c) => done.includes(c))).toBe(false);
+  });
 });
