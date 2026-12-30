@@ -10,12 +10,16 @@ import {
   KanjiSessionCard,
   UserState,
 } from '../types/kanji';
+import { getMasteredInterval } from './masteredInterval';
 import { getAllKanjiReadings, normalizeReading } from './readingEvaluator';
 import { findSoundChanges, getPossibleSoundForms, getPracticeWords } from './soundChange';
 import { getTodayKey, getYesterdayKey } from './storage';
 
 const HOUR_MS = 60 * 60 * 1000;
-const INTERVAL_HOURS = [4, 12, 24, 72, 168, 336];
+const DAY_MS = 24 * HOUR_MS;
+const INTERVAL_HOURS = [4, 12, 24, 72, 168];
+/** Auf Stufe 5 wächst der Abstand mit jeder richtigen Wiederholung; ein Fehler beginnt wieder vorn. */
+const MASTERED_INTERVAL_DAYS = [14, 30, 60, 120];
 
 function shuffle<T>(items: T[]): T[] {
   const arr = [...items];
@@ -56,6 +60,12 @@ export function getLearnedKanjiArray(map: Record<string, KanjiProgress>): string
     .filter(([, prog]) => isKanjiLearned(prog))
     .map(([char]) => char)
     .sort();
+}
+
+/** Ein Wort ist so weit wie sein unsicherstes Kanji; ohne Kanji gibt es keine Stufe. */
+export function getWordStage(jp: string, map: Record<string, KanjiProgress>): number | null {
+  const chars = Array.from(jp).filter((c) => /\p{Script=Han}/u.test(c) && c !== '々');
+  return chars.length > 0 ? Math.min(...chars.map((c) => getKanjiProgress(map, c).srsStage)) : null;
 }
 
 /**
@@ -326,6 +336,12 @@ export function recordDailyActivity(state: UserState, isCorrect: boolean): UserS
   };
 }
 
+function getCorrectIntervalMs(prev: KanjiProgress, nextStage: number, now: number): number {
+  if (nextStage < 5) return INTERVAL_HOURS[nextStage] * HOUR_MS;
+  const previousMs = prev.srsStage >= 5 ? toTime(prev.nextDueAt) - toTime(prev.lastPracticedAt) : 0;
+  return getMasteredInterval(MASTERED_INTERVAL_DAYS, previousMs / DAY_MS, isKanjiDue(prev, now)) * DAY_MS;
+}
+
 export function recordKanjiResult(
   state: UserState,
   char: string,
@@ -336,7 +352,7 @@ export function recordKanjiResult(
   const nextStage = isCorrect
     ? Math.min(5, prev.srsStage + 1)
     : Math.max(0, prev.srsStage - 1);
-  const intervalHours = isCorrect ? INTERVAL_HOURS[nextStage] ?? 168 : 2;
+  const intervalMs = isCorrect ? getCorrectIntervalMs(prev, nextStage, now) : 2 * HOUR_MS;
 
   const updated: KanjiProgress = {
     ...prev,
@@ -344,7 +360,7 @@ export function recordKanjiResult(
     correctCount: prev.correctCount + (isCorrect ? 1 : 0),
     wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
     lastPracticedAt: new Date(now).toISOString(),
-    nextDueAt: new Date(now + intervalHours * HOUR_MS).toISOString(),
+    nextDueAt: new Date(now + intervalMs).toISOString(),
   };
 
   return {

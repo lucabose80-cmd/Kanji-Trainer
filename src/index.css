@@ -418,3 +418,6 @@ html:has(dialog[open]) {
   border: 1px solid var(--border);
   border-radius: 12px;
 }
+
+.stage-note { font-size: 0.7rem; font-weight: 700; line-height: 1.3; color: var(--ink-muted); text-align: right; white-space: nowrap; }
+.stage-note.full { color: var(--matcha); }

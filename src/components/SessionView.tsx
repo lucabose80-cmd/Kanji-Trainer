@@ -24,6 +24,7 @@ import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
 import { SoundChangeInfo } from './SoundChangeInfo';
 import { SpeakButton } from './SpeakButton';
+import { StageNote } from './StageNote';
 
 const TYPE_LABELS = {
   meaning: 'Bedeutung',
@@ -206,6 +207,7 @@ export function SessionView({
         <DailyExtraCard
           key={extra.id}
           extra={extra}
+          progressMap={progressMap}
           romajiEnabled={romajiEnabled}
           ttsSpeed={ttsSpeed}
           nextLabel={index + 1 >= total ? 'Ergebnis ansehen' : 'Weiter'}
@@ -436,7 +438,10 @@ export function SessionView({
         <div className="progress-track" style={{ flex: 1 }}>
           <div className="progress-fill" style={{ width: `${progressPct}%` }} />
         </div>
-        <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {total}</span>
+        <div style={{ textAlign: 'right' }}>
+          <span className="muted" style={{ fontWeight: 700, fontSize: '0.84rem' }}>{index + 1} / {total}</span>
+          <StageNote stage={kProg?.srsStage ?? 0} subject={kanji.char} />
+        </div>
       </div>
 
       <article className="card stack">

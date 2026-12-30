@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { LEVEL_LABELS } from '../data';
-import { TtsSpeed } from '../types/kanji';
+import { KanjiProgress, TtsSpeed } from '../types/kanji';
 import { DailyExtra, DailyExtraQuestion, VocabExtra } from '../utils/dailyExtras';
 import { isGeneratedPassage } from '../utils/readingGenerator';
 import { stopSpeaking } from '../utils/tts';
 import { ReadingExerciseCard } from './ReadingExerciseCard';
 import { SpeakButton } from './SpeakButton';
+import { WordStageNote } from './WordStageNote';
 
 interface DailyExtraCardProps {
   extra: DailyExtra;
+  progressMap: Record<string, KanjiProgress>;
   romajiEnabled: boolean;
   ttsSpeed: TtsSpeed;
   nextLabel: string;
@@ -20,8 +22,8 @@ interface DailyExtraCardProps {
 }
 
 /** Eine Übung aus „Lesen“ oder „Vokabeln“ in der Tages-Session. Für eine neue Übung `key` wechseln. */
-export function DailyExtraCard({ extra, romajiEnabled, onCompletePassage, ...props }: DailyExtraCardProps) {
-  if (extra.kind === 'vocab') return <VocabQuizCard extra={extra} {...props} />;
+export function DailyExtraCard({ extra, progressMap, romajiEnabled, onCompletePassage, ...props }: DailyExtraCardProps) {
+  if (extra.kind === 'vocab') return <VocabQuizCard extra={extra} progressMap={progressMap} {...props} />;
   const { passage } = extra.exercise;
   return (
     <ReadingExerciseCard
@@ -53,6 +55,7 @@ export function DailyExtraCard({ extra, romajiEnabled, onCompletePassage, ...pro
 
 function VocabQuizCard({
   extra,
+  progressMap,
   ttsSpeed,
   nextLabel,
   onAnswer,
@@ -84,9 +87,12 @@ function VocabQuizCard({
         const picked = answers[q.id];
         return (
           <div key={q.id} className="stack" style={{ gap: 8 }}>
-            <strong style={{ fontSize: '0.94rem' }}>
-              {qi + 1}. {q.promptDe}
-            </strong>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+              <strong style={{ fontSize: '0.94rem' }}>
+                {qi + 1}. {q.promptDe}
+              </strong>
+              <WordStageNote word={q.word.jp} progressMap={progressMap} />
+            </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <strong style={{ fontSize: '1.5rem' }}>{q.word.jp}</strong>
               {q.word.reading !== q.word.jp && <span className="muted">{q.word.reading}</span>}
