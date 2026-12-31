@@ -22,6 +22,7 @@ import { CatchUpSummary } from './CatchUpSummary';
 import { DailyExtraCard } from './DailyExtraCard';
 import { DrawingPad } from './DrawingPad';
 import { JapaneseInput } from './JapaneseInput';
+import { ReadingList } from './ReadingList';
 import { SoundChangeInfo } from './SoundChangeInfo';
 import { SpeakButton } from './SpeakButton';
 import { StageNote } from './StageNote';
@@ -390,14 +391,14 @@ export function SessionView({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '4px 8px' }}>
               <div className="eyebrow" style={{ flex: '1 0 100%' }}>Kun (allein)</div>
-              <div style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: '0.96rem' }}>{kanji.kunyomi.join('・') || '–'}</div>
+              <div style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: '0.96rem' }}><ReadingList readings={kanji.kunyomi} /></div>
               {kanji.kunyomi.length > 0 && (
                 <SpeakButton text={formatReadingsForTts(kanji.kunyomi)} speed={ttsSpeed} compact />
               )}
             </div>
             <div style={{ background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 10, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '4px 8px' }}>
               <div className="eyebrow" style={{ flex: '1 0 100%' }}>On (Komposita)</div>
-              <div style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: '0.96rem' }}>{kanji.onyomi.join('・') || '–'}</div>
+              <div style={{ flex: 1, minWidth: 0, fontWeight: 700, fontSize: '0.96rem' }}><ReadingList readings={kanji.onyomi} /></div>
               {kanji.onyomi.length > 0 && (
                 <SpeakButton text={formatReadingsForTts(kanji.onyomi)} speed={ttsSpeed} compact />
               )}
@@ -712,7 +713,7 @@ export function SessionView({
             </div>
             {feedback.note && <div style={{ fontSize: '0.88rem' }}>{feedback.note}</div>}
             <div style={{ fontSize: '0.88rem' }}>
-              <strong>{kanji.char}</strong> · {kanji.meaningDe.join(', ')} · On: {kanji.onyomi.join('・') || '–'} · Kun: {kanji.kunyomi.join('・') || '–'}
+              <strong>{kanji.char}</strong> · {kanji.meaningDe.join(', ')} · On: <ReadingList readings={kanji.onyomi} /> · Kun: <ReadingList readings={kanji.kunyomi} />
             </div>
             <div className="muted" style={{ color: 'var(--ink)', fontSize: '0.85rem' }}>{kanji.mnemonicDe}</div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
