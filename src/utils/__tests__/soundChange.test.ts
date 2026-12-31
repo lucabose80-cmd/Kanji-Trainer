@@ -44,10 +44,10 @@ describe('Lautwechsel in Zusammensetzungen', () => {
       const res = evaluateWrittenReadings(find(char), [...getAllKanjiReadings(find(char)), ...forms].join(' '));
       expect(res, char).toMatchObject({ ok: true, extra: [] });
     }
-    const only = evaluateWrittenReadings(find('百'), 'もも びゃく');
+    const only = evaluateWrittenReadings(find('百'), 'びゃく');
     expect(only).toMatchObject({ ok: false, missing: ['ヒャク'], extra: [] });
     expect(only.note).toContain('びゃく ist ひゃく mit Lautwechsel, etwa in 三百 (さんびゃく).');
-    expect(evaluateWrittenReadings(find('百'), 'もも ひゃく さん')).toMatchObject({ ok: false, extra: ['さん'], note: '' });
+    expect(evaluateWrittenReadings(find('百'), 'ひゃく さん')).toMatchObject({ ok: false, extra: ['さん'], note: '' });
   });
 
   it('bietet veränderte Formen nicht als falsche Auswahl an', () => {

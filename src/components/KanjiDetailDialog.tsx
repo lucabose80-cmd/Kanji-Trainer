@@ -5,6 +5,7 @@ import { KanjiEntry, TtsSpeed } from '../types/kanji';
 import { formatReadingsForTts, stopSpeaking } from '../utils/tts';
 import { DrawingPad } from './DrawingPad';
 import { ModalDialog } from './ModalDialog';
+import { ReadingList } from './ReadingList';
 import { SoundChangeInfo } from './SoundChangeInfo';
 import { SpeakButton } from './SpeakButton';
 
@@ -62,7 +63,7 @@ export function KanjiDetailDialog({
               <div style={{ minWidth: 0 }}>
                 <div className="stat-label">On’yomi</div>
                 <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 700, marginTop: 4 }}>
-                  {kanji.onyomi.length > 0 ? kanji.onyomi.join('・') : '–'}
+                  <ReadingList readings={kanji.onyomi} />
                 </div>
               </div>
               {kanji.onyomi.length > 0 && (
@@ -73,7 +74,7 @@ export function KanjiDetailDialog({
               <div style={{ minWidth: 0 }}>
                 <div className="stat-label">Kun’yomi</div>
                 <div style={{ fontFamily: 'var(--font-jp)', fontWeight: 700, marginTop: 4 }}>
-                  {kanji.kunyomi.length > 0 ? kanji.kunyomi.join('・') : '–'}
+                  <ReadingList readings={kanji.kunyomi} />
                 </div>
               </div>
               {kanji.kunyomi.length > 0 && (
