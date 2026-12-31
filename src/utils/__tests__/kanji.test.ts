@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { buildKanjiSession, getLearnedKanjiArray, isKanjiLearned } from '../kanjiSession';
 import { evaluateWordReading, evaluateWrittenReadings } from '../readingEvaluator';
+import { OTHER_VALID_READINGS } from '../../data/otherReadings';
 import { convertRomajiToHiragana } from '../romajiToKana';
 
 describe('Kanji curriculum integrity', () => {
@@ -210,5 +211,54 @@ describe('all_readings quiz', () => {
     expect(card.choices!.length).toBeGreaterThanOrEqual(6);
     const norms = card.choices!.map(normalizeReading);
     expect(new Set(norms).size).toBe(norms.length);
+  });
+});
+
+describe('Lesungen aus dem Alltag', () => {
+  const find = (char: string) => KANJI_LIST.find((k) => k.char === char)!;
+  const stem = (r: string) => normalizeReading(r.replace(/\(.*?\)/g, ''));
+
+  it.each([
+    ['上', 'のぼ(る)', '上る'],
+    ['下', 'お(りる)', '下りる'],
+    ['生', 'なま', '生ビール'],
+    ['空', 'す(く)', '空く'],
+    ['合', 'あい', '試合'],
+    ['混', 'こ(む)', '混む'],
+    ['嫌', 'ゲン', '機嫌'],
+    ['噌', 'ソ', '味噌'],
+  ])('fragt %s auch als %s ab, mit Beispielwort %s', (char, reading, word) => {
+    const kanji = find(char);
+    expect(getAllKanjiReadings(kanji)).toContain(reading);
+    expect(kanji.words.find((w) => w.jp === word)?.reading).toContain(stem(reading));
+  });
+
+  it.each([
+    ['百', 'もも'],
+    ['京', 'みやこ'],
+    ['勉', 'つとめる'],
+    ['勉', 'つと'],
+    ['猫', 'びょう'],
+    ['誰', 'すい'],
+  ])('verlangt bei %s das seltene %s nicht und wertet es nicht als Fehler', (char, rare) => {
+    const kanji = find(char);
+    const asked = getAllKanjiReadings(kanji);
+    expect(asked.flatMap((r) => [normalizeReading(r), stem(r)])).not.toContain(rare);
+    const res = evaluateWrittenReadings(kanji, [rare, ...asked].join(' '));
+    expect(res).toMatchObject({ ok: true, extra: [] });
+    expect(res.note).toContain(`${rare} gibt es auch`);
+  });
+
+  it('führt keine Lesung zugleich als gefragt und als nicht gefragt', () => {
+    for (const [char, other] of Object.entries(OTHER_VALID_READINGS)) {
+      const asked = getAllKanjiReadings(find(char)).map(normalizeReading);
+      expect(other.filter((r) => asked.includes(r)), char).toEqual([]);
+    }
+  });
+
+  it('nimmt bei gleich geschriebenen Wörtern beide Lesungen an', () => {
+    for (const [char, jp, input] of [['空', '空く', 'あく'], ['皆', '皆', 'みんな']]) {
+      expect(evaluateWordReading(find(char).words.find((w) => w.jp === jp)!, input).ok, jp).toBe(true);
+    }
   });
 });

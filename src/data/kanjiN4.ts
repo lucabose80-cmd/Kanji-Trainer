@@ -32,7 +32,7 @@ export function hydrate(level: KanjiLevel, rows: RawKanji[]): KanjiEntry[] {
 }
 
 export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
-  ['勉', 'actions', 'Anstrengung|Lernen', 'ベン', 'つと(める)', 10, 'Kraft (力) für das Ziel einsetzen.', '勉強:べんきょう:Lernen'],
+  ['勉', 'actions', 'Anstrengung|Lernen', 'ベン', '', 10, 'Kraft (力) für das Ziel einsetzen.', '勉強:べんきょう:Lernen'],
   ['強', 'basics', 'Stark|Intensiv', 'キョウ|ゴウ', 'つよ(い)', 11, 'Ein Bogen (弓) macht stark.', '勉強:べんきょう:Lernen;強い:つよい:stark'],
   ['働', 'actions', 'Arbeiten', 'ドウ', 'はたら(く)', 13, 'Ein Mensch (亻) in Bewegung (動).', '働く:はたらく:arbeiten;労働:ろうどう:Arbeit'],
   ['仕', 'society', 'Dienen|Arbeit', 'シ', 'つか(える)', 5, 'Ein Mensch (亻) steht bereit (士).', '仕事:しごと:Arbeit;仕方:しかた:Art und Weise'],
@@ -53,10 +53,10 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['思', 'actions', 'Denken|Meinen', 'シ', 'おも(う)', 9, 'Ein Feld (田) über dem Herzen (心).', '思う:おもう:denken;思い出:おもいで:Erinnerung'],
   ['考', 'actions', 'Nachdenken', 'コウ', 'かんが(える)', 6, 'Weise nachdenken.', '考える:かんがえる:nachdenken;考え:かんがえ:Idee'],
   ['知', 'actions', 'Wissen|Kennen', 'チ', 'し(る)', 8, 'Mit einem Pfeil (矢) direkt treffen, was der Mund (口) fragt.', '知る:しる:wissen;知り合い:しりあい:Bekannter'],
-  ['教', 'actions', 'Lehren|Unterrichten', 'キョウ', 'おし(える)', 11, 'Wissen weitergeben.', '教える:おしえる:lehren;教室:きょうしつ:Klassenzimmer'],
+  ['教', 'actions', 'Lehren|Unterrichten', 'キョウ', 'おし(える)|おそ(わる)', 11, 'Wissen weitergeben.', '教える:おしえる:lehren;教室:きょうしつ:Klassenzimmer;教わる:おそわる:beigebracht bekommen'],
   ['習', 'actions', 'Üben|Lernen', 'シュウ', 'なら(う)', 11, 'Junge Vögel üben mit ihren Flügeln (羽).', '習う:ならう:lernen;練習:れんしゅう:Übung'],
   ['漢', 'society', 'Han|Chinesisch', 'カン', '', 13, 'Fluss (氵) der Han-Dynastie.', '漢字:かんじ:Kanji'],
-  ['字', 'society', 'Zeichen|Buchstabe', 'ジ', 'あざ', 6, 'Ein Kind (子) unter dem Dach (宀) lernt Zeichen.', '漢字:かんじ:Kanji;文字:もじ:Schriftzeichen'],
+  ['字', 'society', 'Zeichen|Buchstabe', 'ジ', '', 6, 'Ein Kind (子) unter dem Dach (宀) lernt Zeichen.', '漢字:かんじ:Kanji;文字:もじ:Schriftzeichen'],
   ['試', 'actions', 'Testen|Probieren', 'シ', 'ため(す)|こころ(みる)', 13, 'Worte (言) auf die Probe stellen.', '試験:しけん:Prüfung;試す:ためす:probieren'],
   ['験', 'actions', 'Prüfung|Erfahrung', 'ケン', '', 18, 'Ein Pferd (馬) prüft seine Kraft.', '試験:しけん:Prüfung;経験:けいけん:Erfahrung'],
   ['写', 'actions', 'Kopieren|Foto', 'シャ', 'うつ(す)', 5, 'Ein Bild abbilden.', '写真:しゃしん:Foto;写す:うつす:kopieren'],
@@ -92,8 +92,8 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['夏', 'nature', 'Sommer', 'カ', 'なつ', 10, 'Große Hitze im Sommer.', '夏:なつ:Sommer;夏休み:なつやすみ:Sommerferien'],
   ['秋', 'nature', 'Herbst', 'シュウ', 'あき', 9, 'Getreide (禾) und Herbstfeuer (火).', '秋:あき:Herbst'],
   ['冬', 'nature', 'Winter', 'トウ', 'ふゆ', 5, 'Eis (冫) am Ende des Jahres.', '冬:ふゆ:Winter'],
-  ['風', 'nature', 'Wind', 'フウ', 'かぜ', 9, 'Luft weht durch das Fenster.', '風:かぜ:Wind;台風:たいふう:Taifun'],
-  ['空', 'nature', 'Himmel|Leer', 'クウ', 'そら|から', 8, 'Weiter offener Raum nach oben.', '空:そら:Himmel;空港:くうこう:Flughafen'],
+  ['風', 'nature', 'Wind', 'フウ', 'かぜ|ふ', 9, 'Luft weht durch das Fenster.', '風:かぜ:Wind;台風:たいふう:Taifun;お風呂:おふろ:Bad / Badewanne'],
+  ['空', 'nature', 'Himmel|Leer', 'クウ', 'そら|から|あ(く)|す(く)', 8, 'Weiter offener Raum nach oben.', '空:そら:Himmel;空港:くうこう:Flughafen;空く:すく:leer werden;空き缶:あきかん:leere Dose'],
   ['海', 'nature', 'Meer', 'カイ', 'うみ', 9, 'Jedes (毎) Wasser (氵) fließt ins Meer.', '海:うみ:Meer;海外:かいがい:Übersee'],
   ['山', 'nature', 'Berg', 'サン', 'やま', 3, 'Drei Berggipfel.', '山:やま:Berg;富士山:ふじさん:Mount Fuji'],
   ['川', 'nature', 'Fluss', 'セン', 'かわ', 3, 'Drei fließende Wasserlinien.', '川:かわ:Fluss'],
@@ -111,7 +111,7 @@ export const KANJI_N4: KanjiEntry[] = hydrate('N4', [
   ['県', 'society', 'Präfektur', 'ケン', '', 9, 'Das Auge (目) des Beamten wacht über die ganze Präfektur.', '県:けん:Präfektur'],
   ['低', 'basics', 'Niedrig|Tief', 'テイ', 'ひく(い)', 7, 'Ein Mensch (亻) bückt sich bis zum Boden (一).', '低い:ひくい:niedrig'],
   ['区', 'society', 'Bezirk|Stadtteil', 'ク', '', 4, 'Ein abgesteckter Kasten auf dem Stadtplan: der Bezirk.', '区:く:Stadtbezirk'],
-  ['門', 'society', 'Tor', 'モン', 'かど', 8, 'Zwei Torflügel stehen einander gegenüber.', '門:もん:Tor;校門:こうもん:Schultor'],
+  ['門', 'society', 'Tor', 'モン', '', 8, 'Zwei Torflügel stehen einander gegenüber.', '門:もん:Tor;校門:こうもん:Schultor'],
 ]);
 
 /** Useful everyday kanji beyond the usual N4 lists. */
@@ -119,11 +119,11 @@ export const KANJI_BEYOND_N4: KanjiEntry[] = hydrate('Extra', [
   ['寝', 'actions', 'Schlafen', 'シン', 'ね(る)', 13, 'Unter einem Dach im Bett liegen.', '寝る:ねる:schlafen;昼寝:ひるね:Mittagsschlaf'],
   ['降', 'actions', 'Aussteigen|Fallen', 'コウ', 'お(りる)|ふ(る)', 10, 'Stufen hinabsteigen.', '降りる:おりる:aussteigen;降る:ふる:fallen/regnen'],
   ['忘', 'actions', 'Vergessen', 'ボウ', 'わす(れる)', 7, 'Verloren (亡) aus dem Herzen (心).', '忘れる:わすれる:vergessen;忘れ物:わすれもの:Vergessenes'],
-  ['覚', 'actions', 'Merken|Erinnern', 'カク', 'おぼ(える)', 12, 'Mit klarem Blick (見) lernen.', '覚える:おぼえる:sich merken;感覚:かんかく:Gefühl'],
+  ['覚', 'actions', 'Merken|Erinnern', 'カク', 'おぼ(える)|さ(める)', 12, 'Mit klarem Blick (見) lernen.', '覚える:おぼえる:sich merken;感覚:かんかく:Gefühl;覚める:さめる:wach werden'],
   ['練', 'actions', 'Trainieren|Feilen', 'レン', 'ね(る)', 14, 'Fäden (糸) geduldig zu Seide verarbeiten.', '練習:れんしゅう:Übung;訓練:くんれん:Training'],
   ['静', 'basics', 'Ruhig|Still', 'セイ|ジョウ', 'しず(か)', 14, 'Blaugrün (青) im Frieden.', '静か:しずか:ruhig'],
   ['忙', 'basics', 'Beschäftigt', 'ボウ', 'いそが(しい)', 6, 'Herz (忄) verliert Zeit (亡).', '忙しい:いそがしい:beschäftigt'],
   ['難', 'basics', 'Schwer|Schwierig', 'ナン', 'むずか(しい)', 18, 'Viele Striche machen es schwierig.', '難しい:むずかしい:schwer'],
-  ['優', 'basics', 'Sanft|Nett', 'ユウ', 'やさ(しい)', 17, 'Ein gütiger Mensch (亻).', '優しい:やさしい:nett/sanft'],
+  ['優', 'basics', 'Sanft|Nett', 'ユウ', 'やさ(しい)|すぐ(れる)', 17, 'Ein gütiger Mensch (亻).', '優しい:やさしい:nett/sanft;優れる:すぐれる:hervorragend sein'],
   ['暖', 'nature', 'Warm', 'ダン', 'あたた(かい)', 13, 'Sonne (日) wärmt die Hände.', '暖かい:あたたかい:warm'],
 ]);

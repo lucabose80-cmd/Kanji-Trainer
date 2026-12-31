@@ -299,7 +299,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "コウ"
     ],
     "kunyomi": [
-      "まじ(わる)"
+      "まじ(わる)",
+      "か(わす)"
     ],
     "strokes": 6,
     "mnemonicDe": "Merke dir „Kreuzen“ über 交番 (こうばん, Polizeiposten) und 交通 (こうつう).",
@@ -318,6 +319,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "交換",
         "reading": "こうかん",
         "de": "Umtausch / Austausch"
+      },
+      {
+        "jp": "交わす",
+        "reading": "かわす",
+        "de": "austauschen (Worte, Blicke)"
       }
     ]
   },
@@ -360,7 +366,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Ersatz"
     ],
     "onyomi": [
-      "ダイ"
+      "ダイ",
+      "タイ"
     ],
     "kunyomi": [
       "か(わる)"
@@ -382,6 +389,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "お代わり",
         "reading": "おかわり",
         "de": "Nachschlag"
+      },
+      {
+        "jp": "交代",
+        "reading": "こうたい",
+        "de": "Ablösung / Schichtwechsel"
       }
     ]
   },
@@ -963,7 +975,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ゼン"
     ],
     "kunyomi": [
-      "すべ(て)"
+      "すべ(て)",
+      "まった(く)"
     ],
     "strokes": 6,
     "mnemonicDe": "Merke dir „Ganz“ über 安全 (あんぜん, sicher) und 全然 (ぜんぜん).",
@@ -982,6 +995,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "全部",
         "reading": "ぜんぶ",
         "de": "alles / vollständig"
+      },
+      {
+        "jp": "全く",
+        "reading": "まったく",
+        "de": "ganz und gar"
       }
     ]
   },
@@ -1098,7 +1116,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "レイ"
     ],
     "kunyomi": [
-      "つめ(たい)"
+      "つめ(たい)",
+      "さ(める)"
     ],
     "strokes": 7,
     "mnemonicDe": "Merke dir „Kalt“ über 冷たい (つめたい, kalt (Getränk)) und 冷蔵庫 (れいぞうこ).",
@@ -1117,6 +1136,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "冷やす",
         "reading": "ひやす",
         "de": "kühlen"
+      },
+      {
+        "jp": "冷める",
+        "reading": "さめる",
+        "de": "abkühlen (Essen, Tee)"
       }
     ]
   },
@@ -1316,7 +1340,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [
       "わ(る)",
-      "わ(れる)"
+      "わ(れる)",
+      "さ(く)"
     ],
     "strokes": 12,
     "mnemonicDe": "Merke dir „Teilen“ über 割引 (わりびき, Rabatt) und 割る (わる).",
@@ -1335,6 +1360,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "割れる",
         "reading": "われる",
         "de": "zerbrechen (Glas, intr.)"
+      },
+      {
+        "jp": "割く",
+        "reading": "さく",
+        "de": "erübrigen (Zeit)"
       }
     ]
   },
@@ -1653,7 +1683,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "キ"
     ],
     "kunyomi": [
-      "あぶ(ない)"
+      "あぶ(ない)",
+      "あや(うい)"
     ],
     "strokes": 6,
     "mnemonicDe": "Merke dir „Gefährlich“ im Alltagswort 危険 (きけん, gefährlich).",
@@ -1662,6 +1693,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "危険",
         "reading": "きけん",
         "de": "gefährlich"
+      },
+      {
+        "jp": "危うく",
+        "reading": "あやうく",
+        "de": "um ein Haar / beinahe"
       }
     ]
   },
@@ -1963,9 +1999,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Schimpfen"
     ],
-    "onyomi": [
-      "シツ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "しか(る)"
     ],
@@ -2093,9 +2127,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "onyomi": [
       "カク"
     ],
-    "kunyomi": [
-      "おのおの"
-    ],
+    "kunyomi": [],
     "strokes": 6,
     "mnemonicDe": "Merke dir „Jeder“ im Alltagswort 各駅停車 (かくえきていしゃ, Bummelzug (jeder Halt)).",
     "words": [
@@ -2118,7 +2150,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ゴウ"
     ],
     "kunyomi": [
-      "あ(う)"
+      "あ(う)",
+      "あい"
     ],
     "strokes": 6,
     "mnemonicDe": "Der Deckel passt genau auf die Öffnung (口).",
@@ -2137,6 +2170,16 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "間に合う",
         "reading": "まにあう",
         "de": "rechtzeitig ankommen"
+      },
+      {
+        "jp": "試合",
+        "reading": "しあい",
+        "de": "Wettkampf / Spiel"
+      },
+      {
+        "jp": "場合",
+        "reading": "ばあい",
+        "de": "Fall / Situation"
       }
     ]
   },
@@ -2388,9 +2431,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Blühen"
     ],
-    "onyomi": [
-      "ショウ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "さ(く)"
     ],
@@ -2411,9 +2452,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Husten"
     ],
-    "onyomi": [
-      "ガイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "せき"
     ],
@@ -2579,7 +2618,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Miso (in 味噌)"
     ],
     "onyomi": [
-      "ソウ"
+      "ソ"
     ],
     "kunyomi": [],
     "strokes": 14,
@@ -2890,7 +2929,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ゾウ"
     ],
     "kunyomi": [
-      "ふ(える)"
+      "ふ(える)",
+      "ま(す)"
     ],
     "strokes": 14,
     "mnemonicDe": "Merke dir „Zunehmen“ über 増える (ふえる, zunehmen) und 増やす (ふやす).",
@@ -2904,6 +2944,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "増やす",
         "reading": "ふやす",
         "de": "erhöhen / vermehren"
+      },
+      {
+        "jp": "増す",
+        "reading": "ます",
+        "de": "zunehmen / stärker werden"
       }
     ]
   },
@@ -3069,9 +3114,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Abend"
     ],
-    "onyomi": [
-      "セキ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "ゆう"
     ],
@@ -3236,7 +3279,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "コウ"
     ],
     "kunyomi": [
-      "す(き)"
+      "す(き)",
+      "この(む)"
     ],
     "strokes": 6,
     "mnemonicDe": "Eine Frau (女) und ihr Kind (子) mögen sich.",
@@ -3245,6 +3289,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "好き",
         "reading": "すき",
         "de": "mögen"
+      },
+      {
+        "jp": "好む",
+        "reading": "このむ",
+        "de": "bevorzugen"
       }
     ]
   },
@@ -3306,9 +3355,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Tochter"
     ],
-    "onyomi": [
-      "ジョウ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "むすめ"
     ],
@@ -3384,10 +3431,12 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Nicht mögen"
     ],
     "onyomi": [
-      "ケン"
+      "ケン",
+      "ゲン"
     ],
     "kunyomi": [
-      "きら(い)"
+      "きら(い)",
+      "いや"
     ],
     "strokes": 13,
     "mnemonicDe": "Merke dir „Nicht mögen“ im Alltagswort 嫌い (きらい, nicht mögen).",
@@ -3396,6 +3445,16 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "嫌い",
         "reading": "きらい",
         "de": "nicht mögen"
+      },
+      {
+        "jp": "嫌",
+        "reading": "いや",
+        "de": "unangenehm"
+      },
+      {
+        "jp": "機嫌",
+        "reading": "きげん",
+        "de": "Laune"
       }
     ]
   },
@@ -3407,9 +3466,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Froh",
       "Glücklich"
     ],
-    "onyomi": [
-      "キ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "うれ(しい)"
     ],
@@ -3530,9 +3587,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "onyomi": [
       "シツ"
     ],
-    "kunyomi": [
-      "むろ"
-    ],
+    "kunyomi": [],
     "strokes": 9,
     "mnemonicDe": "Unter dem Dach (宀) angekommen (至): im Zimmer.",
     "words": [
@@ -3603,8 +3658,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Reichtum"
     ],
     "onyomi": [
-      "フ",
-      "フウ"
+      "フ"
     ],
     "kunyomi": [
       "と(む)"
@@ -3840,9 +3894,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Liefern",
       "Ankommen"
     ],
-    "onyomi": [
-      "カイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "とど(ける)",
       "とど(く)"
@@ -4344,8 +4396,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Lager"
     ],
     "onyomi": [
-      "コ",
-      "ク"
+      "コ"
     ],
     "kunyomi": [],
     "strokes": 10,
@@ -4575,7 +4626,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ダン"
     ],
     "kunyomi": [
-      "ひ(く)"
+      "ひ(く)",
+      "はず(む)"
     ],
     "strokes": 12,
     "mnemonicDe": "Merke dir „Spielen (Instrument)“ im Alltagswort 弾く (ひく, spielen (Instrument)).",
@@ -4584,6 +4636,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "弾く",
         "reading": "ひく",
         "de": "spielen (Instrument)"
+      },
+      {
+        "jp": "弾む",
+        "reading": "はずむ",
+        "de": "gut springen / lebhaft werden"
       }
     ]
   },
@@ -5242,7 +5299,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ガ"
     ],
     "kunyomi": [
-      "われ"
+      "われ",
+      "わ(が)"
     ],
     "strokes": 7,
     "mnemonicDe": "Merke dir „Ich“ im Alltagswort 怪我 (けが, Verletzung).",
@@ -5251,6 +5309,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "怪我",
         "reading": "けが",
         "de": "Verletzung"
+      },
+      {
+        "jp": "我が家",
+        "reading": "わがや",
+        "de": "unser Zuhause"
       }
     ]
   },
@@ -5261,9 +5324,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Zurückkehren"
     ],
-    "onyomi": [
-      "レイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "もど(る)",
       "もど(す)"
@@ -5662,9 +5723,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Aufhängen",
       "Kosten"
     ],
-    "onyomi": [
-      "カイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "か(ける)",
       "か(かる)"
@@ -5718,9 +5777,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "onyomi": [
       "セツ"
     ],
-    "kunyomi": [
-      "つ(ぐ)"
-    ],
+    "kunyomi": [],
     "strokes": 11,
     "mnemonicDe": "Merke dir „Verbinden“ im Alltagswort 面接 (めんせつ, Vorstellungsgespräch).",
     "words": [
@@ -5741,9 +5798,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "onyomi": [
       "テイ"
     ],
-    "kunyomi": [
-      "さ(げる)"
-    ],
+    "kunyomi": [],
     "strokes": 12,
     "mnemonicDe": "Merke dir „Einreichen“ über 提出 (ていしゅつ, Einreichung) und 提出する (ていしゅつする).",
     "words": [
@@ -5872,12 +5927,9 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Regierung"
     ],
     "onyomi": [
-      "セイ",
-      "ショウ"
+      "セイ"
     ],
-    "kunyomi": [
-      "まつりごと"
-    ],
+    "kunyomi": [],
     "strokes": 9,
     "mnemonicDe": "Merke dir „Politik“ im Alltagswort 政治 (せいじ, Politik).",
     "words": [
@@ -6141,7 +6193,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ミョウ"
     ],
     "kunyomi": [
-      "あか(るい)"
+      "あか(るい)",
+      "あ(ける)"
     ],
     "strokes": 8,
     "mnemonicDe": "Sonne (日) und Mond (月) zusammen: hell.",
@@ -6160,6 +6213,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "説明会",
         "reading": "せつめいかい",
         "de": "Infoveranstaltung"
+      },
+      {
+        "jp": "明ける",
+        "reading": "あける",
+        "de": "anbrechen (Tag, neues Jahr)"
       }
     ]
   },
@@ -6487,9 +6545,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Schreibtisch"
     ],
-    "onyomi": [
-      "キ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "つくえ"
     ],
@@ -6556,9 +6612,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Kopfkissen"
     ],
-    "onyomi": [
-      "チン"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "まくら"
     ],
@@ -7558,9 +7612,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Flach",
       "Seicht"
     ],
-    "onyomi": [
-      "セン"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "あさ(い)"
     ],
@@ -7714,7 +7766,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     ],
     "kunyomi": [
       "ま(ざる)",
-      "ま(ぜる)"
+      "ま(ぜる)",
+      "こ(む)"
     ],
     "strokes": 11,
     "mnemonicDe": "Merke dir „Mischen“ im Alltagswort 混ぜる (まぜる, mischen / umrühren).",
@@ -7723,6 +7776,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "混ぜる",
         "reading": "まぜる",
         "de": "mischen / umrühren"
+      },
+      {
+        "jp": "混む",
+        "reading": "こむ",
+        "de": "überfüllt sein (Zug, Laden)"
       }
     ]
   },
@@ -7735,8 +7793,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Wirtschaft"
     ],
     "onyomi": [
-      "サイ",
-      "セイ"
+      "サイ"
     ],
     "kunyomi": [
       "す(む)"
@@ -8015,9 +8072,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Nass werden"
     ],
-    "onyomi": [
-      "ジュ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "ぬ(れる)"
     ],
@@ -8214,9 +8269,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Kochen",
       "Schmoren"
     ],
-    "onyomi": [
-      "シャ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "に(る)"
     ],
@@ -8484,9 +8537,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Katze"
     ],
-    "onyomi": [
-      "ビョウ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "ねこ"
     ],
@@ -9023,8 +9074,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Weiß"
     ],
     "onyomi": [
-      "ハク",
-      "ビャク"
+      "ハク"
     ],
     "kunyomi": [
       "しろ(い)"
@@ -9051,9 +9101,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Teller"
     ],
-    "onyomi": [
-      "ベイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "さら"
     ],
@@ -9131,7 +9179,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ジキ"
     ],
     "kunyomi": [
-      "なお(す)"
+      "なお(す)",
+      "ただ(ちに)"
     ],
     "strokes": 8,
     "mnemonicDe": "Merke dir „Reparieren“ im Alltagswort 直す (なおす, reparieren / korrigieren).",
@@ -9140,6 +9189,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "直す",
         "reading": "なおす",
         "de": "reparieren / korrigieren"
+      },
+      {
+        "jp": "直ちに",
+        "reading": "ただちに",
+        "de": "unverzüglich"
       }
     ]
   },
@@ -9607,9 +9661,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "onyomi": [
       "キュウ"
     ],
-    "kunyomi": [
-      "きわ(める)"
-    ],
+    "kunyomi": [],
     "strokes": 7,
     "mnemonicDe": "Neun (九) Gänge tief in die Höhle (穴) hinein: forschen.",
     "words": [
@@ -9650,9 +9702,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Bambus"
     ],
-    "onyomi": [
-      "チク"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "たけ"
     ],
@@ -9677,7 +9727,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ショウ"
     ],
     "kunyomi": [
-      "わら(う)"
+      "わら(う)",
+      "え"
     ],
     "strokes": 10,
     "mnemonicDe": "Merke dir „Lachen“ im Alltagswort 笑う (わらう, lachen).",
@@ -9686,6 +9737,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "笑う",
         "reading": "わらう",
         "de": "lachen"
+      },
+      {
+        "jp": "笑顔",
+        "reading": "えがお",
+        "de": "lächelndes Gesicht"
       }
     ]
   },
@@ -9766,9 +9822,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Kiste",
       "Schachtel"
     ],
-    "onyomi": [
-      "ソウ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "はこ"
     ],
@@ -9794,9 +9848,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Essstäbchen"
     ],
-    "onyomi": [
-      "チョ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "はし"
     ],
@@ -9970,8 +10022,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Karmesin"
     ],
     "onyomi": [
-      "コウ",
-      "ク"
+      "コウ"
     ],
     "kunyomi": [
       "べに"
@@ -10164,7 +10215,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ケイ"
     ],
     "kunyomi": [
-      "へ(る)"
+      "へ(る)",
+      "た(つ)"
     ],
     "strokes": 11,
     "mnemonicDe": "Merke dir „Erfahrung“ über 経験 (けいけん, Erfahrung) und 経済 (けいざい).",
@@ -10178,6 +10230,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "経済",
         "reading": "けいざい",
         "de": "Wirtschaft"
+      },
+      {
+        "jp": "経つ",
+        "reading": "たつ",
+        "de": "vergehen (Zeit)"
       }
     ]
   },
@@ -10488,9 +10545,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Neidisch"
     ],
-    "onyomi": [
-      "セン"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "うらや(ましい)"
     ],
@@ -10511,9 +10566,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Ohr"
     ],
-    "onyomi": [
-      "ジ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "みみ"
     ],
@@ -10534,9 +10587,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Schulter"
     ],
-    "onyomi": [
-      "ケン"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "かた"
     ],
@@ -10790,7 +10841,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "セン"
     ],
     "kunyomi": [
-      "ふね"
+      "ふね",
+      "ふな"
     ],
     "strokes": 11,
     "mnemonicDe": "Merke dir „Schiff“ im Alltagswort 船 (ふね, Schiff).",
@@ -10799,6 +10851,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "船",
         "reading": "ふね",
         "de": "Schiff"
+      },
+      {
+        "jp": "船便",
+        "reading": "ふなびん",
+        "de": "Seepost"
       }
     ]
   },
@@ -11357,7 +11414,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ショク"
     ],
     "kunyomi": [
-      "さわ(る)"
+      "さわ(る)",
+      "ふ(れる)"
     ],
     "strokes": 13,
     "mnemonicDe": "Merke dir „Berühren“ im Alltagswort 触る (さわる, berühren).",
@@ -11366,6 +11424,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "触る",
         "reading": "さわる",
         "de": "berühren"
+      },
+      {
+        "jp": "触れる",
+        "reading": "ふれる",
+        "de": "in Berührung kommen / erwähnen"
       }
     ]
   },
@@ -11657,9 +11720,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Wer"
     ],
-    "onyomi": [
-      "スイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "だれ"
     ],
@@ -11731,9 +11792,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Aufgeben"
     ],
-    "onyomi": [
-      "テイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "あきら(める)"
     ],
@@ -11884,9 +11943,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Muschel"
     ],
-    "onyomi": [
-      "バイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "かい"
     ],
@@ -12007,9 +12064,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Aufkleben"
     ],
-    "onyomi": [
-      "チョウ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "は(る)"
     ],
@@ -12373,7 +12428,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "シン"
     ],
     "kunyomi": [
-      "から(い)"
+      "から(い)",
+      "つら(い)"
     ],
     "strokes": 7,
     "mnemonicDe": "Merke dir „Scharf“ im Alltagswort 辛い (からい, scharf).",
@@ -12382,6 +12438,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "辛い",
         "reading": "からい",
         "de": "scharf"
+      },
+      {
+        "jp": "辛い思い",
+        "reading": "つらいおもい",
+        "de": "schmerzliche Erfahrung"
       }
     ]
   },
@@ -12506,7 +12567,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "タイ"
     ],
     "kunyomi": [
-      "しりぞ(く)"
+      "しりぞ(く)",
+      "ど(く)"
     ],
     "strokes": 9,
     "mnemonicDe": "Merke dir „Zurückziehen“ über 退院 (たいいん, Entlassung (Klinik)) und 退院する (たいいんする).",
@@ -12520,6 +12582,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "退院する",
         "reading": "たいいんする",
         "de": "aus dem Krankenhaus entlassen werden"
+      },
+      {
+        "jp": "退く",
+        "reading": "どく",
+        "de": "zur Seite gehen"
       }
     ]
   },
@@ -12559,7 +12626,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "トウ"
     ],
     "kunyomi": [
-      "に(げる)"
+      "に(げる)",
+      "のが(す)"
     ],
     "strokes": 9,
     "mnemonicDe": "Merke dir „Fliehen“ im Alltagswort 逃げる (にげる, fliehen / weglaufen).",
@@ -12568,6 +12636,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "逃げる",
         "reading": "にげる",
         "de": "fliehen / weglaufen"
+      },
+      {
+        "jp": "逃す",
+        "reading": "のがす",
+        "de": "verpassen (Chance)"
       }
     ]
   },
@@ -13029,7 +13102,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "シュ"
     ],
     "kunyomi": [
-      "さけ"
+      "さけ",
+      "さか"
     ],
     "strokes": 10,
     "mnemonicDe": "Merke dir „Alkohol“ im Alltagswort お酒 (おさけ, Alkohol / Sake).",
@@ -13038,6 +13112,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "お酒",
         "reading": "おさけ",
         "de": "Alkohol / Sake"
+      },
+      {
+        "jp": "酒屋",
+        "reading": "さかや",
+        "de": "Spirituosenladen"
       }
     ]
   },
@@ -13098,7 +13177,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "チョウ"
     ],
     "kunyomi": [
-      "おも(い)"
+      "おも(い)",
+      "かさ(ねる)"
     ],
     "strokes": 9,
     "mnemonicDe": "Tausend (千) Dörfer (里) aufeinander: schwer.",
@@ -13112,6 +13192,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "体重",
         "reading": "たいじゅう",
         "de": "Körpergewicht"
+      },
+      {
+        "jp": "重ねる",
+        "reading": "かさねる",
+        "de": "aufeinanderlegen / stapeln"
       }
     ]
   },
@@ -13123,9 +13208,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Wechselgeld",
       "Angeln"
     ],
-    "onyomi": [
-      "チョウ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "つ(る)"
     ],
@@ -13218,9 +13301,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Topf",
       "Eintopf"
     ],
-    "onyomi": [
-      "カ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "なべ"
     ],
@@ -13331,7 +13412,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ヘイ"
     ],
     "kunyomi": [
-      "し(める)"
+      "し(める)",
+      "と(じる)"
     ],
     "strokes": 11,
     "mnemonicDe": "Ein Balken (才) verriegelt das Tor (門): geschlossen.",
@@ -13345,6 +13427,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "閉まる",
         "reading": "しまる",
         "de": "sich schließen"
+      },
+      {
+        "jp": "閉じる",
+        "reading": "とじる",
+        "de": "schließen (Buch, Augen)"
       }
     ]
   },
@@ -13389,7 +13476,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "カン"
     ],
     "kunyomi": [
-      "せき"
+      "せき",
+      "かか(わる)"
     ],
     "strokes": 14,
     "mnemonicDe": "Merke dir „Verbindung“ im Alltagswort 玄関 (げんかん, Eingang / Flur).",
@@ -13398,6 +13486,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "玄関",
         "reading": "げんかん",
         "de": "Eingang / Flur"
+      },
+      {
+        "jp": "関わる",
+        "reading": "かかわる",
+        "de": "zu tun haben mit"
       }
     ]
   },
@@ -13683,8 +13776,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Blau"
     ],
     "onyomi": [
-      "セイ",
-      "ショウ"
+      "セイ"
     ],
     "kunyomi": [
       "あお(い)"
@@ -13740,9 +13832,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
     "meaningDe": [
       "Schuhe"
     ],
-    "onyomi": [
-      "カ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "くつ"
     ],
@@ -13819,7 +13909,8 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "ライ"
     ],
     "kunyomi": [
-      "たの(む)"
+      "たの(む)",
+      "たよ(る)"
     ],
     "strokes": 16,
     "mnemonicDe": "Merke dir „Bitten“ im Alltagswort 頼む (たのむ, bitten / bestellen).",
@@ -13828,6 +13919,11 @@ export const KANJI_EXTRA: KanjiEntry[] = [
         "jp": "頼む",
         "reading": "たのむ",
         "de": "bitten / bestellen"
+      },
+      {
+        "jp": "頼る",
+        "reading": "たよる",
+        "de": "sich verlassen auf"
       }
     ]
   },
@@ -14230,9 +14326,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Huhn",
       "Hähnchen"
     ],
-    "onyomi": [
-      "ケイ"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "にわとり"
     ],
@@ -14254,9 +14348,7 @@ export const KANJI_EXTRA: KanjiEntry[] = [
       "Weizen",
       "Gerste"
     ],
-    "onyomi": [
-      "バク"
-    ],
+    "onyomi": [],
     "kunyomi": [
       "むぎ"
     ],
