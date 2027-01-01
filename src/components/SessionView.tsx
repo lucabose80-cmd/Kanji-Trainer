@@ -92,7 +92,13 @@ export function SessionView({
   const [introducedChars, setIntroducedChars] = useState<Set<string>>(() => new Set());
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [selectedReadings, setSelectedReadings] = useState<string[]>([]);
-  const [feedback, setFeedback] = useState<{ ok: boolean; msg: string; note?: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    ok: boolean;
+    msg: string;
+    note?: string;
+    /** Nur bei Lesungs-Karten: was nicht genannt wurde und was falsch war. */
+    readings?: { missing: string[]; extra: string[] };
+  } | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [answeredCount, setAnsweredCount] = useState(0);
   const [forgotten, setForgotten] = useState<string[]>([]);
@@ -249,8 +255,8 @@ export function SessionView({
         ? formatReadingsForTts(getAllKanjiReadings(kanji))
         : getKanjiReadingsSpeakText(kanji);
 
-  const finish = (ok: boolean, msg: string, note?: string) => {
-    setFeedback({ ok, msg, note });
+  const finish = (ok: boolean, msg: string, note?: string, readings?: { missing: string[]; extra: string[] }) => {
+    setFeedback({ ok, msg, note, readings });
     // Für das Ergebnis zählt nur der erste Versuch.
     if (!isRepeat) {
       setAnsweredCount((c) => c + 1);
@@ -277,10 +283,19 @@ export function SessionView({
   const handleCheckAllReadings = () => {
     if (feedback || selectedReadings.length === 0) return;
     const res = evaluateAllReadings(kanji, selectedReadings);
-    finish(res.ok, res.msg);
+    finish(res.ok, res.msg, undefined, res);
   };
 
   const readingCount = getAllKanjiReadings(kanji).length;
+  const missingReadings = feedback?.readings?.missing ?? [];
+  const missingTitle =
+    missingReadings.length === 0
+      ? undefined
+      : readingCount === 1
+        ? 'Die richtige Lesung ist:'
+        : missingReadings.length === 1
+          ? 'Diese Lesung hat gefehlt:'
+          : `Diese ${missingReadings.length} Lesungen haben gefehlt:`;
 
   /** Jede Eingabe wird einzeln geprüft. Fertig ist die Karte, wenn alle Lesungen dastehen, eine falsch ist oder man aufgibt. */
   const handleCheckReading = (giveUp = false) => {
@@ -289,7 +304,7 @@ export function SessionView({
     setFoundReadings(res.found);
     if (res.ok || res.extra.length > 0 || giveUp) {
       setReadingHint('');
-      finish(res.ok, res.msg, res.note);
+      finish(res.ok, res.msg, res.note, res);
       return;
     }
     setReadingInput('');
@@ -616,11 +631,14 @@ export function SessionView({
                 role="status"
                 aria-label={`${foundReadings.length} von ${readingCount} Lesungen gefunden: ${foundReadings.join(', ')}`}
               >
-                {Array.from({ length: readingCount }, (_, i) => (
-                  <span key={i} className={foundReadings[i] ? 'reading-slot found' : 'reading-slot'}>
-                    {foundReadings[i] ?? ''}
-                  </span>
-                ))}
+                {Array.from({ length: readingCount }, (_, i) => {
+                  const missed = feedback?.readings?.missing[i - foundReadings.length];
+                  return (
+                    <span key={i} className={`reading-slot${foundReadings[i] ? ' found' : missed ? ' missed' : ''}`}>
+                      {foundReadings[i] ?? missed ?? ''}
+                    </span>
+                  );
+                })}
               </div>
             )}
             <JapaneseInput
@@ -709,8 +727,20 @@ export function SessionView({
           <div className={`feedback-box ${feedback.ok ? 'feedback-correct' : 'feedback-wrong'}`} role="status">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800 }}>
               {feedback.ok ? <CheckCircle2 size={20} color="var(--matcha)" /> : <XCircle size={20} color="var(--hanko)" />}
-              <span>{feedback.msg}</span>
+              <span>{missingTitle ?? feedback.msg}</span>
             </div>
+            {missingTitle && (
+              <div className="reading-slots" style={{ justifyContent: 'flex-start' }}>
+                {missingReadings.map((r) => (
+                  <span key={r} className="reading-slot missed large">{r}</span>
+                ))}
+              </div>
+            )}
+            {missingTitle && !!feedback.readings?.extra.length && (
+              <div style={{ fontSize: '0.88rem' }}>
+                Falsch war: <strong>{feedback.readings.extra.join('・')}</strong>
+              </div>
+            )}
             {feedback.note && <div style={{ fontSize: '0.88rem' }}>{feedback.note}</div>}
             <div style={{ fontSize: '0.88rem' }}>
               <strong>{kanji.char}</strong> · {kanji.meaningDe.join(', ')} · On: <ReadingList readings={kanji.onyomi} /> · Kun: <ReadingList readings={kanji.kunyomi} />

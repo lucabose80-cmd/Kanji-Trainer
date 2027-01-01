@@ -291,6 +291,8 @@ h2 { font-size: 1.2rem; line-height: 1.28; }
 /* Lesungen schreiben: ein Feld je gesuchter Lesung */
 .reading-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .reading-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; min-height: 38px; padding: 4px 12px; border: 1.5px dashed var(--border); border-radius: 10px; font-family: var(--font-jp); font-weight: 700; }
+.reading-slot.missed { border: 1.5px solid var(--hanko); background: var(--surface); color: var(--hanko); }
+.reading-slot.large { font-size: 1.3rem; padding: 6px 16px; }
 .reading-slot.found { border: 1.5px solid var(--matcha); background: var(--matcha-soft); color: var(--matcha); }
 
 /* Lesetexte: antippbare Wörter und die gerade abgefragte Stelle */
