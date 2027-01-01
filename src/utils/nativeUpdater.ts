@@ -1,9 +1,11 @@
 import { Capacitor } from '@capacitor/core';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { OTA_BASE_URL } from '../data/appMeta';
+import { isOtaUpToDate } from './otaState';
 
 const OTA_MANIFEST_URL = `${OTA_BASE_URL}/ota-manifest.json`;
 const OTA_VERSION_STORAGE_KEY = 'kanji_trainer_ota_version';
+const OTA_NATIVE_STORAGE_KEY = 'kanji_trainer_ota_native_version';
 
 export interface OtaCheckResult {
   status: 'web' | 'offline' | 'up-to-date' | 'ready' | 'error';
@@ -48,8 +50,15 @@ export const checkOtaUpdate = async (): Promise<OtaCheckResult> => {
         return { status: 'error', message: 'Ungültiges Update-Manifest' };
       }
 
-      const currentVersion = localStorage.getItem(OTA_VERSION_STORAGE_KEY);
-      if (currentVersion === manifest.version) {
+      const { bundle: running, native: nativeVersion } = await CapacitorUpdater.current();
+      const upToDate = isOtaUpToDate({
+        manifestVersion: manifest.version,
+        runningVersion: running?.version,
+        nativeVersion,
+        storedVersion: localStorage.getItem(OTA_VERSION_STORAGE_KEY),
+        storedNativeVersion: localStorage.getItem(OTA_NATIVE_STORAGE_KEY),
+      });
+      if (upToDate) {
         return {
           status: 'up-to-date',
           version: manifest.version,
@@ -73,6 +82,7 @@ export const checkOtaUpdate = async (): Promise<OtaCheckResult> => {
           console.warn('setMultiDelay failed:', delayErr);
         }
         localStorage.setItem(OTA_VERSION_STORAGE_KEY, manifest.version);
+        localStorage.setItem(OTA_NATIVE_STORAGE_KEY, nativeVersion);
         return {
           status: 'ready',
           version: manifest.version,
