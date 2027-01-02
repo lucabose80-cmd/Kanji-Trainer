@@ -61,14 +61,9 @@ export function isKanjiStarted(p?: KanjiProgress): boolean {
   return isKanjiLearned(p) || (!!p && p.correctCount + p.wrongCount > 0);
 }
 
-/** Bis zu dieser Stufe (von 5) steht die Lesung im Vokabel-Quiz schon vor der Antwort dabei. */
-const READING_SHOWN_UNTIL_STAGE = 3;
-
-/** Die Lesung hilft mit, bis alle Kanji des Worts darüber sind. Wörter ohne Kanji brauchen keine Hilfe. */
-export function needsReadingHelp(jp: string, map: Record<string, KanjiProgress>): boolean {
-  return Array.from(jp).some(
-    (c) => /\p{Script=Han}/u.test(c) && c !== '々' && getKanjiProgress(map, c).srsStage <= READING_SHOWN_UNTIL_STAGE,
-  );
+/** Abgefragt werden nur Wörter, deren Kanji alle schon dran waren. Wörter ohne Kanji gehen immer. */
+export function hasOnlyStartedKanji(jp: string, map: Record<string, KanjiProgress>): boolean {
+  return Array.from(jp).every((c) => !/\p{Script=Han}/u.test(c) || c === '々' || isKanjiStarted(map[c]));
 }
 
 export function getLearnedKanjiArray(map: Record<string, KanjiProgress>): string[] {
@@ -172,7 +167,11 @@ export function buildChoices(target: KanjiEntry, pool: KanjiEntry[], kind: 'mean
   return shuffle(items);
 }
 
-function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[] {
+function buildAllReadingChoices(
+  target: KanjiEntry,
+  pool: KanjiEntry[],
+  progressMap: Record<string, KanjiProgress>,
+): string[] {
   const correct = getAllKanjiReadings(target);
   const takenNorm = new Set([
     ...correct.map(normalizeReading),
@@ -182,7 +181,10 @@ function buildAllReadingChoices(target: KanjiEntry, pool: KanjiEntry[]): string[
   const targetSize = Math.max(6, Math.min(8, correct.length + 4));
   const distractors: string[] = [];
 
-  const others = shuffle(pool.filter((k) => k.char !== target.char));
+  // Falsche Antworten kommen möglichst von Kanji, die schon dran waren, damit nichts Fremdes auftaucht.
+  const others = shuffle(pool.filter((k) => k.char !== target.char)).sort(
+    (a, b) => Number(isKanjiStarted(progressMap[b.char])) - Number(isKanjiStarted(progressMap[a.char])),
+  );
   let pickKun = true;
   for (const k of others) {
     if (correct.length + distractors.length >= targetSize) break;
@@ -264,7 +266,7 @@ export function buildKanjiSession(
     const wordIndex = pickWordIndex(k, 0, true, progressMap);
     return [
       { id: `${k.char}-m`, char: k.char, type: 'meaning', choices: buildChoices(k, allKanji, 'meaning') },
-      { id: `${k.char}-ar`, char: k.char, type: 'all_readings', choices: buildAllReadingChoices(k, allKanji) },
+      { id: `${k.char}-ar`, char: k.char, type: 'all_readings', choices: buildAllReadingChoices(k, allKanji, progressMap) },
       { id: `${k.char}-r`, char: k.char, type: 'reading' },
       ...(wordIndex === null
         ? []
@@ -348,7 +350,7 @@ export function buildKanjiSession(
         ? { choices: buildChoices(k, allKanji, type) }
         : {}),
       ...(type === 'all_readings'
-        ? { choices: buildAllReadingChoices(k, allKanji) }
+        ? { choices: buildAllReadingChoices(k, allKanji, progressMap) }
         : {}),
     };
   });

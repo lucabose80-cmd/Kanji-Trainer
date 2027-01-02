@@ -6,7 +6,7 @@ import {
   ReadingPassageProgress,
   VocabProgress,
 } from '../types/kanji';
-import { isKanjiLearned } from './kanjiSession';
+import { hasOnlyStartedKanji, isKanjiLearned } from './kanjiSession';
 import { generateKanjiReading, getFittingPassages } from './readingGenerator';
 import { buildReadingExercise, ReadingExercise } from './readingText';
 import {
@@ -56,7 +56,7 @@ const MAX_DUE_QUESTIONS = 6;
 const MIN_READING_QUESTIONS = 3;
 
 function buildVocabExtra(
-  { levelFilter, vocabKnowledge }: DailyExtraInput,
+  { levelFilter, vocabKnowledge, progress: kanjiProgress }: DailyExtraInput,
   rng: () => number,
 ): VocabExtra | null {
   // Nur Wörter, die schon einmal vorkamen; die unsicheren zuerst.
@@ -67,9 +67,11 @@ function buildVocabExtra(
     const status = isVocabKnown(vocabKnowledge, item.jp) ? 'known' : 'learning';
     return [{ key: item.jp, reading: item.reading, de: item.de, level: item.level, status, progress, due: isVocabDue(vocabKnowledge, item.jp) }];
   });
-  const questions = buildVocabQuiz(rows, levelFilter, Math.floor(rng() * 10_000))
+  // Der Vokabelstand ist mit Bunpou geteilt: Gefragt wird nur nach Wörtern, deren Kanji hier dran waren.
+  const canAsk = (row: VocabRow) => hasOnlyStartedKanji(row.key, kanjiProgress);
+  const questions = buildVocabQuiz(rows, levelFilter, Math.floor(rng() * 10_000), 10, 10, canAsk)
     .filter((q) => q.choices.length >= 3)
-    .slice(0, Math.max(QUIZ_QUESTIONS, Math.min(MAX_DUE_QUESTIONS, rows.filter((r) => r.due).length)));
+    .slice(0, Math.max(QUIZ_QUESTIONS, Math.min(MAX_DUE_QUESTIONS, rows.filter((r) => r.due && canAsk(r)).length)));
   if (questions.length < QUIZ_QUESTIONS) return null;
   return {
     id: 'extra-vocab',
@@ -109,7 +111,10 @@ export function buildDailyExtras(
   const vocab = () => buildVocabExtra(input, rng);
   const reading = () => buildReadingExtra(input, rng);
   const hasDue = KANJI_VOCAB_LIST.some(
-    (item) => (input.levelFilter === 'all' || item.level === input.levelFilter) && isVocabDue(input.vocabKnowledge, item.jp),
+    (item) =>
+      (input.levelFilter === 'all' || item.level === input.levelFilter) &&
+      isVocabDue(input.vocabKnowledge, item.jp) &&
+      hasOnlyStartedKanji(item.jp, input.progress),
   );
   if (hasDue) {
     const both = [vocab(), rng() < 0.5 ? reading() : null];

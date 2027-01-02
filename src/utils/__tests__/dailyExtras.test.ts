@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from '../../data';
 import { KanjiProgress, VocabProgress } from '../../types/kanji';
 import { buildDailyExtras, DailyExtraInput, READING_UNLOCK } from '../dailyExtras';
-import { buildKanjiSession, needsReadingHelp } from '../kanjiSession';
+import { buildKanjiSession, hasOnlyStartedKanji } from '../kanjiSession';
+import { evaluateWordReading } from '../readingEvaluator';
 import { isGeneratedPassage } from '../readingGenerator';
 import { KANJI_VOCAB_LIST } from '../vocabSync';
 
@@ -34,7 +35,7 @@ const kindsOf = (i: DailyExtraInput) => [...new Set(sample(i).map((e) => e.kind)
 describe('Übung am Ende der Tages-Session', () => {
   it('kommt erst dazu, wenn sie zum Lernstand passt', () => {
     expect(kindsOf(input({}))).toEqual([]);
-    expect(kindsOf(input({ vocabKnowledge: words(10) }))).toEqual(['vocab']);
+    expect(kindsOf(input({ progress: kanji(READING_UNLOCK - 1), vocabKnowledge: words(60) }))).toEqual(['vocab']);
     expect(kindsOf(input({ progress: kanji(READING_UNLOCK - 1) }))).toEqual([]);
     expect(kindsOf(input({ progress: kanji(100) }))).toEqual(['reading']);
   });
@@ -50,7 +51,7 @@ describe('Übung am Ende der Tages-Session', () => {
 
   it('stellt fällige Wörter immer nach vorn, höchstens sechs auf einmal', () => {
     const due = Object.fromEntries(
-      Object.entries(words(60)).map(([key, p], i) => [
+      Object.entries(words(60)).filter(([jp]) => hasOnlyStartedKanji(jp, kanji(100))).map(([key, p], i) => [
         key,
         i < 8 ? { ...p, exposures: 3, known: true, lastSeenAt: `2026-01-0${i + 1}T10:00:00.000Z` } : p,
       ]),
@@ -93,16 +94,31 @@ describe('Aufgabenarten in der Tages-Session', () => {
   });
 });
 
-describe('Lesung im Vokabel-Quiz', () => {
-  it('steht bis Stufe 3 dabei und danach nicht mehr', () => {
-    expect(needsReadingHelp('水', {})).toBe(true);
-    expect(needsReadingHelp('水', { 水: learned(3) })).toBe(true);
-    expect(needsReadingHelp('水', { 水: learned(4) })).toBe(false);
+describe('Vokabel-Quiz nur mit gelernten Kanji', () => {
+  const omou = { 思う: { exposures: 1, lookups: 0, known: false, lastSeenAt: null } };
+  const vocabWords = (i: DailyExtraInput) =>
+    sample(i).flatMap((e) => (e.kind === 'vocab' ? e.questions.map((q) => q.word.jp) : []));
+
+  it('lässt ein Wort aus Bunpou weg, dessen Kanji hier noch nicht dran war', () => {
+    const vocabKnowledge = { ...words(60), ...omou };
+    const progress = { 水: learned(3) };
+    for (const jp of vocabWords(input({ vocabKnowledge, progress }))) {
+      expect(hasOnlyStartedKanji(jp, progress)).toBe(true);
+    }
+    expect(vocabWords(input({ vocabKnowledge, progress }))).not.toContain('思う');
   });
 
-  it('bleibt, solange eines der Kanji noch darunter ist', () => {
-    expect(needsReadingHelp('食べ物', { 食: learned(5), 物: learned(2) })).toBe(true);
-    expect(needsReadingHelp('食べ物', { 食: learned(5), 物: learned(4) })).toBe(false);
-    expect(needsReadingHelp('人々', { 人: learned(4) })).toBe(false);
+  it('erkennt Wörter ohne Kanji und mit Wiederholungszeichen', () => {
+    expect(hasOnlyStartedKanji('ひらがな', {})).toBe(true);
+    expect(hasOnlyStartedKanji('人々', { 人: learned(1) })).toBe(true);
+    expect(hasOnlyStartedKanji('食べ物', { 食: learned(1) })).toBe(false);
+  });
+});
+
+describe('Lesung im Wort-Quiz', () => {
+  it('nimmt ohne Bedeutungs-Hinweis auch eine zweite richtige Lesung an', () => {
+    const word = { jp: '一日', reading: 'いちにち', de: 'ein Tag' };
+    expect(evaluateWordReading(word, 'ついたち').ok).toBe(true);
+    expect(evaluateWordReading(word, 'いちじつ').ok).toBe(false);
   });
 });

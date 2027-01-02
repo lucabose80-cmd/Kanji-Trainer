@@ -509,9 +509,11 @@ export function SessionView({
 
         {card.type === 'all_readings' && card.choices && (
           <>
-            <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
-              Bedeutung: <strong>{kanji.meaningDe.join(' / ')}</strong>
-            </p>
+            {feedback && (
+              <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
+                Bedeutung: <strong>{kanji.meaningDe.join(' / ')}</strong>
+              </p>
+            )}
             <h2 style={{ textAlign: 'center' }}>Wähle alle relevanten Lesungen aus</h2>
             <p className="muted" style={{ textAlign: 'center', marginTop: -6, fontSize: '0.82rem' }}>
               Kun-Lesungen in Hiragana · On-Lesungen in Katakana
@@ -614,9 +616,11 @@ export function SessionView({
 
         {card.type === 'reading' && (
           <>
-            <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
-              Bedeutung: <strong>{kanji.meaningDe.join(' / ')}</strong>
-            </p>
+            {feedback && (
+              <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
+                Bedeutung: <strong>{kanji.meaningDe.join(' / ')}</strong>
+              </p>
+            )}
             <h2 style={{ textAlign: 'center' }}>
               {readingCount === 1 ? 'Schreibe die Lesung auf' : `Schreibe alle ${readingCount} Lesungen auf`}
             </h2>
@@ -681,9 +685,11 @@ export function SessionView({
             >
               {targetWord.jp}
             </div>
-            <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
-              Bedeutung: „<strong>{targetWord.de}</strong>“
-            </p>
+            {feedback && (
+              <p className="muted" style={{ textAlign: 'center', marginTop: -8, fontSize: '0.9rem' }}>
+                Bedeutung: „<strong>{targetWord.de}</strong>“
+              </p>
+            )}
             <h2 style={{ textAlign: 'center' }}>Wie liest man dieses Wort?</h2>
             <JapaneseInput
               id={`wread-${card.id}`}

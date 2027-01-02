@@ -28,14 +28,49 @@ export const ALTERNATIVE_WORD_READINGS: Record<string, string[]> = {
   何階: ['なんかい'],
 };
 
+/**
+ * Weitere Lesungen, die für ein allein stehendes Wort ebenfalls stimmen. Im Wort-Quiz steht die Bedeutung erst
+ * nach der Antwort da; in Lesetexten entscheidet der Satz, dort gelten sie nicht.
+ */
+const STANDALONE_WORD_READINGS: Record<string, string[]> = {
+  一日: ['ついたち'],
+  十分: ['じゅうぶん'],
+  今日: ['こんにち'],
+  明日: ['みょうにち'],
+  昨日: ['さくじつ'],
+  間: ['ま'],
+  私: ['あたし'],
+  上る: ['あがる'],
+  下る: ['さがる'],
+  行く: ['ゆく'],
+  入る: ['いる'],
+  止める: ['やめる'],
+  言う: ['ゆう'],
+  音: ['ね'],
+  空: ['から'],
+  市: ['いち'],
+  他: ['た'],
+  角: ['つの', 'すみ'],
+  辛い: ['つらい'],
+  紅葉: ['もみじ'],
+  工場: ['こうば'],
+  退く: ['しりぞく'],
+  得る: ['うる'],
+  解く: ['ほどく'],
+  弾く: ['はじく'],
+};
+
 export function evaluateWordReading(
   word: KanjiWord,
   input: string,
 ): { ok: boolean; msg: string } {
   // 十 wird vor einem Zählwort じゅっ oder じっ gelesen.
-  const accepted = [word.reading, word.reading.replace('じゅっ', 'じっ'), ...(ALTERNATIVE_WORD_READINGS[word.jp] ?? [])].map(
-    normalizeReading,
-  );
+  const accepted = [
+    word.reading,
+    word.reading.replace('じゅっ', 'じっ'),
+    ...(ALTERNATIVE_WORD_READINGS[word.jp] ?? []),
+    ...(STANDALONE_WORD_READINGS[word.jp] ?? []),
+  ].map(normalizeReading);
   const ok = accepted.includes(normalizeReading(input));
   return {
     ok,
