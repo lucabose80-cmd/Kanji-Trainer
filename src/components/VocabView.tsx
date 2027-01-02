@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { getKanjiByChar, KANJI_LEVELS, LEVEL_LABELS } from '../data';
 import { KanjiLevel, KanjiProgress, TtsSpeed, VocabProgress } from '../types/kanji';
 import { triggerHaptic } from '../utils/haptics';
-import { needsReadingHelp } from '../utils/kanjiSession';
+import { hasOnlyStartedKanji } from '../utils/kanjiSession';
 import { getVocabProgress, isVocabDue, isVocabKnown, KANJI_VOCAB_LIST } from '../utils/vocabSync';
 import { getVocabDueAt } from '../utils/sharedVocabCount';
 import { KanaCheatSheetModal } from './KanaCheatSheetModal';
@@ -52,16 +52,30 @@ export function getGlossParts(de: string): string[] {
 
 const getSortDate = ({ due, progress }: VocabRow) => (due ? getVocabDueAt(progress) : progress.lastSeenAt) ?? '';
 
+/** Zusätze wie „(ついたち: der Erste)“ würden in den Antworten eine Lesung verraten. */
+const withoutKanaNote = (de: string) => de.replace(/\s*\([^)]*[\p{Script=Hiragana}\p{Script=Katakana}][^)]*\)/gu, '');
+
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
 /** Mehr noch nie gesehene Wörter stellt ein Quiz nicht auf einmal vor. */
 const MAX_NEW_QUIZ_WORDS = 5;
 
-export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel, seed: number, count = 10, maxNew = count): VocabQuizQuestion[] {
+export function buildVocabQuiz(
+  rows: VocabRow[],
+  levelFilter: 'all' | KanjiLevel,
+  seed: number,
+  count = 10,
+  maxNew = count,
+  /** Schränkt ein, wonach gefragt wird; falsche Antworten kommen weiter aus allen Wörtern. */
+  canAsk: (row: VocabRow) => boolean = () => true,
+): VocabQuizQuestion[] {
   const pool = rows.filter((r) => r.level !== 'SYNC' && (levelFilter === 'all' || r.level === levelFilter));
   if (pool.length < 4) return [];
   const rank = (r: VocabRow) => (r.due ? 0 : r.status === 'learning' ? 1 : r.status === 'new' ? 2 : 3);
   // Innerhalb einer Stufe das am längsten nicht Gesehene zuerst; gleich Altes mischen,
   // sonst fragt jedes Quiz dieselben ersten neuen Wörter ab
   const sorted = pool
+    .filter(canAsk)
     .map((row) => ({ row, order: Math.random() }))
     .sort(
       (a, b) =>
@@ -76,18 +90,20 @@ export function buildVocabQuiz(rows: VocabRow[], levelFilter: 'all' | KanjiLevel
     const distractors: string[] = [];
     const taken = new Set(getGlossParts(item.de));
     let cursor = (seed + qi * 17 + 3) % pool.length;
-    let guard = 0;
-    while (distractors.length < 3 && guard < pool.length * 2) {
+    // Eine zur Wortzahl teilerfremde Schrittweite kommt an jedem Wort vorbei.
+    let step = 1 + ((seed * 7 + qi * 31) % 53);
+    while (gcd(step, pool.length) !== 1) step += 1;
+    for (let guard = 0; distractors.length < 3 && guard < pool.length; guard += 1) {
       const cand = pool[cursor % pool.length];
       if (cand && !getGlossParts(cand.de).some((part) => taken.has(part))) {
         getGlossParts(cand.de).forEach((part) => taken.add(part));
         distractors.push(cand.de);
       }
-      cursor += 1 + ((seed * 7 + distractors.length * 31) % 53);
-      guard += 1;
+      cursor += step;
     }
-    const choices = [item.de, ...distractors].sort((a, b) => a.localeCompare(b));
-    return { key: item.key, reading: item.reading, de: item.de, choices };
+    const answer = withoutKanaNote(item.de);
+    const choices = [answer, ...distractors.map(withoutKanaNote)].sort((a, b) => a.localeCompare(b));
+    return { key: item.key, reading: item.reading, de: answer, choices };
   });
 }
 
@@ -162,7 +178,9 @@ export function VocabView({
   const startQuiz = () => {
     const nextSeed = quizSeed + 1;
     setQuizSeed(nextSeed);
-    const questions = buildVocabQuiz(rows, levelFilter, nextSeed, 10, MAX_NEW_QUIZ_WORDS);
+    const questions = buildVocabQuiz(rows, levelFilter, nextSeed, 10, MAX_NEW_QUIZ_WORDS, (row) =>
+      hasOnlyStartedKanji(row.key, progressMap),
+    );
     const isNew = new Set(rows.filter((r) => r.status === 'new').map((r) => r.key));
     setQuizQuestions(questions);
     setQuizNewWords(questions.filter((q) => isNew.has(q.key)));
@@ -174,9 +192,7 @@ export function VocabView({
 
   const currentQuizQ = quizQuestions[quizIdx];
   // Auch Anhören verrät die Lesung, deshalb kommt beides erst mit der Antwort.
-  const showQuizReading =
-    !!currentQuizQ &&
-    (!!quizPicked || currentQuizQ.reading === currentQuizQ.key || needsReadingHelp(currentQuizQ.key, progressMap));
+  const showQuizReading = !!currentQuizQ && (!!quizPicked || currentQuizQ.reading === currentQuizQ.key);
   const quizDone = quizActive && quizQuestions.length > 0 && quizIdx >= quizQuestions.length;
 
   const handleQuizPick = (choice: string) => {
@@ -223,7 +239,7 @@ export function VocabView({
       {quizActive && (
         <section className="card stack" style={{ gap: 12 }}>
           {quizQuestions.length === 0 ? (
-            <p className="muted">Zu wenig Vokabeln für ein Quiz in diesem Filter.</p>
+            <p className="muted">Noch keine Wörter, deren Kanji du alle schon geübt hast. Lerne zuerst ein paar Kanji in der Tages-Session.</p>
           ) : quizNewWords.length > 0 ? (
             <>
               <h2 style={{ margin: 0 }}>{quizNewWords.length === 1 ? 'Neues Wort' : 'Neue Wörter'}</h2>

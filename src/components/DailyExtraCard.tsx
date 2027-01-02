@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { LEVEL_LABELS } from '../data';
 import { KanjiProgress, TtsSpeed } from '../types/kanji';
 import { DailyExtra, DailyExtraQuestion, VocabExtra } from '../utils/dailyExtras';
-import { needsReadingHelp } from '../utils/kanjiSession';
 import { isGeneratedPassage } from '../utils/readingGenerator';
 import { stopSpeaking } from '../utils/tts';
 import { ReadingExerciseCard } from './ReadingExerciseCard';
@@ -87,7 +86,7 @@ function VocabQuizCard({
         const picked = answers[q.id];
         const isKana = q.word.reading === q.word.jp;
         // Auch Anhören verrät die Lesung, deshalb kommt beides erst mit der Antwort.
-        const showReading = Boolean(picked) || isKana || needsReadingHelp(q.word.jp, progressMap);
+        const showReading = Boolean(picked) || isKana;
         return (
           <div key={q.id} className="stack" style={{ gap: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
